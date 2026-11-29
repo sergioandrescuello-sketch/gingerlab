@@ -45,7 +45,9 @@ EJ.CURSOS = [
     le: [[1, "El poder de los libros", "📚", true], [2, "Cada uno es especial", "🦒", true], [3, "Hay lugar para todos", "🌈", true], [4, "Voces de los pueblos", "🗿", true], [5, "Y ahora… ¿qué hago?", "🤔", true]]
   } },
   { id: "5b", nombre: "5° básico", nivel: "basica" },
-  { id: "6b", nombre: "6° básico", nivel: "basica" },
+  { id: "6b", nombre: "6° básico", nivel: "basica", asig: {
+    le: [[1, "El poder de la aventura, la imaginación y la creatividad", "🧭", true], [2, "El medioambiente y su protección", "🌳", true], [3, "El ser humano y su vínculo con el cosmos", "🌌", true], [4, "Respetar las diferencias y la igualdad de derechos", "🤝", true]]
+  } },
   { id: "7b", nombre: "7° básico", nivel: "basica" },
   { id: "8b", nombre: "8° básico", nivel: "basica" },
   { id: "1m", nombre: "1° medio", nivel: "media" },
