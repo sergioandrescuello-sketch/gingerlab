@@ -44,32 +44,69 @@
   });
 
   /* ---------- Los sentidos ---------- */
+  // Cara de frente con contorno suave, sombras planas y brillos; las orejas van detrás de la cabeza
   GX.defScene("sentidos", {
     title: "Los sentidos",
     vb: [0, 0, 300, 392], lf: 12,
     parts: {
-      ojos: { name: "Ojos", box: [86, 130, 128, 40], pt: [108, 150], lab: [150, 108] },
-      oidos: { name: "Oídos", box: [34, 134, 30, 52], lab: [34, 214] },
-      nariz: { name: "Nariz", box: [134, 184, 32, 24], lab: [246, 206] },
-      lengua: { name: "Lengua", box: [130, 242, 40, 24], lab: [236, 262] },
-      piel: { name: "Piel (manos)", box: [186, 290, 76, 88], lab: [96, 340] },
+      ojos: { name: "Ojos", box: [86, 114, 128, 50], pt: [112, 150], lab: [150, 98] },
+      oidos: { name: "Oídos", box: [29, 132, 30, 56], pt: [40, 160], lab: [34, 214] },
+      nariz: { name: "Nariz", box: [133, 178, 34, 33], lab: [246, 206] },
+      lengua: { name: "Lengua", box: [130, 232, 40, 24], pt: [150, 245], lab: [236, 262] },
+      piel: { name: "Piel (manos)", box: [180, 274, 80, 118], pt: [224, 336], lab: [96, 340] },
     },
     draw(o, P) {
-      const skin = "#fbd9bc", skinE = "#d9a77f";
-      const ear = (cx) => `<ellipse cx="${cx}" cy="160" rx="15" ry="26" fill="#f6c9a6" stroke="${skinE}" stroke-width="3.5"/><path d="M${cx + (cx < 150 ? 3 : -3)} 148 Q${cx + (cx < 150 ? -6 : 6)} 160 ${cx + (cx < 150 ? 3 : -3)} 174" fill="none" stroke="${skinE}" stroke-width="3" stroke-linecap="round"/>`;
-      const eye = (cx) => `<ellipse cx="${cx}" cy="150" rx="22" ry="15" fill="#fff" stroke="#8a6a52" stroke-width="2.5"/><circle cx="${cx}" cy="151" r="10" fill="#4a7fb0"/><circle cx="${cx}" cy="151" r="5" fill="#1b2a3a"/><circle cx="${cx + 3.5}" cy="147" r="2.6" fill="#fff"/><path d="M${cx - 24} 134 Q${cx} 120 ${cx + 24} 134" fill="none" stroke="#5a3a2a" stroke-width="4.5" stroke-linecap="round"/>`;
-      const nose = `<ellipse cx="150" cy="197" rx="15" ry="11" fill="#f3b894" stroke="${skinE}" stroke-width="3"/><circle cx="144" cy="200" r="2.6" fill="#b97a56"/><circle cx="156" cy="200" r="2.6" fill="#b97a56"/>`;
-      const mouthBase = `<path d="M108 230 Q150 300 192 230 Q150 244 108 230Z" fill="#7a1f2b" stroke="#5e1420" stroke-width="3" stroke-linejoin="round"/><path d="M122 236 Q150 246 178 236 L175 244 Q150 253 125 244Z" fill="#fff"/>`;
-      const tongue = `<ellipse cx="150" cy="254" rx="21" ry="12" fill="#ff7f9a" stroke="#d94d70" stroke-width="2.5"/><path d="M150 246 L150 260" stroke="#d94d70" stroke-width="2" stroke-linecap="round"/>`;
-      const hand = `<g transform="translate(74 28)"><g stroke="${skinE}" stroke-width="3" stroke-linejoin="round" fill="#f6c9a6">
-        <rect x="119" y="270" width="14" height="46" rx="7"/><rect x="134" y="262" width="14" height="52" rx="7"/><rect x="149" y="264" width="14" height="50" rx="7"/><rect x="164" y="272" width="14" height="44" rx="7"/>
-        <rect x="116" y="300" width="68" height="56" rx="24"/><ellipse cx="108" cy="318" rx="10" ry="22" transform="rotate(-24 108 318)"/>
-        <path d="M130 322 Q150 336 170 322" fill="none"/></g><rect x="120" y="300" width="60" height="30" rx="14" fill="#f6c9a6"/></g>`;
-      const faceBits = o.only ? "" : `<path d="M52 140 Q50 40 150 38 Q250 40 248 140 Q222 84 150 84 Q78 84 52 140Z" fill="#5a3a2a"/>`;
-      return (o.only ? "" : `<circle cx="150" cy="150" r="98" fill="${skin}" stroke="${skinE}" stroke-width="4"/>`) +
-        P("oidos", ear(52) + ear(248)) + faceBits +
-        P("ojos", eye(108) + eye(192)) + P("nariz", nose) +
-        (o.only ? "" : mouthBase) + P("lengua", tongue) + P("piel", hand);
+      const SK = "#fcd5b5", SH = "#f2b994", ED = "#c98a63", HA = "#6b4227", HL = "#8d5a37";
+      // orejas: lóbulo exterior + pabellón interior (la derecha es el espejo de la izquierda)
+      const earL = `<ellipse cx="46" cy="160" rx="16" ry="27" fill="${SK}" stroke="${ED}" stroke-width="3"/>
+        <path d="M50 140 C38 142 35 158 39 170 C42 179 50 181 51 174 C52 168 45 165 46 157 C47 150 53 147 50 140 Z" fill="${SH}"/>
+        <path d="M44 146 C36 152 35 166 41 175" fill="none" stroke="${ED}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+      const earR = `<ellipse cx="254" cy="160" rx="16" ry="27" fill="${SK}" stroke="${ED}" stroke-width="3"/>
+        <path d="${mirror("M50 140 C38 142 35 158 39 170 C42 179 50 181 51 174 C52 168 45 165 46 157 C47 150 53 147 50 140 Z")}" fill="${SH}"/>
+        <path d="${mirror("M44 146 C36 152 35 166 41 175")}" fill="none" stroke="${ED}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+      // ojos: forma de almendra, iris con anillo, pupila, dos brillos, párpado y ceja
+      const eye = (cx) => `<path d="M${cx - 22} 150 Q${cx} 128 ${cx + 22} 150 Q${cx} 170 ${cx - 22} 150 Z" fill="#fff" stroke="#6b4a36" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="${cx}" cy="150" r="9" fill="#3f8fd2" stroke="#25639e" stroke-width="2"/><circle cx="${cx}" cy="150" r="4.4" fill="#14212e"/>
+        <circle cx="${cx + 3.6}" cy="146.4" r="2.8" fill="#fff"/><circle cx="${cx - 3}" cy="153.6" r="1.4" fill="#fff" opacity=".85"/>
+        <path d="M${cx - 23} 149 Q${cx} 127 ${cx + 23} 149" fill="none" stroke="#3b2618" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M${cx + 18} 141 l5 -4 M${cx + 22} 146 l5 -2" stroke="#3b2618" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M${cx - 20} 126 Q${cx} 114 ${cx + 20} 123" fill="none" stroke="${HA}" stroke-width="5.5" stroke-linecap="round"/>`;
+      // nariz: punta redonda, aletas, orificios y un brillo
+      const nose = `<path d="M140 198 C135 199 134 205 138 208 C143 211 157 211 162 208 C166 205 165 199 160 198 C158 190 154 182 150 180 C146 182 142 190 140 198 Z" fill="#f6bf9c" stroke="${ED}" stroke-width="2.6" stroke-linejoin="round"/>
+        <ellipse cx="144.5" cy="205" rx="3" ry="2" fill="#b5724c"/><ellipse cx="155.5" cy="205" rx="3" ry="2" fill="#b5724c"/>
+        <circle cx="146" cy="194" r="2.6" fill="#fff" opacity=".65"/>`;
+      // boca abierta con dientes; la lengua es la parte tocable
+      const mouth = `<path d="M112 222 Q150 284 188 222 Q150 234 112 222 Z" fill="#8c2433" stroke="#5e1420" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M124 226.5 Q150 235 176 226.5 L173 234 Q150 241 127 234 Z" fill="#fff"/>
+        <path d="M110 220 Q112 226 116 225 M190 220 Q188 226 184 225" fill="none" stroke="#5e1420" stroke-width="2.4" stroke-linecap="round"/>`;
+      const tongue = `<path d="M132 246 C132 236 168 236 168 246 C168 254 156 256 150 256 C144 256 132 254 132 246 Z" fill="#ff7f9a" stroke="#d94d70" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M150 240 L150 251" stroke="#d94d70" stroke-width="2" stroke-linecap="round"/><ellipse cx="141" cy="243" rx="4" ry="2" fill="#ffc2cf"/>`;
+      // mano saludando: silueta unida (borde + relleno), uñas, pliegues y puño de la polera
+      const fingers = [[4, 8, 13, 50], [19, 0, 13, 56], [34, 4, 13, 52], [49, 16, 12, 42]];
+      const handShapes = (fill, edge) => {
+        const st = edge ? ` stroke="${edge}" stroke-width="6" stroke-linejoin="round"` : "";
+        return fingers.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${fill}"${st}/>`).join("") +
+          `<rect x="-6" y="38" width="15" height="46" rx="7.5" transform="rotate(-32 2 80)" fill="${fill}"${st}/>` +
+          `<rect x="2" y="38" width="60" height="58" rx="22" fill="${fill}"${st}/><rect x="12" y="84" width="40" height="24" fill="${fill}"${st}/>`;
+      };
+      const hand = `<g transform="translate(196 276)">${handShapes(ED, ED)}${handShapes(SK, "")}
+        ${fingers.map(([x, y, w]) => `<rect x="${x + 3}" y="${y + 3}" width="${w - 6}" height="9" rx="3.5" fill="#ffe8da" stroke="${SH}" stroke-width="1"/>`).join("")}
+        ${fingers.map(([x, y, w]) => `<path d="M${x + 3} ${y + 26} h${w - 6}" stroke="${SH}" stroke-width="2" stroke-linecap="round"/>`).join("")}
+        <path d="M16 64 Q31 58 48 63 M14 77 Q27 84 41 76" fill="none" stroke="#d79a74" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M44 46 Q54 60 50 84" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+        <rect x="6" y="100" width="52" height="16" rx="6" fill="#4fb3a9" stroke="#2f8077" stroke-width="3"/></g>`;
+      // fondo: polera, cuello, cabeza con sombra lateral, pelo con brillo y mejillas
+      const back = `<path d="M40 392 C44 330 84 294 128 284 Q150 298 172 284 C216 294 256 330 260 392 Z" fill="#4fb3a9" stroke="#2f8077" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M120 286 Q150 312 180 286" fill="none" stroke="#2f8077" stroke-width="3" stroke-linecap="round"/>
+        <path d="M128 236 L172 236 L174 288 Q150 304 126 288 Z" fill="${SH}" stroke="${ED}" stroke-width="3" stroke-linejoin="round"/>`;
+      const head = `<path d="M150 54 C210 54 244 96 244 152 C244 212 202 250 150 250 C98 250 56 212 56 152 C56 96 90 54 150 54 Z" fill="${SK}" stroke="${ED}" stroke-width="3.5"/>
+        <path d="M206 82 C236 104 246 150 236 192 C226 230 194 247 162 249 C202 236 224 204 226 160 C228 126 220 100 206 82 Z" fill="${SH}" opacity=".55"/>
+        <path d="M54 150 C46 84 92 38 152 38 C214 38 256 86 246 150 C238 120 216 100 190 92 C178 106 152 110 124 104 C138 100 146 94 148 88 C118 96 84 112 54 150 Z" fill="${HA}" stroke="#4a2c18" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M96 70 Q128 50 170 52" fill="none" stroke="${HL}" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+        <ellipse cx="90" cy="192" rx="15" ry="8" fill="#ff8f8f" opacity=".35"/><ellipse cx="210" cy="192" rx="15" ry="8" fill="#ff8f8f" opacity=".35"/>`;
+      return (o.only ? "" : back) + P("oidos", earL + earR) + (o.only ? "" : head) +
+        P("ojos", eye(112) + eye(188)) + P("nariz", nose) +
+        (o.only ? "" : mouth) + P("lengua", tongue) + P("piel", hand);
     },
   });
 

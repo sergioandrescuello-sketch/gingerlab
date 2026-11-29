@@ -11,6 +11,19 @@
   <link rel="stylesheet" href="css/ginger-lab.css" />
 </head>
 <body>
+  <!-- Contorno brillante para la parte que se pregunta (.scene .part.mark): borde blanco nítido + halo dorado que late -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="part-glow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="6" result="far"/>
+      <feGaussianBlur in="far" stdDeviation="3.5" result="farb"/>
+      <feFlood flood-color="#ffc400" flood-opacity="0.95"><animate attributeName="flood-opacity" values="0.45;1;0.45" dur="1.2s" repeatCount="indefinite"/></feFlood>
+      <feComposite in2="farb" operator="in" result="halo"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="near"/>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="near" operator="in" result="rim"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </svg>
   <!-- Ginger Lab: pantalla de entrada (css/ginger-lab.css y js/splash.js) -->
   <div id="gl-splash" role="img" aria-label="Ginger Lab"><img src="img/ginger-lab.png" alt="" width="788" height="612" /></div>
   <script src="js/splash.js"></script>

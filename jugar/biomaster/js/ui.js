@@ -430,7 +430,7 @@
         <button class="set-row" data-act="privacy"><span class="sico">🔒</span><span class="stxt">Privacidad<small>Sin anuncios, sin cuentas y sin rastreo</small></span><span style="font-weight:900">›</span></button>
         <button class="set-row" data-act="reset"><span class="sico">🗑️</span><span class="stxt">Borrar progreso<small>Estrellas, cuaderno y medallas</small></span></button>
       </div>
-      <div class="credits"><img class="gl-logo" src="img/ginger-lab.png" alt="Ginger Lab" width="788" height="612" /><span class="gl-by">Un juego de Ginger Lab</span>BioMaster · versión 1.0<br>Juego educativo independiente: no es una aplicación oficial del Mineduc.<br>Tipografías: Fredoka y Nunito (SIL OFL). Todas las ilustraciones se dibujan dentro de la app, sin internet.</div>`;
+      <div class="credits"><img class="gl-logo" src="img/ginger-lab.png" alt="Ginger Lab" width="788" height="612" /><span class="gl-by">Un juego de Ginger Lab</span>BioMaster · versión 1.1<br>Juego educativo independiente: no es una aplicación oficial del Mineduc.<br>Tipografías: Fredoka y Nunito (SIL OFL). Todas las ilustraciones se dibujan dentro de la app, sin internet.</div>`;
     $$("[data-set]").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.set;
       GX.state.settings[k] = !GX.state.settings[k];
