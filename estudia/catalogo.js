@@ -32,7 +32,9 @@ EJ.CURSOS = [
     hi: [[1, "Los paisajes chilenos", "🏔️", true], [2, "Los pueblos originarios en Chile", "🪶", true], [3, "Chile, una sociedad mestiza y multicultural", "🌎", true], [4, "Vivimos en comunidad", "🤝", true]],
     le: [[1, "¿Para qué sirve la imaginación?", "💭", true], [2, "¿Cómo miramos el mundo?", "👀", true], [3, "¿Cómo nos relacionamos con los demás?", "🤝", true], [4, "¿Es bueno ser curioso?", "🔍", true]]
   } },
-  { id: "3b", nombre: "3° básico", nivel: "basica" },
+  { id: "3b", nombre: "3° básico", nivel: "basica", asig: {
+    hi: [[1, "Conocemos el planeta Tierra", "🌍", true], [2, "Los antiguos griegos y su legado", "🏛️", true], [3, "Los antiguos romanos y su legado", "🏟️", true], [4, "Aportamos a la vida en comunidad", "🤝", true]]
+  } },
   { id: "4b", nombre: "4° básico", nivel: "basica" },
   { id: "5b", nombre: "5° básico", nivel: "basica" },
   { id: "6b", nombre: "6° básico", nivel: "basica" },
