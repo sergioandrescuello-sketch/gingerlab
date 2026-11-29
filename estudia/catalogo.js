@@ -32,7 +32,9 @@ EJ.CURSOS = [
     hi: [[1, "Los paisajes chilenos", "🏔️", true], [2, "Los pueblos originarios en Chile", "🪶", true], [3, "Chile, una sociedad mestiza y multicultural", "🌎", true], [4, "Vivimos en comunidad", "🤝", true]],
     le: [[1, "¿Para qué sirve la imaginación?", "💭", true], [2, "¿Cómo miramos el mundo?", "👀", true], [3, "¿Cómo nos relacionamos con los demás?", "🤝", true], [4, "¿Es bueno ser curioso?", "🔍", true]]
   } },
-  { id: "3b", nombre: "3° básico", nivel: "basica" },
+  { id: "3b", nombre: "3° básico", nivel: "basica", asig: {
+    ma: [[1, "Números hasta 1 000, sumas, restas y cálculo mental", "💯", true], [2, "Patrones, multiplicación, división, figuras 3D y perímetro", "🧊", true], [3, "Tablas del 7 y del 9, el tiempo, gráficos y azar", "⏰", true], [4, "Problemas, fracciones, ubicación, ángulos y masa", "🍕", true]]
+  } },
   { id: "4b", nombre: "4° básico", nivel: "basica" },
   { id: "5b", nombre: "5° básico", nivel: "basica" },
   { id: "6b", nombre: "6° básico", nivel: "basica" },
