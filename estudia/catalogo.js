@@ -46,10 +46,13 @@ EJ.CURSOS = [
   } },
   { id: "5b", nombre: "5° básico", nivel: "basica", asig: {
     ma: [[1, "Grandes números, operaciones y patrones", "🧮", true], [2, "Medidas de longitud, rectas, área y plano cartesiano", "📐", true], [3, "Fracciones, números decimales y álgebra", "🍕", true], [4, "Tablas, gráficos, promedio y probabilidades", "📊", true]],
+    cn: [[1, "El agua en el planeta", "🌊", true], [2, "Seres vivos y alimentación", "🥗", true], [3, "¿Cómo prevenir enfermedades?", "🦠", true], [4, "La electricidad en nuestra vida", "💡", true]],
+    hi: [[1, "El territorio chileno y sus características", "🏔️", true], [2, "Expansión y dominio europeo en América", "⛵", true], [3, "La Colonia", "🏛️", true], [4, "Derechos, deberes y participación", "🗳️", true]],
     le: [[1, "La unión hace la fuerza", "⚽", true], [2, "Emociones que sanan", "💖", true], [3, "Coexistir en armonía", "🌳", true], [4, "Un mundo en movimiento", "🦋", true]]
   } },
   { id: "6b", nombre: "6° básico", nivel: "basica", asig: {
-    cn: [[2, "La Tierra y los seres vivos", "🌎", true], [3, "Energía y recursos energéticos", "⚡", true], [4, "La materia que nos rodea", "🧊", true]]
+    cn: [[2, "La Tierra y los seres vivos", "🌎", true], [3, "Energía y recursos energéticos", "⚡", true], [4, "La materia que nos rodea", "🧊", true]],
+    le: [[1, "El poder de la aventura, la imaginación y la creatividad", "🧭", true], [2, "El medioambiente y su protección", "🌳", true], [3, "El ser humano y su vínculo con el cosmos", "🌌", true], [4, "Respetar las diferencias y la igualdad de derechos", "🤝", true]]
   } },
   { id: "7b", nombre: "7° básico", nivel: "basica" },
   { id: "8b", nombre: "8° básico", nivel: "basica" },
