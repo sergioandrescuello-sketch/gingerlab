@@ -27,7 +27,8 @@ EJ.CURSOS = [
     le: [[1, "Unidad 1", "🔤", false], [2, "Unidad 2", "📝", false], [3, "Unidad 3", "📚", false], [4, "Unidad 4", "✏️", false]]
   } },
   { id: "2b", nombre: "2° básico", nivel: "basica", asig: {
-    hi: [[1, "Los paisajes chilenos", "🏔️", true], [2, "Los pueblos originarios en Chile", "🪶", true], [3, "Chile, una sociedad mestiza y multicultural", "🌎", true], [4, "Vivimos en comunidad", "🤝", true]]
+    hi: [[1, "Los paisajes chilenos", "🏔️", true], [2, "Los pueblos originarios en Chile", "🪶", true], [3, "Chile, una sociedad mestiza y multicultural", "🌎", true], [4, "Vivimos en comunidad", "🤝", true]],
+    le: [[1, "¿Para qué sirve la imaginación?", "💭", true], [2, "¿Cómo miramos el mundo?", "👀", true], [3, "¿Cómo nos relacionamos con los demás?", "🤝", true], [4, "¿Es bueno ser curioso?", "🔍", true]]
   } },
   { id: "3b", nombre: "3° básico", nivel: "basica" },
   { id: "4b", nombre: "4° básico", nivel: "basica" },
