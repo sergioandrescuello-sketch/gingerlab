@@ -28,6 +28,7 @@ EJ.CURSOS = [
   } },
   { id: "2b", nombre: "2° básico", nivel: "basica", asig: {
     ma: [[1, "Números hasta 50, sumas, restas y calendario", "📅", true], [2, "Números hasta 100, balanzas y posiciones", "⚖️", true], [3, "Sumas y restas hasta 100, medidas, figuras y la hora", "📏", true], [4, "Multiplicación, patrones, gráficos y azar", "📊", true]],
+    cn: [[1, "Cuidemos nuestro cuerpo", "🫀", true], [2, "Animales en peligro", "🐋", true], [3, "El agua, fuente de vida", "💧", true], [4, "El tiempo atmosférico", "🌦️", true]],
     hi: [[1, "Los paisajes chilenos", "🏔️", true], [2, "Los pueblos originarios en Chile", "🪶", true], [3, "Chile, una sociedad mestiza y multicultural", "🌎", true], [4, "Vivimos en comunidad", "🤝", true]],
     le: [[1, "¿Para qué sirve la imaginación?", "💭", true], [2, "¿Cómo miramos el mundo?", "👀", true], [3, "¿Cómo nos relacionamos con los demás?", "🤝", true], [4, "¿Es bueno ser curioso?", "🔍", true]]
   } },
