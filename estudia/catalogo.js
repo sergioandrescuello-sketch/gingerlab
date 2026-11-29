@@ -51,6 +51,7 @@ EJ.CURSOS = [
     le: [[1, "La unión hace la fuerza", "⚽", true], [2, "Emociones que sanan", "💖", true], [3, "Coexistir en armonía", "🌳", true], [4, "Un mundo en movimiento", "🦋", true]]
   } },
   { id: "6b", nombre: "6° básico", nivel: "basica", asig: {
+    ma: [[1, "Operaciones, múltiplos, fracciones, decimales y porcentajes", "➗", true], [2, "Patrones en tablas, expresiones algebraicas y ecuaciones", "⚖️", true], [3, "Ángulos, triángulos, teselaciones, área y volumen", "📐", true], [4, "Diagramas, gráficos y experimentos aleatorios", "📊", true]],
     cn: [[2, "La Tierra y los seres vivos", "🌎", true], [3, "Energía y recursos energéticos", "⚡", true], [4, "La materia que nos rodea", "🧊", true]],
     le: [[1, "El poder de la aventura, la imaginación y la creatividad", "🧭", true], [2, "El medioambiente y su protección", "🌳", true], [3, "El ser humano y su vínculo con el cosmos", "🌌", true], [4, "Respetar las diferencias y la igualdad de derechos", "🤝", true]]
   } },
