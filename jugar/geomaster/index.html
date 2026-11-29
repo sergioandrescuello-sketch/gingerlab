@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1550" />
+  <meta name="description" content="GeoMaster: aprende geografía jugando. Globo 3D, banderas, capitales, siluetas, billetes y rompecabezas de mapas. Sin anuncios." />
+  <title>GeoMaster</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/ginger-lab.css" />
+</head>
+<body>
+  <!-- Ginger Lab: pantalla de entrada (css/ginger-lab.css y js/splash.js) -->
+  <div id="gl-splash" role="img" aria-label="Ginger Lab"><img src="img/ginger-lab.png" alt="" width="788" height="612" /></div>
+  <script src="js/splash.js"></script>
+
+  <div id="app">
+    <div class="sky" aria-hidden="true"></div>
+
+    <!-- Bienvenida -->
+    <section class="screen" id="screen-onboarding" aria-label="Bienvenida"></section>
+
+    <!-- Inicio -->
+    <section class="screen" id="screen-home" aria-label="Inicio">
+      <div class="wrap">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mascot" id="brand-mascot"></span>
+            <span class="brand-name">Geo<b>Master</b></span>
+          </div>
+          <button class="level-pill" id="level-pill" aria-label="Cambiar nivel"></button>
+        </header>
+
+        <div class="hero" id="hero">
+          <div class="hero-wrap">
+            <div class="orbit" id="orbit" aria-hidden="true"></div>
+            <canvas id="hero-globe" class="hero-globe" aria-label="Globo terráqueo"></canvas>
+          </div>
+          <div class="hero-stats">
+            <button class="chip chip-glass" id="chip-stars" aria-label="Estrellas"></button>
+            <button class="chip chip-glass" id="chip-passport" aria-label="Pasaporte"></button>
+            <button class="chip chip-gold" id="chip-unlock" aria-label="Desbloquear el mundo completo" hidden>🌍 Mundo completo</button>
+          </div>
+        </div>
+
+        <button class="daily" id="daily-card"></button>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+
+    <!-- Pasaporte -->
+    <section class="screen" id="screen-passport" aria-label="Pasaporte">
+      <div class="wrap">
+        <h1 class="screen-title">📒 Mi pasaporte</h1>
+        <div class="pp-progress" id="pp-progress"></div>
+        <div class="filters" id="pp-filters"></div>
+        <div class="pp-grid" id="pp-grid"></div>
+      </div>
+    </section>
+
+    <!-- Medallas -->
+    <section class="screen" id="screen-medals" aria-label="Medallas">
+      <div class="wrap">
+        <h1 class="screen-title">🏅 Medallas</h1>
+        <div class="medal-count" id="medal-count"></div>
+        <div class="medal-grid" id="medal-grid"></div>
+      </div>
+    </section>
+
+    <!-- Ajustes -->
+    <section class="screen" id="screen-settings" aria-label="Ajustes">
+      <div class="wrap" id="settings-wrap"></div>
+    </section>
+
+    <!-- Juego -->
+    <section class="screen screen-game" id="screen-game" aria-label="Juego">
+      <div class="wrap game-wrap">
+        <div class="game-top">
+          <button class="icon-btn" id="btn-quit" aria-label="Salir">✕</button>
+          <div class="progress" id="progress"></div>
+          <div class="streak" id="streak" aria-live="polite"></div>
+          <div class="score" id="score"></div>
+        </div>
+        <div class="stage" id="stage"></div>
+        <div class="prompt-row">
+          <div class="prompt" id="prompt" aria-live="polite"></div>
+          <button class="round-btn" id="btn-hint" aria-label="Pista">💡</button>
+        </div>
+        <div class="options" id="options"></div>
+      </div>
+    </section>
+
+    <!-- Rompecabezas -->
+    <section class="screen screen-puzzle" id="screen-puzzle" aria-label="Rompecabezas"></section>
+
+    <!-- Resultado -->
+    <section class="screen screen-results" id="screen-results" aria-label="Resultado"></section>
+
+    <!-- Barra de pestañas -->
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="home" class="tab active" aria-label="Jugar"><span class="tab-ico" data-ico="play"></span><span>Jugar</span></button>
+      <button data-tab="passport" class="tab" aria-label="Pasaporte"><span class="tab-ico" data-ico="passport"></span><span>Pasaporte</span></button>
+      <button data-tab="medals" class="tab" aria-label="Medallas"><span class="tab-ico" data-ico="medal"></span><span>Medallas</span></button>
+      <button data-tab="settings" class="tab" aria-label="Ajustes"><span class="tab-ico" data-ico="gear"></span><span>Ajustes</span></button>
+    </nav>
+
+    <!-- Capas -->
+    <div class="backdrop" id="backdrop"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true"></div>
+    <div class="modal-layer" id="modal"></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <canvas class="confetti" id="confetti"></canvas>
+  </div>
+
+  <script src="js/vendor.js"></script>
+  <script src="js/data-world.js"></script>
+  <script src="js/data-countries.js"></script>
+  <script src="js/data-banknotes.js"></script>
+  <script src="js/data-flags.js"></script>
+  <script src="js/data-puzzle.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/web-gratis.js"></script>
+  <script src="js/puzzle.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
