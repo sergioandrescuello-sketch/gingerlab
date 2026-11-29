@@ -38,7 +38,9 @@ EJ.CURSOS = [
     hi: [[1, "Conocemos el planeta Tierra", "🌍", true], [2, "Los antiguos griegos y su legado", "🏛️", true], [3, "Los antiguos romanos y su legado", "🏟️", true], [4, "Aportamos a la vida en comunidad", "🤝", true]],
     le: [[1, "Un abrazo a la infancia", "🤗", true], [2, "¡Salgamos a jugar!", "🪁", true], [3, "Lo mejor de mí", "💌", true], [4, "La experiencia me enseña", "🦊", true], [5, "Voces de niñas", "👧", true]]
   } },
-  { id: "4b", nombre: "4° básico", nivel: "basica" },
+  { id: "4b", nombre: "4° básico", nivel: "basica", asig: {
+    hi: [[1, "Paisajes y recursos naturales de América", "🌎", true], [2, "Las grandes civilizaciones americanas: mayas, aztecas e incas", "🌽", true], [3, "Legado y presente de los pueblos originarios de América", "🪶", true], [4, "Democracia, derechos y participación en Chile", "🗳️", true]]
+  } },
   { id: "5b", nombre: "5° básico", nivel: "basica" },
   { id: "6b", nombre: "6° básico", nivel: "basica" },
   { id: "7b", nombre: "7° básico", nivel: "basica" },
