@@ -26,7 +26,9 @@ EJ.CURSOS = [
     hi: [[1, "Contamos historias", "📅", true], [2, "Vivimos en comunidad", "🏘️", false], [3, "Chile y sus paisajes", "🏔️", false], [4, "Diversidad cultural en Chile y el mundo", "🌎", false]],
     le: [[1, "Unidad 1", "🔤", false], [2, "Unidad 2", "📝", false], [3, "Unidad 3", "📚", false], [4, "Unidad 4", "✏️", false]]
   } },
-  { id: "2b", nombre: "2° básico", nivel: "basica" },
+  { id: "2b", nombre: "2° básico", nivel: "basica", asig: {
+    ma: [[1, "Números hasta 50, sumas, restas y calendario", "📅", true], [2, "Números hasta 100, balanzas y posiciones", "⚖️", true], [3, "Sumas y restas hasta 100, medidas, figuras y la hora", "📏", true], [4, "Multiplicación, patrones, gráficos y azar", "📊", true]]
+  } },
   { id: "3b", nombre: "3° básico", nivel: "basica" },
   { id: "4b", nombre: "4° básico", nivel: "basica" },
   { id: "5b", nombre: "5° básico", nivel: "basica" },
