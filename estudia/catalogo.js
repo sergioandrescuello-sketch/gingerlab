@@ -33,6 +33,8 @@ EJ.CURSOS = [
     le: [[1, "¿Para qué sirve la imaginación?", "💭", true], [2, "¿Cómo miramos el mundo?", "👀", true], [3, "¿Cómo nos relacionamos con los demás?", "🤝", true], [4, "¿Es bueno ser curioso?", "🔍", true]]
   } },
   { id: "3b", nombre: "3° básico", nivel: "basica", asig: {
+    ma: [[1, "Números hasta 1 000, sumas, restas y cálculo mental", "💯", true], [2, "Patrones, multiplicación, división, figuras 3D y perímetro", "🧊", true], [3, "Tablas del 7 y del 9, el tiempo, gráficos y azar", "⏰", true], [4, "Problemas, fracciones, ubicación, ángulos y masa", "🍕", true]],
+    cn: [[1, "El sistema solar", "🪐", true], [2, "Descubriendo la luz y el sonido", "💡", true], [3, "Las plantas", "🌿", true], [4, "Alimentación saludable", "🥗", true]],
     hi: [[1, "Conocemos el planeta Tierra", "🌍", true], [2, "Los antiguos griegos y su legado", "🏛️", true], [3, "Los antiguos romanos y su legado", "🏟️", true], [4, "Aportamos a la vida en comunidad", "🤝", true]]
   } },
   { id: "4b", nombre: "4° básico", nivel: "basica" },
