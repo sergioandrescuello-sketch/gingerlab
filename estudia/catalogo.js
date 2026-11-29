@@ -38,7 +38,9 @@ EJ.CURSOS = [
     hi: [[1, "Conocemos el planeta Tierra", "🌍", true], [2, "Los antiguos griegos y su legado", "🏛️", true], [3, "Los antiguos romanos y su legado", "🏟️", true], [4, "Aportamos a la vida en comunidad", "🤝", true]],
     le: [[1, "Un abrazo a la infancia", "🤗", true], [2, "¡Salgamos a jugar!", "🪁", true], [3, "Lo mejor de mí", "💌", true], [4, "La experiencia me enseña", "🦊", true], [5, "Voces de niñas", "👧", true]]
   } },
-  { id: "4b", nombre: "4° básico", nivel: "basica" },
+  { id: "4b", nombre: "4° básico", nivel: "basica", asig: {
+    cn: [[1, "La Tierra en movimiento", "🌋", true], [2, "La materia y las fuerzas", "⚖️", true], [3, "Sistema locomotor y sistema nervioso", "🦴", true], [4, "¿Cómo son los ecosistemas?", "🌳", true]]
+  } },
   { id: "5b", nombre: "5° básico", nivel: "basica" },
   { id: "6b", nombre: "6° básico", nivel: "basica" },
   { id: "7b", nombre: "7° básico", nivel: "basica" },
