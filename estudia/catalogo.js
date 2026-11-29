@@ -40,7 +40,8 @@ EJ.CURSOS = [
   } },
   { id: "4b", nombre: "4° básico", nivel: "basica", asig: {
     ma: [[1, "Números hasta 10 000, operaciones y ecuaciones", "🧮", true], [2, "Ángulos, vistas de figuras 3D, ubicación y movimientos de figuras", "📐", true], [3, "Fracciones y números decimales", "🍕", true], [4, "La hora, el tiempo, longitud, área y volumen", "⏱️", true], [5, "Encuestas, gráficos y experimentos aleatorios", "🎲", true]],
-    cn: [[1, "La Tierra en movimiento", "🌋", true], [2, "La materia y las fuerzas", "⚖️", true], [3, "Sistema locomotor y sistema nervioso", "🦴", true], [4, "¿Cómo son los ecosistemas?", "🌳", true]]
+    cn: [[1, "La Tierra en movimiento", "🌋", true], [2, "La materia y las fuerzas", "⚖️", true], [3, "Sistema locomotor y sistema nervioso", "🦴", true], [4, "¿Cómo son los ecosistemas?", "🌳", true]],
+    hi: [[1, "Paisajes y recursos naturales de América", "🌎", true], [2, "Las grandes civilizaciones americanas: mayas, aztecas e incas", "🌽", true], [3, "Legado y presente de los pueblos originarios de América", "🪶", true], [4, "Democracia, derechos y participación en Chile", "🗳️", true]]
   } },
   { id: "5b", nombre: "5° básico", nivel: "basica" },
   { id: "6b", nombre: "6° básico", nivel: "basica" },
