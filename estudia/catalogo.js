@@ -39,6 +39,7 @@ EJ.CURSOS = [
     le: [[1, "Un abrazo a la infancia", "🤗", true], [2, "¡Salgamos a jugar!", "🪁", true], [3, "Lo mejor de mí", "💌", true], [4, "La experiencia me enseña", "🦊", true], [5, "Voces de niñas", "👧", true]]
   } },
   { id: "4b", nombre: "4° básico", nivel: "basica", asig: {
+    cn: [[1, "La Tierra en movimiento", "🌋", true], [2, "La materia y las fuerzas", "⚖️", true], [3, "Sistema locomotor y sistema nervioso", "🦴", true], [4, "¿Cómo son los ecosistemas?", "🌳", true]],
     hi: [[1, "Paisajes y recursos naturales de América", "🌎", true], [2, "Las grandes civilizaciones americanas: mayas, aztecas e incas", "🌽", true], [3, "Legado y presente de los pueblos originarios de América", "🪶", true], [4, "Democracia, derechos y participación en Chile", "🗳️", true]]
   } },
   { id: "5b", nombre: "5° básico", nivel: "basica" },
