@@ -119,12 +119,16 @@
     if (h[0] === "u" && h[1] && h[2]) return gameView(h[1], h[2]);
     home();
   }
-  function setBack(href) { backBtn.hidden = !href; backBtn.onclick = function () { location.hash = href; }; }
+  function setBack(href) {
+    backBtn.hidden = !href;
+    backBtn.setAttribute("aria-label", href && href.charAt(0) !== "#" ? "Volver a Gin/Ger Lab" : "Volver");
+    backBtn.onclick = function () { if (!href) return; if (href.charAt(0) === "#") location.hash = href; else location.href = href; };
+  }
   function readyCount(c, a) { return c.asig && c.asig[a] ? c.asig[a].filter(function (u) { return u[3]; }).length : 0; }
   function cursoReady(c) { if (!c.asig) return 0; var t = 0; for (var a in c.asig) t += readyCount(c, a); return t; }
 
   function home() {
-    setBack(null); colors(null); document.title = "Estudia jugando · Gin/Ger Lab";
+    setBack("../"); colors(null); document.title = "Estudia jugando · Gin/Ger Lab";
     var basica = EJ.CURSOS.filter(function (c) { return c.nivel === "basica"; }), media = EJ.CURSOS.filter(function (c) { return c.nivel === "media"; });
     function cards(list) {
       return list.map(function (c) {
