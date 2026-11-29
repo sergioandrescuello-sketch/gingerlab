@@ -44,7 +44,9 @@ EJ.CURSOS = [
     hi: [[1, "Paisajes y recursos naturales de América", "🌎", true], [2, "Las grandes civilizaciones americanas: mayas, aztecas e incas", "🌽", true], [3, "Legado y presente de los pueblos originarios de América", "🪶", true], [4, "Democracia, derechos y participación en Chile", "🗳️", true]],
     le: [[1, "El poder de los libros", "📚", true], [2, "Cada uno es especial", "🦒", true], [3, "Hay lugar para todos", "🌈", true], [4, "Voces de los pueblos", "🗿", true], [5, "Y ahora… ¿qué hago?", "🤔", true]]
   } },
-  { id: "5b", nombre: "5° básico", nivel: "basica" },
+  { id: "5b", nombre: "5° básico", nivel: "basica", asig: {
+    ma: [[1, "Grandes números, operaciones y patrones", "🧮", true], [2, "Medidas de longitud, rectas, área y plano cartesiano", "📐", true], [3, "Fracciones, números decimales y álgebra", "🍕", true], [4, "Tablas, gráficos, promedio y probabilidades", "📊", true]]
+  } },
   { id: "6b", nombre: "6° básico", nivel: "basica", asig: {
     cn: [[2, "La Tierra y los seres vivos", "🌎", true], [3, "Energía y recursos energéticos", "⚡", true], [4, "La materia que nos rodea", "🧊", true]]
   } },
