@@ -48,7 +48,9 @@ EJ.CURSOS = [
     ma: [[1, "Grandes números, operaciones y patrones", "🧮", true], [2, "Medidas de longitud, rectas, área y plano cartesiano", "📐", true], [3, "Fracciones, números decimales y álgebra", "🍕", true], [4, "Tablas, gráficos, promedio y probabilidades", "📊", true]],
     hi: [[1, "El territorio chileno y sus características", "🏔️", true], [2, "Expansión y dominio europeo en América", "⛵", true], [3, "La Colonia", "🏛️", true], [4, "Derechos, deberes y participación", "🗳️", true]]
   } },
-  { id: "6b", nombre: "6° básico", nivel: "basica" },
+  { id: "6b", nombre: "6° básico", nivel: "basica", asig: {
+    cn: [[2, "La Tierra y los seres vivos", "🌎", true], [3, "Energía y recursos energéticos", "⚡", true], [4, "La materia que nos rodea", "🧊", true]]
+  } },
   { id: "7b", nombre: "7° básico", nivel: "basica" },
   { id: "8b", nombre: "8° básico", nivel: "basica" },
   { id: "1m", nombre: "1° medio", nivel: "media" },
