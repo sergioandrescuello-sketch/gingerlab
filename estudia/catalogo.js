@@ -1,0 +1,50 @@
+/* Catálogo de «Estudia jugando» · Gin/Ger Lab
+   Para agregar una unidad nueva:
+   1. Sube su archivo a la carpeta unidades/ (por ejemplo unidades/1b-cn-u2.js).
+   2. En la lista de abajo, cambia esa unidad de  lista:false  a  lista:true.  */
+window.EJ = window.EJ || {};
+
+EJ.ASIG = {
+  le: { nombre: "Lenguaje", emoji: "📖", c: "#e8467c", c2: "#ff8db3" },
+  ma: { nombre: "Matemática", emoji: "🔢", c: "#2f7cf6", c2: "#7fb3ff" },
+  cn: { nombre: "Ciencias Naturales", emoji: "🌱", c: "#1fa463", c2: "#6fd8a2" },
+  hi: { nombre: "Historia, Geografía y Cs. Sociales", corto: "Historia", emoji: "🗺️", c: "#f47b2a", c2: "#ffb27a" },
+  en: { nombre: "Inglés", emoji: "🇬🇧", c: "#7a4ff0", c2: "#b59bff" },
+  bi: { nombre: "Biología", emoji: "🧬", c: "#0f9d8a", c2: "#5fd3c2" },
+  fi: { nombre: "Física", emoji: "🧲", c: "#3b5bdb", c2: "#8ea2ff" },
+  qu: { nombre: "Química", emoji: "⚗️", c: "#c2255c", c2: "#f783ac" },
+  cc: { nombre: "Ciencias para la Ciudadanía", emoji: "🌍", c: "#2b8a3e", c2: "#8ce99a" },
+  ec: { nombre: "Educación Ciudadana", emoji: "🗳️", c: "#e67700", c2: "#ffc078" },
+  fl: { nombre: "Filosofía", emoji: "🤔", c: "#5f3dc4", c2: "#b197fc" }
+};
+
+/* u = [número, título, emoji, lista] */
+EJ.CURSOS = [
+  { id: "1b", nombre: "1° básico", nivel: "basica", asig: {
+    ma: [[1, "Números hasta 10, sumas y restas", "🖐️", true], [2, "Formas, números hasta 20 y patrones", "🔷", false], [3, "Sumas y restas hasta 20", "➕", false], [4, "Datos, medidas y figuras", "📏", false]],
+    cn: [[1, "Los sentidos y el cuidado del cuerpo", "👃", true], [2, "¿Qué seres vivos me rodean?", "🐞", false], [3, "¿Cómo son los materiales que nos rodean?", "🧱", false], [4, "¿Qué efectos provoca el Sol en nuestro planeta?", "☀️", false]],
+    hi: [[1, "Contamos historias", "📅", true], [2, "Vivimos en comunidad", "🏘️", false], [3, "Chile y sus paisajes", "🏔️", false], [4, "Diversidad cultural en Chile y el mundo", "🌎", false]],
+    le: [[1, "Unidad 1", "🔤", false], [2, "Unidad 2", "📝", false], [3, "Unidad 3", "📚", false], [4, "Unidad 4", "✏️", false]]
+  } },
+  { id: "2b", nombre: "2° básico", nivel: "basica" },
+  { id: "3b", nombre: "3° básico", nivel: "basica" },
+  { id: "4b", nombre: "4° básico", nivel: "basica" },
+  { id: "5b", nombre: "5° básico", nivel: "basica" },
+  { id: "6b", nombre: "6° básico", nivel: "basica" },
+  { id: "7b", nombre: "7° básico", nivel: "basica" },
+  { id: "8b", nombre: "8° básico", nivel: "basica" },
+  { id: "1m", nombre: "1° medio", nivel: "media" },
+  { id: "2m", nombre: "2° medio", nivel: "media" },
+  { id: "3m", nombre: "3° medio", nivel: "media" },
+  { id: "4m", nombre: "4° medio", nivel: "media" }
+];
+
+EJ.JUEGOS = [
+  { id: "quiz", nombre: "Cuestionario", emoji: "❓", desc: "Elige la respuesta correcta" },
+  { id: "memo", nombre: "Memorice", emoji: "🃏", desc: "Encuentra las parejas" },
+  { id: "une", nombre: "Une líneas", emoji: "🔗", desc: "Une cada palabra con su pareja" },
+  { id: "frase", nombre: "Completa la frase", emoji: "✍️", desc: "Elige la palabra que falta" },
+  { id: "ahorcado", nombre: "Ahorcado", emoji: "🌼", desc: "Adivina la palabra letra por letra" },
+  { id: "letras", nombre: "Palabra desordenada", emoji: "🔀", desc: "Ordena las letras" },
+  { id: "tarjetas", nombre: "Tarjetas de repaso", emoji: "📇", desc: "Repasa antes de jugar", estudio: true }
+];
