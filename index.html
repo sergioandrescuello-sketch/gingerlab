@@ -72,6 +72,11 @@ nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
 .game ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .game li{display:flex;gap:9px;align-items:baseline;font-weight:700;font-size:15.5px}
 .game li::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;background:var(--c);transform:translateY(-1px)}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acts .soon{margin-top:0}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;background:var(--c);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 4px 0 var(--c2);transition:transform .1s ease}
+.play:active{transform:translateY(2px)}
+.play:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
 .soon{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:#f4f1ec;color:var(--muted);font-weight:800;font-size:14px}
 .soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(244,123,42,.2)}
 
@@ -147,7 +152,7 @@ footer a{color:#fff;font-weight:700}
   <div class="in">
     <p class="kicker">Nuestros juegos</p>
     <h2 style="font-size:clamp(32px,5vw,48px)">Cinco formas de entrenar la cabeza</h2>
-    <p class="lead">Cada juego tiene una parte gratis para probar y un pago único opcional para desbloquearlo todo. Nunca suscripciones.</p>
+    <p class="lead">Cada juego tiene una parte gratis para probar y un pago único opcional para desbloquearlo todo. Nunca suscripciones. GeoMaster, GeoMétrica y BioMaster ya se pueden jugar gratis aquí mismo, en el navegador.</p>
     <div class="games" id="games"></div>
   </div>
 </section>
@@ -207,13 +212,13 @@ footer a{color:#fff;font-weight:700}
 <script>
 {
   const GAMES = [
-    { id: "geomaster", name: "GeoMaster", sub: "Geografía", age: "Desde 7 años", c: "#3d7bff", c2: "#1f49b8",
+    { id: "geomaster", play: "jugar/geomaster/", name: "GeoMaster", sub: "Geografía", age: "Desde 7 años", c: "#3d7bff", c2: "#1f49b8",
       desc: "Recorre el mundo girando un globo 3D, reconoce banderas, capitales y siluetas, y arma rompecabezas de mapas.",
       pts: ["Globo 3D para girar y explorar", "Banderas, capitales, siluetas y billetes", "Pasaporte con sellos de cada país"] },
-    { id: "geometrica", name: "GeoMétrica", sub: "Geometría", age: "Desde 7 años", c: "#8a5cff", c2: "#5631c9",
+    { id: "geometrica", play: "jugar/geometrica/", name: "GeoMétrica", sub: "Geometría", age: "Desde 7 años", c: "#8a5cff", c2: "#5631c9",
       desc: "Ángulos, triángulos, áreas, Pitágoras y círculos con figuras dibujadas a escala.",
       pts: ["6 mundos, de los ángulos a los círculos", "Traza tus propias líneas auxiliares", "Cada problema es distinto"] },
-    { id: "biomaster", name: "BioMaster", sub: "Ciencias Naturales", age: "1° a 8° básico", c: "#18b98d", c2: "#0b7e60",
+    { id: "biomaster", play: "jugar/biomaster/", name: "BioMaster", sub: "Ciencias Naturales", age: "1° a 8° básico", c: "#18b98d", c2: "#0b7e60",
       desc: "El cuerpo humano jugando: toca, nombra, ordena y clasifica con ilustraciones hechas para el juego.",
       pts: ["8 mundos del cuerpo humano", "Retos ajustados a tu curso", "Una explicación en cada respuesta"] },
     { id: "quimimaster", name: "QuimiMaster", sub: "Química", age: "Básica y media", c: "#ff7a3d", c2: "#d6402a",
@@ -235,7 +240,7 @@ footer a{color:#fff;font-weight:700}
         <h3>${esc(g.name)}<small>${esc(g.sub)} · ${esc(g.age)}</small></h3>
         <p>${esc(g.desc)}</p>
         <ul>${g.pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-        <span class="soon">Muy pronto en Google Play</span>
+        ${g.play ? `<div class="acts"><a class="play" href="${g.play}">▶ Jugar gratis aquí</a><span class="soon">App muy pronto en Google Play</span></div>` : `<span class="soon">Muy pronto en Google Play</span>`}
       </div>
     </article>`).join("");
 }
