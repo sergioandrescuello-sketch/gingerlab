@@ -45,6 +45,7 @@ EJ.CURSOS = [
     le: [[1, "El poder de los libros", "📚", true], [2, "Cada uno es especial", "🦒", true], [3, "Hay lugar para todos", "🌈", true], [4, "Voces de los pueblos", "🗿", true], [5, "Y ahora… ¿qué hago?", "🤔", true]]
   } },
   { id: "5b", nombre: "5° básico", nivel: "basica", asig: {
+    ma: [[1, "Grandes números, operaciones y patrones", "🧮", true], [2, "Medidas de longitud, rectas, área y plano cartesiano", "📐", true], [3, "Fracciones, números decimales y álgebra", "🍕", true], [4, "Tablas, gráficos, promedio y probabilidades", "📊", true]],
     hi: [[1, "El territorio chileno y sus características", "🏔️", true], [2, "Expansión y dominio europeo en América", "⛵", true], [3, "La Colonia", "🏛️", true], [4, "Derechos, deberes y participación", "🗳️", true]]
   } },
   { id: "6b", nombre: "6° básico", nivel: "basica" },
