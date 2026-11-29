@@ -45,6 +45,7 @@ EJ.CURSOS = [
     le: [[1, "El poder de los libros", "📚", true], [2, "Cada uno es especial", "🦒", true], [3, "Hay lugar para todos", "🌈", true], [4, "Voces de los pueblos", "🗿", true], [5, "Y ahora… ¿qué hago?", "🤔", true]]
   } },
   { id: "5b", nombre: "5° básico", nivel: "basica", asig: {
+    ma: [[1, "Grandes números, operaciones y patrones", "🧮", true], [2, "Medidas de longitud, rectas, área y plano cartesiano", "📐", true], [3, "Fracciones, números decimales y álgebra", "🍕", true], [4, "Tablas, gráficos, promedio y probabilidades", "📊", true]],
     cn: [[1, "El agua en el planeta", "🌊", true], [2, "Seres vivos y alimentación", "🥗", true], [3, "¿Cómo prevenir enfermedades?", "🦠", true], [4, "La electricidad en nuestra vida", "💡", true]]
   } },
   { id: "6b", nombre: "6° básico", nivel: "basica" },
