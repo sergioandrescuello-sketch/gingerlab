@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "7b", asig: "ma", n: 4,
   titulo: "Población, muestra, tablas, gráficos y probabilidades",
 
+  mate: {
+    gen: ["frec_rel", "sector", "frec_acum", "prob_dado", "prob"],
+    problemas: [
+      { p: "En una encuesta a 25 personas, 10 prefieren el verano. ¿Qué porcentaje es?", r: "40", u: "%", x: "10 : 25 = 0,4, que es el 40 %." },
+      { p: "Las frecuencias de una tabla son 5, 8, 4 y 3. ¿Cuántos datos hay en total?", r: "20", u: "datos", x: "5 + 8 + 4 + 3 = 20." },
+      { p: "En un gráfico circular, ¿cuántos grados mide un sector que representa el 20 %?", r: "72", u: "grados", x: "El 20 % de 360° es 0,2 · 360 = 72°." },
+      { p: "En un gráfico circular, un sector mide 180°. ¿Qué porcentaje representa?", r: "50", u: "%", x: "180° es la mitad de 360°, o sea el 50 %." },
+      { p: "Al lanzar un dado, ¿cuál es la probabilidad de obtener un número menor que 5? (como fracción)", r: "2/3", x: "Sirven 1, 2, 3 y 4: 4/6 = 2/3." },
+      { p: "En una bolsa hay 4 bolitas rojas y 6 azules. ¿Cuál es la probabilidad de sacar una azul? (como fracción)", r: "3/5", x: "6 azules de 10 bolitas: 6/10 = 3/5." },
+      { p: "Se lanzan una moneda y un dado. ¿Cuántos resultados posibles hay?", r: "12", u: "resultados", x: "2 resultados de la moneda por 6 del dado: 2 · 6 = 12." },
+      { p: "Una moneda se lanzó 50 veces y salió cara 27 veces. ¿Cuál fue la frecuencia relativa de cara, en %?", r: "54", u: "%", x: "27 : 50 = 0,54, que es el 54 %." }
+    ]
+  },
+
   conceptos: [
     { t: "POBLACIÓN", d: "Conjunto completo de personas o cosas que se quiere estudiar", e: "👥" },
     { t: "MUESTRA", d: "Parte de la población que se elige para hacer el estudio", e: "🧪" },
