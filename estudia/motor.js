@@ -181,8 +181,7 @@
     }).join("");
     var libros = (EJ.LIBROS || {})[cid + "-" + a], lh = "";
     if (libros) lh = '<h2 class="sec">🖨️ Mini libros para imprimir</h2><p class="libnota">Libros cortos de ejercicios para resolver en papel. Ábrelos o imprímelos en casa.</p><div class="libros">' + libros.map(function (l) {
-      return '<div class="libro"><span class="em">' + l.emoji + "</span><div><h3>" + esc(l.titulo) + "</h3><small>" + esc(l.desc) + '</small><div class="lbtn"><a class="btn soft" href="' + esc(l.pdf) + '" target="_blank" rel="noopener">👀 Ver PDF</a>' +
-        (l.imprimir ? '<a class="btn" href="' + esc(l.imprimir) + '" target="_blank" rel="noopener">🖨️ Mini libro para imprimir</a>' : "") + "</div></div></div>";
+      return '<div class="libro"><span class="em">' + l.emoji + "</span><div><h3>" + esc(l.titulo) + "</h3><small>" + esc(l.desc) + '</small><div class="lbtn"><a class="btn" href="' + esc(l.pdf) + '" target="_blank" rel="noopener">🖨️ Ver o imprimir</a></div></div></div>';
     }).join("") + "</div>";
     app.innerHTML = '<div class="uhead"><div class="k">' + esc(c.nombre) + '</div><h1>' + A.emoji + " " + esc(A.nombre) + '</h1></div><div class="list">' + rows + "</div>" + lh;
   }

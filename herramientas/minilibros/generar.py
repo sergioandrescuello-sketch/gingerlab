@@ -10,8 +10,7 @@ Para un curso nuevo, copia ejercicios_8b_ma.py como ejercicios_<curso>_ma.py y c
 CURSO, NOMBRE, UNIDADES, LIBRO1 y LIBRO2 (cada ejercicio con su check). El resto es igual.
 
 Crea en estudia/libros/:
-  <curso>-ma-libro1.pdf, <curso>-ma-libro2.pdf, <curso>-ma-libro3-soluciones.pdf   (páginas en orden, media carta)
-  ...-imprimir.pdf  (versión mini libro: 2 páginas por hoja carta, para imprimir por ambos lados y doblar)
+  <curso>-ma-libro1.pdf, <curso>-ma-libro2.pdf, <curso>-ma-libro3-soluciones.pdf   (hoja carta normal, una página por hoja)
 Cada libro lleva un código QR que abre la página de Matemática de su curso.
 """
 import glob, html, io, importlib, os, re, subprocess, sys, tempfile, base64
@@ -233,9 +232,6 @@ def libro_ejercicios(n, ejercicios, color):
                        f'<div class="rec"><b>Recuerda</b><ul>{rec}</ul></div>')
             out.append(f'<section class="pg" style="--uc:{U["color"]}">{top}' + "".join(ej(i, x) for i, x in g) + f'<div class="folio">{folio}</div></section>')
             folio += 1
-    # páginas de notas para que el total sea múltiplo de 4 (portada + intro + ejercicios + autoevaluación + contratapa)
-    while (folio + 1) % 4:
-        out.append(notas(folio)); folio += 1
     def tabla(lst):
         f = "".join(f'<tr><td>{i}</td><td>{x["u"]}</td><td>☐</td><td>☐</td><td>☐</td></tr>' for i, x in lst)
         return f'<table class="auto"><tr><th>Ej.</th><th>U.</th><th>¡Bien!</th><th>Casi</th><th>Repasar</th></tr>{f}</table>'
@@ -289,21 +285,18 @@ def numerar_y_unir(partes, destino, tmp):
     w.add_metadata({"/Title": os.path.basename(destino), "/Author": "Gin/Ger Lab"})
     with open(destino, "wb") as f: w.write(f)
 
-def imponer(origen, destino):
-    """Mini libro: hojas carta apaisadas, 2 páginas por cara, en orden de folleto (imprimir por ambos lados, borde corto)."""
-    r = PdfReader(origen); pages = list(r.pages); n = len(pages)
-    assert n % 4 == 0, n
-    W, H = float(pages[0].mediabox.width), float(pages[0].mediabox.height)
-    w = PdfWriter()
-    for s in range(n // 2):
-        if s % 2 == 0: izq, der = n - 1 - s, s
-        else: izq, der = s, n - 1 - s
-        hoja = PageObject.create_blank_page(width=2 * W, height=H)
-        hoja.merge_transformed_page(pages[izq], Transformation().translate(0, 0))
-        hoja.merge_transformed_page(pages[der], Transformation().translate(W, 0))
+def a_carta(ruta):
+    """Pasa cada página (diseñada en media carta) a una hoja carta normal, centrada y ampliada, para imprimir en casa."""
+    CW, CH, MARGEN = 8.5 * 72, 11 * 72, 0.25 * 72
+    r = PdfReader(ruta); w = PdfWriter()
+    for pg in r.pages:
+        W, H = float(pg.mediabox.width), float(pg.mediabox.height)
+        k = min((CW - 2 * MARGEN) / W, (CH - 2 * MARGEN) / H)
+        hoja = PageObject.create_blank_page(width=CW, height=CH)
+        hoja.merge_transformed_page(pg, Transformation().scale(k).translate((CW - W * k) / 2, (CH - H * k) / 2))
         w.add_page(hoja)
-    w.add_metadata({"/Title": os.path.basename(destino), "/Author": "Gin/Ger Lab"})
-    with open(destino, "wb") as f: w.write(f)
+    w.add_metadata({"/Title": os.path.basename(ruta), "/Author": "Gin/Ger Lab"})
+    with open(ruta, "wb") as f: w.write(f)
 
 def generar_curso(mod):
     global E
@@ -315,18 +308,17 @@ def generar_curso(mod):
         hechos = []
         for n, lib, color in ((1, E.LIBRO1, "#2f7cf6"), (2, E.LIBRO2, "#7a4ff0")):
             p = pdf(libro_ejercicios(n, lib, color), f"libro{n}", tmp)
-            k = len(PdfReader(p).pages); assert k % 4 == 0, f"Libro {n}: {k} páginas"
             dest = os.path.join(SALIDA, f"{c}-ma-libro{n}.pdf"); numerar_y_unir([p], dest, tmp); hechos.append(dest)
         # soluciones: portada + intro, páginas que fluyen, notas para completar múltiplo de 4, contratapa
         ini, flow = libro_soluciones()
         a = pdf("".join(ini) + "</body></html>", "sol_ini", tmp)
         b = pdf(head("s").replace("@page{size:5.5in 8.5in;margin:0}", "@page{size:5.5in 8.5in;margin:.42in .42in .5in}").replace(".flow{padding:.42in .42in .5in}", ".flow{padding:0}") + flow + "</body></html>", "sol_flow", tmp)
         nb = len(PdfReader(b).pages)
-        extra = (-(2 + nb + 1)) % 4
+        extra = 0  # ya no se arma cuadernillo: sin páginas de relleno
         c2 = pdf(head("n") + "".join(notas("") for _ in range(extra)) + contra() + "</body></html>", "sol_fin", tmp)
         dest = os.path.join(SALIDA, f"{c}-ma-libro3-soluciones.pdf"); numerar_y_unir([a, b, c2], dest, tmp); hechos.append(dest)
         for d in hechos:
-            imponer(d, d.replace(".pdf", "-imprimir.pdf"))
+            a_carta(d)
             print(os.path.relpath(d, RAIZ), len(PdfReader(d).pages), "páginas")
 
 def main():

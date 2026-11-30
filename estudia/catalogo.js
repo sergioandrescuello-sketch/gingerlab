@@ -104,36 +104,36 @@ EJ.JUEGOS_MA = [
 /* Mini libros para imprimir, por curso y asignatura */
 EJ.LIBROS = {
   "3b-ma": [
-    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/3b-ma-libro1.pdf", imprimir: "libros/3b-ma-libro1-imprimir.pdf" },
-    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/3b-ma-libro2.pdf", imprimir: "libros/3b-ma-libro2-imprimir.pdf" },
-    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/3b-ma-libro3-soluciones.pdf", imprimir: "libros/3b-ma-libro3-soluciones-imprimir.pdf" }
+    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/3b-ma-libro1.pdf" },
+    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/3b-ma-libro2.pdf" },
+    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/3b-ma-libro3-soluciones.pdf" }
   ],
   "7b-ma": [
-    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/7b-ma-libro1.pdf", imprimir: "libros/7b-ma-libro1-imprimir.pdf" },
-    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/7b-ma-libro2.pdf", imprimir: "libros/7b-ma-libro2-imprimir.pdf" },
-    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/7b-ma-libro3-soluciones.pdf", imprimir: "libros/7b-ma-libro3-soluciones-imprimir.pdf" }
+    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/7b-ma-libro1.pdf" },
+    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/7b-ma-libro2.pdf" },
+    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/7b-ma-libro3-soluciones.pdf" }
   ],
   "8b-ma": [
-    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/8b-ma-libro1.pdf", imprimir: "libros/8b-ma-libro1-imprimir.pdf" },
-    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/8b-ma-libro2.pdf", imprimir: "libros/8b-ma-libro2-imprimir.pdf" },
-    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/8b-ma-libro3-soluciones.pdf", imprimir: "libros/8b-ma-libro3-soluciones-imprimir.pdf" }
+    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/8b-ma-libro1.pdf" },
+    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/8b-ma-libro2.pdf" },
+    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/8b-ma-libro3-soluciones.pdf" }
   ],
   "5b-ma": [
-    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/5b-ma-libro1.pdf", imprimir: "libros/5b-ma-libro1-imprimir.pdf" },
-    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/5b-ma-libro2.pdf", imprimir: "libros/5b-ma-libro2-imprimir.pdf" },
-    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/5b-ma-libro3-soluciones.pdf", imprimir: "libros/5b-ma-libro3-soluciones-imprimir.pdf" }
+    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/5b-ma-libro1.pdf" },
+    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/5b-ma-libro2.pdf" },
+    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/5b-ma-libro3-soluciones.pdf" }
   ],
   "6b-ma": [
-    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/6b-ma-libro1.pdf", imprimir: "libros/6b-ma-libro1-imprimir.pdf" },
-    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/6b-ma-libro2.pdf", imprimir: "libros/6b-ma-libro2-imprimir.pdf" },
-    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/6b-ma-libro3-soluciones.pdf", imprimir: "libros/6b-ma-libro3-soluciones-imprimir.pdf" }
+    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/6b-ma-libro1.pdf" },
+    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/6b-ma-libro2.pdf" },
+    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/6b-ma-libro3-soluciones.pdf" }
   ]
 };
 
 /* Matemática 4° básico: juegos de ejercicios y mini libros */
 EJ.MATE["4b"] = true;
 EJ.LIBROS["4b-ma"] = [
-  { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 5 unidades", emoji: "📘", pdf: "libros/4b-ma-libro1.pdf", imprimir: "libros/4b-ma-libro1-imprimir.pdf" },
-  { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 5 unidades", emoji: "📗", pdf: "libros/4b-ma-libro2.pdf", imprimir: "libros/4b-ma-libro2-imprimir.pdf" },
-  { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/4b-ma-libro3-soluciones.pdf", imprimir: "libros/4b-ma-libro3-soluciones-imprimir.pdf" }
+  { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 5 unidades", emoji: "📘", pdf: "libros/4b-ma-libro1.pdf" },
+  { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 5 unidades", emoji: "📗", pdf: "libros/4b-ma-libro2.pdf" },
+  { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/4b-ma-libro3-soluciones.pdf" }
 ];
