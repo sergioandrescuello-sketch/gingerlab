@@ -59,7 +59,8 @@ EJ.CURSOS = [
   { id: "7b", nombre: "7° básico", nivel: "basica", asig: {
     ma: [[1, "Números enteros, fracciones, decimales y porcentajes", "➖", true], [2, "Lenguaje algebraico y proporcionalidad", "⚖️", true], [3, "Plano cartesiano, vectores, círculo y construcciones geométricas", "⭕", true], [4, "Población, muestra, tablas, gráficos y probabilidades", "🎲", true]],
     cn: [[1, "La materia en nuestras vidas", "🧪", true], [2, "Las fuerzas y la Tierra", "🌋", true], [3, "¿Cómo se defiende nuestro cuerpo?", "🛡️", true]],
-    hi: [[1, "Primeras sociedades agrícolas y civilizaciones", "🌾", true], [2, "La Antigüedad clásica", "🏛️", true], [3, "La Edad Media", "🏰", true], [4, "Civilizaciones de América", "🌽", true]]
+    hi: [[1, "Primeras sociedades agrícolas y civilizaciones", "🌾", true], [2, "La Antigüedad clásica", "🏛️", true], [3, "La Edad Media", "🏰", true], [4, "Civilizaciones de América", "🌽", true]],
+    le: [[1, "¿Qué me hace sentir bien?", "💖", true], [2, "¿Cómo construimos comunidad?", "🤝", true], [3, "Somos naturaleza", "🐋", true], [4, "¿Qué nos cuenta el mundo?", "📰", true]]
   } },
   { id: "8b", nombre: "8° básico", nivel: "basica" },
   { id: "1m", nombre: "1° medio", nivel: "media" },
