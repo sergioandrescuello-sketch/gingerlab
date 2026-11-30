@@ -180,9 +180,8 @@
       return '<a class="row" href="#/u/' + uid + '"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag ok">⭐ ' + unitStars(uid) + "/" + maxStars(uid) + "</span></a>";
     }).join("");
     var libros = (EJ.LIBROS || {})[cid + "-" + a], lh = "";
-    if (libros) lh = '<h2 class="sec">🖨️ Mini libros para imprimir</h2><p class="libnota">Ejercicios para resolver en papel. Para armar el mini libro: imprime en hoja carta por ambos lados (giro por el borde corto), dobla las hojas por la mitad y engrapa al centro.</p><div class="libros">' + libros.map(function (l) {
-      return '<div class="libro"><span class="em">' + l.emoji + "</span><div><h3>" + esc(l.titulo) + "</h3><small>" + esc(l.desc) + '</small><div class="lbtn"><a class="btn soft" href="' + esc(l.pdf) + '" target="_blank" rel="noopener">👀 Ver PDF</a>' +
-        (l.imprimir ? '<a class="btn" href="' + esc(l.imprimir) + '" target="_blank" rel="noopener">🖨️ Mini libro para imprimir</a>' : "") + "</div></div></div>";
+    if (libros) lh = '<h2 class="sec">🖨️ Mini libros para imprimir</h2><p class="libnota">Libros cortos de ejercicios para resolver en papel. Ábrelos o imprímelos en casa.</p><div class="libros">' + libros.map(function (l) {
+      return '<div class="libro"><span class="em">' + l.emoji + "</span><div><h3>" + esc(l.titulo) + "</h3><small>" + esc(l.desc) + '</small><div class="lbtn"><a class="btn" href="' + esc(l.pdf) + '" target="_blank" rel="noopener">🖨️ Ver o imprimir</a></div></div></div>';
     }).join("") + "</div>";
     app.innerHTML = '<div class="uhead"><div class="k">' + esc(c.nombre) + '</div><h1>' + A.emoji + " " + esc(A.nombre) + '</h1></div><div class="list">' + rows + "</div>" + lh;
   }

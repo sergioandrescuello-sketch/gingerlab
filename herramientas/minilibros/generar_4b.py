@@ -5,8 +5,7 @@ Uso (desde la raíz del repositorio):  python3 herramientas/minilibros/generar_4
 Necesita Python 3 con pypdf y segno (código QR), y Node con playwright (Chromium).
 Usa imprimir.js (el mismo de 8° básico) para pasar el HTML a PDF.
 Crea en estudia/libros/:
-  4b-ma-libro1.pdf, 4b-ma-libro2.pdf, 4b-ma-libro3-soluciones.pdf   (páginas en orden, media carta)
-  ...-imprimir.pdf  (versión mini libro: 2 páginas por hoja carta, para imprimir por ambos lados y doblar)
+  4b-ma-libro1.pdf, 4b-ma-libro2.pdf, 4b-ma-libro3-soluciones.pdf   (hoja carta normal, una página por hoja)
 Cada libro trae un código QR que lleva a la página de Matemática 4° básico.
 """
 import html, os, re, subprocess, sys, tempfile
@@ -326,21 +325,18 @@ def unir(partes, destino):
     w.add_metadata({"/Title": os.path.basename(destino), "/Author": "Gin/Ger Lab"})
     with open(destino, "wb") as f: w.write(f)
 
-def imponer(origen, destino):
-    """Mini libro: hojas carta apaisadas, 2 páginas por cara, en orden de folleto (imprimir por ambos lados, borde corto)."""
-    r = PdfReader(origen); pages = list(r.pages); n = len(pages)
-    assert n % 4 == 0, n
-    W, H = float(pages[0].mediabox.width), float(pages[0].mediabox.height)
-    w = PdfWriter()
-    for s in range(n // 2):
-        if s % 2 == 0: izq, der = n - 1 - s, s
-        else: izq, der = s, n - 1 - s
-        hoja = PageObject.create_blank_page(width=2 * W, height=H)
-        hoja.merge_transformed_page(pages[izq], Transformation().translate(0, 0))
-        hoja.merge_transformed_page(pages[der], Transformation().translate(W, 0))
+def a_carta(ruta):
+    """Pasa cada página (diseñada en media carta) a una hoja carta normal, centrada y ampliada, para imprimir en casa."""
+    CW, CH, MARGEN = 8.5 * 72, 11 * 72, 0.25 * 72
+    r = PdfReader(ruta); w = PdfWriter()
+    for pg in r.pages:
+        W, H = float(pg.mediabox.width), float(pg.mediabox.height)
+        k = min((CW - 2 * MARGEN) / W, (CH - 2 * MARGEN) / H)
+        hoja = PageObject.create_blank_page(width=CW, height=CH)
+        hoja.merge_transformed_page(pg, Transformation().scale(k).translate((CW - W * k) / 2, (CH - H * k) / 2))
         w.add_page(hoja)
-    w.add_metadata({"/Title": os.path.basename(destino), "/Author": "Gin/Ger Lab"})
-    with open(destino, "wb") as f: w.write(f)
+    w.add_metadata({"/Title": os.path.basename(ruta), "/Author": "Gin/Ger Lab"})
+    with open(ruta, "wb") as f: w.write(f)
 
 def main():
     E.verificar()
@@ -351,17 +347,16 @@ def main():
         hechos = []
         for n, lib, color in ((1, E.LIBRO1, "#2f7cf6"), (2, E.LIBRO2, "#7a4ff0")):
             p = pdf(libro_ejercicios(n, lib, color), f"libro{n}", tmp)
-            k = len(PdfReader(p).pages); assert k % 4 == 0, f"Libro {n}: {k} páginas"
             dest = os.path.join(SALIDA, f"{CODIGO}-libro{n}.pdf"); unir([p], dest); hechos.append(dest)
         ini, flow = libro_soluciones()
         a = pdf("".join(ini) + "</body></html>", "sol_ini", tmp)
         b = pdf(head("s", "@page{size:5.5in 8.5in;margin:.42in .42in .5in}") + flow + "</body></html>", "sol_flow", tmp)
         nb = len(PdfReader(b).pages)
-        extra = (-(2 + nb + 1)) % 4
+        extra = 0  # ya no se arma cuadernillo: sin páginas de relleno
         c = pdf(head("n") + "".join(notas() for _ in range(extra)) + contra() + "</body></html>", "sol_fin", tmp)
         dest = os.path.join(SALIDA, f"{CODIGO}-libro3-soluciones.pdf"); unir([a, b, c], dest); hechos.append(dest)
         for d in hechos:
-            imponer(d, d.replace(".pdf", "-imprimir.pdf"))
+            a_carta(d)
             print(os.path.relpath(d, RAIZ), len(PdfReader(d).pages), "páginas")
 
 if __name__ == "__main__":
