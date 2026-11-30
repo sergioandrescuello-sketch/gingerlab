@@ -63,7 +63,8 @@ EJ.CURSOS = [
     le: [[1, "¿Qué me hace sentir bien?", "💖", true], [2, "¿Cómo construimos comunidad?", "🤝", true], [3, "Somos naturaleza", "🐋", true], [4, "¿Qué nos cuenta el mundo?", "📰", true]]
   } },
   { id: "8b", nombre: "8° básico", nivel: "basica", asig: {
-    ma: [[1, "Enteros, racionales, potencias, raíz cuadrada y variaciones porcentuales", "√", true], [2, "Expresiones algebraicas, ecuaciones, inecuaciones y funciones", "📈", true], [3, "Teorema de Pitágoras, transformaciones isométricas, prismas y cilindros", "📐", true], [4, "Gráficos, cuartiles, percentiles, conteo y probabilidades", "🎲", true]]
+    ma: [[1, "Enteros, racionales, potencias, raíz cuadrada y variaciones porcentuales", "√", true], [2, "Expresiones algebraicas, ecuaciones, inecuaciones y funciones", "📈", true], [3, "Teorema de Pitágoras, transformaciones isométricas, prismas y cilindros", "📐", true], [4, "Gráficos, cuartiles, percentiles, conteo y probabilidades", "🎲", true]],
+    hi: [[1, "La Edad Moderna", "🖋️", true], [2, "Sociedad colonial", "⛪", true], [3, "Ideas ilustradas y revoluciones", "💡", true], [4, "La región en América y Chile", "🗺️", true]]
   } },
   { id: "1m", nombre: "1° medio", nivel: "media" },
   { id: "2m", nombre: "2° medio", nivel: "media" },
