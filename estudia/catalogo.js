@@ -62,7 +62,9 @@ EJ.CURSOS = [
     hi: [[1, "Primeras sociedades agrícolas y civilizaciones", "🌾", true], [2, "La Antigüedad clásica", "🏛️", true], [3, "La Edad Media", "🏰", true], [4, "Civilizaciones de América", "🌽", true]],
     le: [[1, "¿Qué me hace sentir bien?", "💖", true], [2, "¿Cómo construimos comunidad?", "🤝", true], [3, "Somos naturaleza", "🐋", true], [4, "¿Qué nos cuenta el mundo?", "📰", true]]
   } },
-  { id: "8b", nombre: "8° básico", nivel: "basica" },
+  { id: "8b", nombre: "8° básico", nivel: "basica", asig: {
+    ma: [[1, "Enteros, racionales, potencias, raíz cuadrada y variaciones porcentuales", "√", true], [2, "Expresiones algebraicas, ecuaciones, inecuaciones y funciones", "📈", true], [3, "Teorema de Pitágoras, transformaciones isométricas, prismas y cilindros", "📐", true], [4, "Gráficos, cuartiles, percentiles, conteo y probabilidades", "🎲", true]]
+  } },
   { id: "1m", nombre: "1° medio", nivel: "media" },
   { id: "2m", nombre: "2° medio", nivel: "media" },
   { id: "3m", nombre: "3° medio", nivel: "media" },
