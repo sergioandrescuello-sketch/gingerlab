@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "4b", asig: "ma", n: 5,
   titulo: "Encuestas, gráficos y experimentos aleatorios",
 
+  mate: {
+    gen: ["b4_total", "b4_dif", "b4_picto", "b4_picto_inv", "b4_dado"],
+    problemas: [
+      { p: "En una encuesta, 12 niños eligieron perro, 9 gato y 4 pez. ¿Cuántos respondieron?", r: "25", u: "niños", x: "12 + 9 + 4 = 25." },
+      { p: "Fútbol tuvo 15 votos y básquetbol 8. ¿Cuántos votos más tuvo fútbol?", r: "7", u: "votos", x: "15 − 8 = 7." },
+      { p: "En un pictograma cada ⭐ vale 3. ¿Cuánto valen 5 ⭐?", r: "15", x: "5 • 3 = 15." },
+      { p: "Cada 🌳 vale 5 árboles. ¿Cuántos 🌳 se dibujan para 35 árboles?", r: "7", u: "🌳", x: "35 : 5 = 7." },
+      { p: "Lanzas un dado. ¿Cuántos resultados posibles hay?", r: "6", u: "resultados", x: "Puede salir 1, 2, 3, 4, 5 o 6." },
+      { p: "Lanzas un dado. ¿Cuántos resultados son números pares?", r: "3", u: "resultados", x: "Los pares son 2, 4 y 6." },
+      { p: "Una ruleta tiene 8 partes iguales: 5 rojas y el resto azules. ¿Cuántas partes son azules?", r: "3", u: "partes", x: "8 − 5 = 3." },
+      { p: "Lanzas una moneda y un dado al mismo tiempo. ¿Cuántos resultados posibles hay?", r: "12", u: "resultados", x: "Cara con 1 al 6 y sello con 1 al 6: 6 + 6 = 12." }
+    ]
+  },
+
   conceptos: [
     { t: "ENCUESTA", d: "Preguntas que se hacen a varias personas para reunir información", e: "📋" },
     { t: "DATOS", d: "Información que se reúne para estudiarla", e: "🗂️" },

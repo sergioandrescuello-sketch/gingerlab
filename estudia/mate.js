@@ -124,6 +124,53 @@
     prob: function () { var r = ri(1, 8), b = ri(1, 8); return { q: "🔴 " + r + "   🔵 " + b + "   →  P(🔴)", a: R(r, r + b), w: [R(r, b), R(b, r + b)] }; }
   };
 
+  /* ---------- 4° básico (generadores b4_*) ---------- */
+  (function () {
+    var X = " • ";
+    function hm(h, m) { return h + ":" + (m < 10 ? "0" : "") + m; }
+    var B4 = {
+      /* U1: números hasta 10 000 y operaciones */
+      b4_suma: function () { var a = ri(1000, 6999), b = ri(100, 9999 - a); return { q: a + " + " + b, a: R(a + b), w: [R(a + b - 10), R(a + b + 100)] }; },
+      b4_resta: function () { var a = ri(2000, 9999), b = ri(100, a - 100); return { q: a + " " + MINUS + " " + b, a: R(a - b), w: [R(a - b + 10), R(a - b - 100)] }; },
+      b4_mult: function () { var a = Math.random() < 0.5 ? ri(12, 99) : ri(101, 999), b = ri(2, 9); return { q: a + X + b, a: R(a * b), w: [R(a * b + b), R(a * (b - 1))] }; },
+      b4_tabla: function () { var a = ri(2, 10), b = ri(2, 10); return { q: a + X + b, a: R(a * b), w: [R(a * b + a), R(a + b)] }; },
+      b4_div: function () { var b = ri(2, 9), c = ri(3, Math.floor(99 / b)); return { q: (b * c) + " : " + b, a: R(c), w: [R(c + 1), R(c - 1)] }; },
+      b4_valor: function () { var n, s, k, d; do { n = ri(1000, 9999); s = String(n); k = ri(0, 3); d = +s[k]; } while (!d || s.split(String(d)).length !== 2); var v = d * Math.pow(10, 3 - k); return { q: "¿Cuánto vale el " + d + " en " + n + "?", pide: "Vale = ?", a: R(v), w: [R(d), R(v === d ? d * 10 : v / 10)] }; },
+      b4_redondeo: function () { var a = pick([10, 100, 1000]), n = ri(1001, 9899), r = Math.floor((n + a / 2) / a) * a; if (n % a === 0) n += 3; r = Math.floor((n + a / 2) / a) * a; return { q: "Redondea " + n + " a la " + (a === 10 ? "decena" : a === 100 ? "centena" : "unidad de mil"), pide: "Resultado = ?", a: R(r), w: [R(Math.floor(n / a) * a === r ? r + a : Math.floor(n / a) * a), R(r + (a === 1000 ? 100 : a * 10))] }; },
+      b4_ec: function () {
+        if (Math.random() < 0.5) { var x = ri(10, 900), b = ri(50, 999), c = x + b; return { q: "x + " + b + " = " + c, pide: "x = ?", a: R(x), w: [R(c + b), R(x + 10)] }; }
+        var y = ri(2, 10), k = ri(2, 9); return { q: k + X + "x = " + (k * y), pide: "x = ?", a: R(y), w: [R(k * y - k), R(y + 1)] };
+      },
+      /* U2: ángulos */
+      b4_giro: function () { var f = pick([[1, 4], [1, 2], [3, 4], [1, 1]]), g = 360 * f[0] / f[1]; return { q: (f[1] === 1 ? "1 vuelta" : f[0] + "/" + f[1] + " de vuelta") + " en grados", a: R(g), w: [R(g === 90 ? 45 : g / 2), R(f[0] * 100 / f[1])] }; },
+      b4_reloj: function () { var h = ri(1, 6); return { q: "🕐 Ángulo a las " + h + ":00", a: R(30 * h), w: [R(h === 3 ? 60 : 90), R(h * 10)] }; },
+      b4_falta: function () { var t = pick([90, 180]), a = ri(2, t / 5 - 1) * 5; return { q: a + "° + ? = " + t + "°", pide: "? = ?", a: R(t - a), w: [R(t + a), R((t === 90 ? 180 : 90) - a)] }; },
+      b4_cuerpos: function () { var c = pick([["Caras de un cubo", 6, 8], ["Vértices de un cubo", 8, 6], ["Aristas de un cubo", 12, 8], ["Caras de una pirámide de base cuadrada", 5, 4], ["Vértices de una pirámide de base cuadrada", 5, 4], ["Aristas de una pirámide de base cuadrada", 8, 6], ["Caras de un prisma de base triangular", 5, 3], ["Aristas de un prisma de base triangular", 9, 6]]); return { q: c[0], a: R(c[1]), w: [R(c[2]), R(c[1] + 2)] }; },
+      /* U3: fracciones y decimales */
+      b4_fsuma: function () { var d, a, b; do { d = ri(3, 12); a = ri(1, d - 2); b = ri(1, d - 1 - a); } while (gcd(a + b, d) !== 1); return { q: a + "/" + d + " + " + b + "/" + d, a: R(a + b, d), w: [R(a + b, 2 * d), R(a + b + 1, d)] }; },
+      b4_fresta: function () { var d, a, b; do { d = ri(3, 12); a = ri(2, d); b = ri(1, a - 1); } while (gcd(a - b, d) !== 1); return { q: a + "/" + d + " " + MINUS + " " + b + "/" + d, a: R(a - b, d), w: [R(a + b, d), R(a - b + 1, d)] }; },
+      b4_fequiv: function () { var p = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [1, 5]]), k = ri(2, 4); return { q: p[0] + "/" + p[1] + " = ?/" + (p[1] * k), pide: "? = ?", a: R(p[0] * k), w: [R(p[0] + k), R(p[0] * k + 1)] }; },
+      b4_dec: function () { var c = Math.random() < 0.5, n = c ? ri(1, 99) : ri(1, 9), d = c ? 100 : 10; return { q: n + "/" + d + " en número decimal", a: R(n, d), w: [R(n, c ? 10 : 100), R(n + 1, d)], dec: true }; },
+      b4_dsuma: function () { var a = ri(1, 40), b = ri(1, 40), d = pick([10, 10, 100]), res = Math.random() < 0.4 && a !== b; if (res && a < b) { var t = a; a = b; b = t; } return { q: show(R(a, d), true) + (res ? " " + MINUS + " " : " + ") + show(R(b, d), true), a: R(res ? a - b : a + b, d), w: [R(res ? a - b : a + b, d === 10 ? 100 : 10), R((res ? a - b : a + b) + 1, d)], dec: true }; },
+      b4_fde: function () { var d = pick([2, 3, 4, 5, 10]), n = ri(1, d - 1), k = ri(2, 10); return { q: n + "/" + d + " de " + (d * k), a: R(n * k), w: [R(k), R(d * k - n * k === n * k ? n * k + 1 : d * k - n * k)] }; },
+      /* U4: tiempo, longitud, área y volumen */
+      b4_hmin: function () { var h = ri(2, 9); return Math.random() < 0.5 ? { q: h + " h en minutos", a: R(60 * h), w: [R(100 * h), R(60 * h - 60)] } : { q: (60 * h) + " min en horas", a: R(h), w: [R(6 * h), R(h + 1)] }; },
+      b4_minseg: function () { var m = ri(2, 9); return { q: m + " min en segundos", a: R(60 * m), w: [R(100 * m), R(60 * m + 60)] }; },
+      b4_mcm: function () { var m = ri(2, 15); return Math.random() < 0.5 ? { q: m + " m en cm", a: R(100 * m), w: [R(10 * m), R(1000 * m)] } : { q: (100 * m) + " cm en m", a: R(m), w: [R(10 * m), R(m * 1000)] }; },
+      b4_kmm: function () { var k = ri(2, 9); return { q: k + " km en metros", a: R(1000 * k), w: [R(100 * k), R(10000 * k)] }; },
+      b4_area: function () { var a = ri(2, 10), b = ri(2, 9); return { q: "Área de " + a + " cm × " + b + " cm (en cm²)", a: R(a * b), w: [R(2 * (a + b)), R(a + b)] }; },
+      b4_vol: function () { var a = ri(2, 5), b = ri(2, 4), c = ri(2, 4); return { q: "🧊 Cubitos en una caja de " + a + " × " + b + " × " + c, a: R(a * b * c), w: [R(a + b + c), R(a * b)] }; },
+      b4_durac: function () { var h = ri(7, 17), m1 = pick([0, 5, 10, 15, 20, 30]), d = pick([15, 20, 25, 30, 35, 40, 45, 50]), t = h * 60 + m1 + d; return { q: "🕐 Minutos de " + hm(h, m1) + " a " + hm(Math.floor(t / 60), t % 60), a: R(d), w: [R(d + 10), R(d === 45 ? 55 : 45)] }; },
+      /* U5: datos y azar */
+      b4_total: function () { var a = ri(3, 15), b = ri(3, 15), c = ri(3, 15); return { q: "Votos: 🍎 " + a + "   🍌 " + b + "   🍇 " + c + "  →  total", a: R(a + b + c), w: [R(a + b + c + 1), R(Math.max(a, b, c))] }; },
+      b4_dif: function () { var a = ri(8, 20), b = ri(2, a - 1); return { q: "⚽ " + a + " votos   🏀 " + b + " votos  →  diferencia", a: R(a - b), w: [R(a + b), R(a - b + 1)] }; },
+      b4_picto: function () { var v = ri(2, 5), n = ri(2, 6), e = pick(["⭐", "🌳", "📚", "🍎"]); return { q: "Si " + e + " = " + v + ",  " + new Array(n + 1).join(e) + " en total", a: R(v * n), w: [R(n), R(v + n)] }; },
+      b4_picto_inv: function () { var v = pick([2, 3, 4, 5, 10]), n = ri(2, 7), e = pick(["⭐", "🌳", "📚", "🍎"]); return { q: "Si " + e + " = " + v + ", para " + (v * n) + " se dibujan…", pide: "Dibujos = ?", a: R(n), w: [R(v * n), R(n + 1)] }; },
+      b4_dado: function () { var t = pick(["mayores que", "menores que"]), k = ri(2, 5), c = t === "mayores que" ? 6 - k : k - 1; return { q: "🎲 Resultados del dado " + t + " " + k, a: R(c), w: [R(c + 1), R(6 - c)] }; }
+    };
+    Object.keys(B4).forEach(function (k) { G[k] = B4[k]; });
+  })();
+
   /* da un ejercicio de la unidad, con errores típicos distintos de la respuesta */
   function ejercicio(U) {
     var lista = (U.mate && U.mate.gen) || [], name = pick(lista), g = G[name] ? G[name]() : null;
