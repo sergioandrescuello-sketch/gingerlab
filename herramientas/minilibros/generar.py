@@ -129,7 +129,7 @@ def head(titulo):
 LOGO = "file://" + os.path.join(FUENTES, "logo.png")
 
 def portada(libro, color, texto):
-    syms = [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("x²", "#e8467c"), ("√", "#0f9d8a"), ("π", "#ffc83d"), ("%", "#3b5bdb")]
+    syms = getattr(E, "SIMBOLOS", None) or [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("x²", "#e8467c"), ("√", "#0f9d8a"), ("π", "#ffc83d"), ("%", "#3b5bdb")]
     s = "".join(f'<span style="background:{c}">{t}</span>' for t, c in syms)
     return f'''<section class="pg cover" style="--bc:{color}">
 <div class="top"><img src="{LOGO}" alt=""><span>Estudia <b>jugando</b></span></div>
