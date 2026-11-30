@@ -64,8 +64,9 @@
   }
   EJ.say = say; EJ.speakable = speakable;
   var actx = null;
+  /* de 3° en adelante el botón solo silencia la voz: los sonidos de acierto/error siempre suenan */
   function beep(kind) {
-    if (!voz) return;
+    if (!voz && vozGrupo === "peq") return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       var notes = kind === "ok" ? [660, 880] : kind === "win" ? [523, 659, 784, 1047] : [220, 180];
