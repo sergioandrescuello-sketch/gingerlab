@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "5b", asig: "ma", n: 3,
   titulo: "Fracciones, números decimales y álgebra",
 
+  mate: {
+    gen: ["g5_frac_igual", "g5_frac_suma", "g5_frac_equiv", "g5_impropia", "g5_frac_dec", "g5_dec_op", "g5_ec", "g5_expr"],
+    problemas: [
+      { p: "Lucas comió 2/8 de una torta y Sofía 3/8. ¿Qué fracción de la torta comieron?", r: "5/8", x: "2/8 + 3/8 = 5/8." },
+      { p: "De una pizza quedaban 3/4. Martina comió 1/4. ¿Qué fracción queda ahora?", r: "1/2", x: "3/4 − 1/4 = 2/4, que es lo mismo que 1/2." },
+      { p: "Una botella tiene 1,5 litros de jugo y otra 0,75 litros. ¿Cuántos litros hay en total?", r: "2,25", u: "litros", x: "1,50 + 0,75 = 2,25 litros." },
+      { p: "Un saltador llegó a 3,45 m y otro a 2,9 m. ¿Cuántos metros más saltó el primero?", r: "0,55", u: "m", x: "3,45 − 2,90 = 0,55 m." },
+      { p: "Tenía algunas fichas y gané 14. Ahora tengo 50. ¿Cuántas tenía?", r: "36", u: "fichas", x: "x + 14 = 50, entonces x = 50 − 14 = 36." },
+      { p: "Gasté $350 y me quedaron $480. ¿Cuánto dinero tenía?", r: "830", u: "pesos", x: "x − 350 = 480, entonces x = 480 + 350 = 830." },
+      { p: "Un queque se cortó en 10 trozos iguales y se comieron 7. ¿Qué parte se comieron, escrita como número decimal?", r: "0,7", x: "7/10 = 0,7." },
+      { p: "Cada entrada cuesta $3.000. Van 4 personas y además pagan $2.000 de estacionamiento. ¿Cuánto pagan en total?", r: "14000", u: "pesos", x: "3 000 • 4 + 2 000 = 12 000 + 2 000 = 14 000." }
+    ]
+  },
+
   conceptos: [
     { t: "NUMERADOR", d: "Número de arriba: cuántas partes se toman", e: "⬆️" },
     { t: "DENOMINADOR", d: "Número de abajo: en cuántas partes iguales se divide el entero", e: "⬇️" },

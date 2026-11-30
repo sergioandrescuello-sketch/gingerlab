@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "5b", asig: "ma", n: 4,
   titulo: "Tablas, gráficos, promedio y probabilidades",
 
+  mate: {
+    gen: ["g5_promedio", "g5_votos", "g5_dif", "g5_tallo"],
+    problemas: [
+      { p: "Sofía tuvo las notas 5, 6, 7 y 6. ¿Cuál es su promedio?", r: "6", x: "5 + 6 + 7 + 6 = 24 y 24 : 4 = 6." },
+      { p: "Un jugador anotó 3, 5, 0 y 4 goles en cuatro partidos. ¿Cuál es su promedio de goles?", r: "3", u: "goles", x: "3 + 5 + 0 + 4 = 12 y 12 : 4 = 3. El partido con 0 también cuenta." },
+      { p: "En una votación hubo: fútbol 12, básquetbol 8 y vóleibol 5. ¿Cuántos estudiantes votaron?", r: "25", u: "estudiantes", x: "12 + 8 + 5 = 25." },
+      { p: "En un gráfico de barras, perros tiene 14 votos y gatos 9. ¿Cuántos votos más tiene perros?", r: "5", u: "votos", x: "14 − 9 = 5." },
+      { p: "En un diagrama de tallo y hojas aparece: tallo 4 | hojas 1 3 8. ¿Cuál es el mayor de esos datos?", r: "48", x: "El tallo da las decenas y la hoja la unidad: 41, 43 y 48. El mayor es 48." },
+      { p: "Las temperaturas de 3 días fueron 12, 15 y 18 °C. ¿Cuál fue la temperatura promedio?", r: "15", u: "°C", x: "12 + 15 + 18 = 45 y 45 : 3 = 15." },
+      { p: "En una bolsa hay 5 bolitas rojas, 3 azules y 2 verdes. ¿Cuántas bolitas hay en total?", r: "10", u: "bolitas", x: "5 + 3 + 2 = 10." },
+      { p: "El promedio de 3 números es 10. Dos de ellos son 8 y 9. ¿Cuál es el tercero?", r: "13", x: "La suma debe ser 10 • 3 = 30, y 30 − 8 − 9 = 13." }
+    ]
+  },
+
   conceptos: [
     { t: "DATOS", d: "Información que se reúne para analizarla", e: "🗂️" },
     { t: "ENCUESTA", d: "Preguntas que se hacen a varias personas para reunir datos", e: "📝" },
