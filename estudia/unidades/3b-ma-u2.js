@@ -1,10 +1,54 @@
 /* 3° básico · Matemática · Unidad 2
    Actividades originales de Gin/Ger Lab basadas en los contenidos del currículum nacional.
    (Formato explicado en unidades/1b-cn-u1.js) */
+/* Generadores de ejercicios de 3° básico para los juegos de cálculo (mate.js).
+   Cada uno da { q: operación, a: respuesta, w: [errores típicos], pide?: texto bajo la operación }. */
+(function () {
+  var M = EJ.MATE = EJ.MATE || {}, G = M.gen = M.gen || {}, R = M.R;
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  /* tablas del 2, 3, 4, 5, 6, 8 y 10 */
+  G.b3_tabla = function () { var a = pick([2, 3, 4, 5, 6, 8, 10]), b = ri(2, 10); if (Math.random() < 0.5) { var t = a; a = b; b = t; } return { q: a + " • " + b, a: R(a * b), w: [R(a + b), R(a * b + a), R(a * b - b)] }; };
+  G.b3_div = function () { var a = pick([2, 3, 4, 5, 6, 8, 10]), b = ri(2, 10); return { q: a * b + " : " + a, a: R(b), w: [R(b + 1), R(a * b - a), R(b - 1)] }; };
+  /* sumas repetidas */
+  G.b3_repetida = function () { var a = pick([2, 3, 4, 5, 6, 8, 10]), n = ri(3, 5); var s = []; for (var i = 0; i < n; i++) s.push(a); return { q: s.join(" + "), a: R(a * n), w: [R(a + n), R(a * (n + 1))] }; };
+  /* patrones numéricos */
+  G.b3_patron = function () {
+    var k = pick([2, 3, 4, 5, 6, 10, 20, 25]), baja = Math.random() < 0.3, a = ri(1, 40) + (baja ? 5 * k : 0), s = baja ? -k : k;
+    return { q: a + ", " + (a + s) + ", " + (a + 2 * s) + ", " + (a + 3 * s) + ", ___", pide: "Sigue = ?", a: R(a + 4 * s), w: [R(a + 4 * s + 1), R(a + 3 * s - s * 2), R(a + 5 * s)] };
+  };
+  /* número escondido */
+  G.b3_escondido = function () {
+    var x = ri(3, 40), b = ri(5, 50);
+    if (Math.random() < 0.5) return { q: b + " + ? = " + (b + x), pide: "? = ?", a: R(x), w: [R(2 * b + x), R(x + 1)] };
+    return { q: "? − " + b + " = " + x, pide: "? = ?", a: R(x + b), w: [R(Math.abs(x - b) || x + 1), R(x + b + 10)] };
+  };
+  /* perímetro de figuras simples */
+  G.b3_perimetro = function () {
+    var t = ri(0, 2);
+    if (t === 0) { var l = ri(2, 12); return { q: "Perímetro de un cuadrado de lado " + l + " cm", pide: "cm = ?", a: R(4 * l), w: [R(l * l), R(2 * l), R(l + 4)] }; }
+    if (t === 1) { var a = ri(3, 12), b = ri(2, a - 1); return { q: "Perímetro de un rectángulo de " + a + " cm por " + b + " cm", pide: "cm = ?", a: R(2 * (a + b)), w: [R(a + b), R(a * b)] }; }
+    var x = ri(3, 9), y = ri(3, 9), z = ri(Math.max(3, Math.abs(x - y) + 1), Math.min(12, x + y - 1)); return { q: "Perímetro de un triángulo de lados " + x + ", " + y + " y " + z + " cm", pide: "cm = ?", a: R(x + y + z), w: [R(x + y + z + 1), R(x * y)] };
+  };
+})();
 EJ.unidad({
   id: "3b-ma-u2",
   curso: "3b", asig: "ma", n: 2,
   titulo: "Patrones, multiplicación, división, figuras 3D y perímetro",
+
+  mate: {
+    gen: ["b3_tabla", "b3_div", "b3_repetida", "b3_patron", "b3_escondido", "b3_perimetro"],
+    problemas: [
+      { p: "Un auto tiene 4 ruedas. ¿Cuántas ruedas tienen 6 autos?", r: "24", u: "ruedas", x: "6 • 4 = 24." },
+      { p: "Hay 30 lápices y se reparten en 5 estuches por igual. ¿Cuántos lápices van en cada estuche?", r: "6", u: "lápices", x: "30 : 5 = 6, porque 5 • 6 = 30." },
+      { p: "Una caja trae 8 huevos. ¿Cuántos huevos hay en 3 cajas?", r: "24", u: "huevos", x: "3 • 8 = 24." },
+      { p: "Sofía pega 3 stickers en cada página. Si llena 7 páginas, ¿cuántos stickers pegó?", r: "21", u: "stickers", x: "7 • 3 = 21." },
+      { p: "24 niños se ordenan en filas de 6. ¿Cuántas filas se forman?", r: "4", u: "filas", x: "24 : 6 = 4, porque 4 • 6 = 24." },
+      { p: "Un jardín cuadrado mide 9 m por lado. ¿Cuántos metros de cerca se necesitan para rodearlo?", r: "36", u: "m", x: "El perímetro es 9 + 9 + 9 + 9 = 36 m." },
+      { p: "Un rectángulo mide 7 cm de largo y 3 cm de ancho. ¿Cuál es su perímetro?", r: "20", u: "cm", x: "7 + 3 + 7 + 3 = 20 cm." },
+      { p: "Tomás tiene algunas bolitas. Le regalan 15 y ahora tiene 40. ¿Cuántas tenía al principio?", r: "25", u: "bolitas", x: "? + 15 = 40, entonces ? = 40 − 15 = 25." }
+    ]
+  },
 
   conceptos: [
     { t: "PATRÓN", d: "Regla que sigue una secuencia de números", e: "🔄" },

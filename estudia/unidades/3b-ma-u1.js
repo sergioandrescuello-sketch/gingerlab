@@ -1,10 +1,58 @@
 /* 3° básico · Matemática · Unidad 1
    Actividades originales de Gin/Ger Lab basadas en los contenidos del currículum nacional.
    (Formato explicado en unidades/1b-cn-u1.js) */
+/* Generadores de ejercicios de 3° básico para los juegos de cálculo (mate.js).
+   Cada uno da { q: operación, a: respuesta, w: [errores típicos], pide?: texto bajo la operación }. */
+(function () {
+  var M = EJ.MATE = EJ.MATE || {}, G = M.gen = M.gen || {}, R = M.R;
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  /* sumas de números hasta 1 000, con o sin reserva */
+  G.b3_suma = function () { var a = ri(100, 699), b = ri(20, 999 - a); return { q: a + " + " + b, a: R(a + b), w: [R(a + b - 10), R(a + b + 10), R(a + b - 100)] }; };
+  G.b3_resta = function () { var a = ri(200, 999), b = ri(20, a - 50); return { q: a + " − " + b, a: R(a - b), w: [R(a - b + 10), R(a - b - 10), R(a + b)] }; };
+  /* componer un número con centenas, decenas y unidades */
+  G.b3_posicion = function () {
+    var c = ri(1, 9), d = ri(0, 9), u = ri(0, 9); if (c === d || d === u || c === u) return G.b3_posicion();
+    var n = 100 * c + 10 * d + u;
+    if (Math.random() < 0.5) return { q: c * 100 + " + " + d * 10 + " + " + u, a: R(n), w: [R(100 * c + 10 * u + d), R(100 * d + 10 * c + u)] };
+    return { q: c + " C  " + d + " D  " + u + " U", pide: "Número = ?", a: R(n), w: [R(100 * u + 10 * d + c), R(100 * c + 10 * u + d)] };
+  };
+  /* valor de una cifra según su posición */
+  G.b3_valor = function () {
+    var c = ri(1, 9), d = ri(1, 9), u = ri(1, 9); if (c === d || d === u || c === u) return G.b3_valor();
+    var n = 100 * c + 10 * d + u, k = ri(0, 2), dig = [c, d, u][k], val = dig * [100, 10, 1][k];
+    return { q: "¿Cuánto vale el " + dig + " en " + n + "?", pide: "Vale = ?", a: R(val), w: [R(dig), R(dig * (k === 0 ? 10 : 100)), R(n)].filter(function (x) { return x.n !== val; }) };
+  };
+  /* cálculo mental con decenas y centenas */
+  G.b3_mental = function () {
+    if (Math.random() < 0.5) { var a = ri(1, 8) * 100 + pick([0, 10, 20, 30, 40, 50]), b = ri(1, (999 - a) / 100 | 0) * 100; if (b < 100) b = 100; if (a + b > 999) a = 300; return { q: a + " + " + b, a: R(a + b), w: [R(a + b / 10), R(a + b + 100)] }; }
+    var x = ri(3, 9) * 100 + ri(0, 9) * 10, y = ri(1, 9) * 10; return { q: x + " − " + y, a: R(x - y), w: [R(x - y * 10 < 0 ? x + y : x - y * 10), R(x - y + 10)] };
+  };
+  /* contar de 2, 5, 10 o 100 en 100 */
+  G.b3_secuencia = function () {
+    var s = pick([2, 5, 10, 100]), a = s === 100 ? ri(1, 5) * 100 + pick([0, 0, 20, 50]) : s * ri(1, Math.floor((900 - 3 * s) / s));
+    if (s === 10) a += pick([0, 0, 5]);
+    return { q: a + ", " + (a + s) + ", " + (a + 2 * s) + ", ___", pide: "Sigue = ?", a: R(a + 3 * s), w: [R(a + 3 * s + 1), R(a + 2 * s + 1), R(a + 4 * s)] };
+  };
+})();
 EJ.unidad({
   id: "3b-ma-u1",
   curso: "3b", asig: "ma", n: 1,
   titulo: "Números hasta 1 000, sumas, restas y cálculo mental",
+
+  mate: {
+    gen: ["b3_suma", "b3_resta", "b3_posicion", "b3_valor", "b3_mental", "b3_secuencia"],
+    problemas: [
+      { p: "En una biblioteca hay 245 cuentos y 132 libros de animales. ¿Cuántos libros hay en total?", r: "377", u: "libros", x: "245 + 132 = 377." },
+      { p: "Un colegio tiene 386 estudiantes. Hoy faltaron 24. ¿Cuántos vinieron?", r: "362", u: "estudiantes", x: "386 − 24 = 362." },
+      { p: "Martina juntó 158 láminas y su hermano 167. ¿Cuántas tienen entre los dos?", r: "325", u: "láminas", x: "158 + 167 = 325 (8 + 7 = 15, anoto 5 y llevo 1)." },
+      { p: "Un bus lleva 600 kilómetros recorridos de un viaje de 900. ¿Cuántos kilómetros le faltan?", r: "300", u: "km", x: "900 − 600 = 300." },
+      { p: "Una caja tiene 4 centenas, 3 decenas y 8 unidades de clips. ¿Cuántos clips hay?", r: "438", u: "clips", x: "400 + 30 + 8 = 438." },
+      { p: "Pedro tenía $500 y gastó $230 en un jugo. ¿Cuánto dinero le queda?", r: "270", u: "pesos", x: "500 − 230 = 270." },
+      { p: "Un granjero cosechó 312 manzanas el lunes y 275 el martes. ¿Cuántas cosechó en los dos días?", r: "587", u: "manzanas", x: "312 + 275 = 587." },
+      { p: "En un estadio caben 950 personas y ya entraron 720. ¿Cuántas personas más pueden entrar?", r: "230", u: "personas", x: "950 − 720 = 230." }
+    ]
+  },
 
   conceptos: [
     { t: "CENTENA", d: "Grupo de 100 unidades", e: "💯" },

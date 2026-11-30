@@ -1,10 +1,50 @@
 /* 3° básico · Matemática · Unidad 3
    Actividades originales de Gin/Ger Lab basadas en los contenidos del currículum nacional.
    (Formato explicado en unidades/1b-cn-u1.js) */
+/* Generadores de ejercicios de 3° básico para los juegos de cálculo (mate.js).
+   Cada uno da { q: operación, a: respuesta, w: [errores típicos], pide?: texto bajo la operación }. */
+(function () {
+  var M = EJ.MATE = EJ.MATE || {}, G = M.gen = M.gen || {}, R = M.R;
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  /* tablas del 7 y del 9 (y repaso de todas) */
+  G.b3_tabla79 = function () { var a = pick([7, 9, 7, 9, 6, 8]), b = ri(2, 10); if (Math.random() < 0.5) { var t = a; a = b; b = t; } return { q: a + " • " + b, a: R(a * b), w: [R(a + b), R(a * b + 1), R(a * b - Math.max(a, b))] }; };
+  G.b3_div79 = function () { var a = pick([7, 9]), b = ri(2, 10); return { q: a * b + " : " + a, a: R(b), w: [R(b + 1), R(b - 1), R(a * b - a)] }; };
+  /* unidades de tiempo */
+  G.b3_tiempo = function () {
+    var t = ri(0, 3), n;
+    if (t === 0) { n = ri(2, 5); return { q: n + " semanas", pide: "días = ?", a: R(7 * n), w: [R(5 * n), R(7 + n)] }; }
+    if (t === 1) { n = pick([1, 2, 3]); var media = Math.random() < 0.5; return { q: n + (n === 1 ? " hora" : " horas") + (media ? " y media" : ""), pide: "minutos = ?", a: R(60 * n + (media ? 30 : 0)), w: [R(100 * n + (media ? 50 : 0)), R(60 * n + (media ? 50 : 0))] }; }
+    if (t === 2) { n = ri(2, 6); return { q: n + " cuartos de hora", pide: "minutos = ?", a: R(15 * n), w: [R(25 * n), R(4 * n)] }; }
+    var h = ri(1, 11), m1 = pick([0, 5, 10, 15, 20]), d = pick([10, 15, 20, 25, 30, 35]);
+    function hh(m) { return h + ":" + (m < 10 ? "0" : "") + m; }
+    return { q: "De las " + hh(m1) + " a las " + hh(m1 + d), pide: "minutos = ?", a: R(d), w: [R(d + 10), R(m1 + d)] };
+  };
+  /* lectura de pictogramas */
+  G.b3_picto = function () {
+    var v = pick([2, 5, 10]), n = ri(2, 6), e = pick(["⭐", "🍎", "⚽", "🐶", "🌼"]), s = "";
+    for (var i = 0; i < n; i++) s += e;
+    return { q: e + " = " + v + "   →   " + s, pide: "Total = ?", a: R(v * n), w: [R(n), R(v + n), R(v * (n + 1))] };
+  };
+})();
 EJ.unidad({
   id: "3b-ma-u3",
   curso: "3b", asig: "ma", n: 3,
   titulo: "Tablas del 7 y del 9, el tiempo, gráficos y azar",
+
+  mate: {
+    gen: ["b3_tabla79", "b3_div79", "b3_tiempo", "b3_picto"],
+    problemas: [
+      { p: "Una semana tiene 7 días. ¿Cuántos días hay en 5 semanas?", r: "35", u: "días", x: "5 • 7 = 35." },
+      { p: "Un equipo de béisbol tiene 9 jugadores. ¿Cuántos jugadores hay en 4 equipos?", r: "36", u: "jugadores", x: "4 • 9 = 36." },
+      { p: "Se reparten 56 galletas en 7 bolsas iguales. ¿Cuántas galletas lleva cada bolsa?", r: "8", u: "galletas", x: "56 : 7 = 8, porque 7 • 8 = 56." },
+      { p: "Un recreo dura 15 minutos. ¿Cuántos minutos duran 3 recreos?", r: "45", u: "minutos", x: "15 + 15 + 15 = 45." },
+      { p: "Una película dura 1 hora y media. ¿Cuántos minutos son?", r: "90", u: "minutos", x: "1 hora = 60 minutos y media hora = 30: 60 + 30 = 90." },
+      { p: "La clase empieza a las 8:00 y termina a las 8:45. ¿Cuántos minutos dura?", r: "45", u: "minutos", x: "De 8:00 a 8:45 pasan 45 minutos." },
+      { p: "En un pictograma cada 🍎 vale 5 niños. Junto a «manzana» hay 6 🍎. ¿Cuántos niños eligieron manzana?", r: "30", u: "niños", x: "6 • 5 = 30." },
+      { p: "Un año tiene 12 meses. ¿Cuántos meses hay en 2 años?", r: "24", u: "meses", x: "12 + 12 = 24." }
+    ]
+  },
 
   conceptos: [
     { t: "DIVISIÓN", d: "Operación para repartir o agrupar en partes iguales", e: "➗" },

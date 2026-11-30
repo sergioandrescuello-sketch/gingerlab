@@ -98,6 +98,23 @@ table.auto{width:100%;border-collapse:collapse;font-size:9pt}
 table.auto th,table.auto td{border:1px solid #e4e1ea;padding:3px 5px;text-align:center}
 table.auto th{background:#fff1e5;font-family:Fredoka;font-weight:600}
 .lines div{border-bottom:1.5px dashed #c9ccd6;height:22px}
+/* dibujos de los ejercicios (campo fig) */
+.fig{display:flex;justify-content:center;margin:6px 0 0}
+.reloj{width:92px;height:92px}
+.reloj text{font:700 9px Nunito,sans-serif;text-anchor:middle;fill:#1d2336}
+.barra{display:flex;border:2px solid #1d2336;border-radius:4px;overflow:hidden}
+.barra i{width:30px;height:24px;border-left:2px solid #1d2336;background:#fff}
+.barra i:first-child{border-left:0}
+.barra i.on{background:var(--uc,#2f7cf6)}
+table.picto{border-collapse:collapse;font-size:11pt}
+table.picto th{text-align:left;padding:2px 8px 2px 0;font-size:9.5pt}
+table.picto td{padding:2px 0;letter-spacing:2px}
+table.picto td.ley{font-size:9pt;font-weight:800;padding-top:4px}
+table.cuad{border-collapse:collapse}
+table.cuad td{width:26px;height:24px;border:1.5px solid #9aa0b3;text-align:center;font-size:12pt}
+table.cuad th{font-size:9pt;width:18px;height:18px;font-family:Fredoka}
+.sol .fig{justify-content:flex-start;margin:3px 0 0 30px}
+.sol .reloj{width:70px;height:70px}
 /* soluciones */
 .sol{border:1.5px solid #e4e1ea;border-radius:12px;padding:5px 9px;margin-bottom:6px;break-inside:avoid}
 .sol .enun{display:flex;gap:7px;align-items:flex-start;font-weight:800;font-size:9.5pt}
@@ -129,8 +146,9 @@ def head(titulo):
 LOGO = "file://" + os.path.join(FUENTES, "logo.png")
 
 def portada(libro, color, texto):
-    syms = [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("x²", "#e8467c"), ("√", "#0f9d8a"), ("π", "#ffc83d"), ("%", "#3b5bdb")]
-    s = "".join(f'<span style="background:{c}">{t}</span>' for t, c in syms)
+    syms = getattr(E, "SIMBOLOS", ["+", "−", "×", "÷", "x²", "√", "π", "%"])  # un curso puede traer los suyos
+    cols = ["#2f7cf6", "#7a4ff0", "#1fa463", "#f47b2a", "#e8467c", "#0f9d8a", "#ffc83d", "#3b5bdb"]
+    s = "".join(f'<span style="background:{c}">{t}</span>' for t, c in zip(syms, cols))
     return f'''<section class="pg cover" style="--bc:{color}">
 <div class="top"><img src="{LOGO}" alt=""><span>Estudia <b>jugando</b></span></div>
 <div><div class="kicker">Mini libro de</div><h1>Mate<span>mática</span></h1><div class="curso">{html.escape(E.NOMBRE)}</div><div class="badge">{libro}</div>
@@ -145,6 +163,32 @@ def contra(folio=None):
 
 def notas(folio):
     return f'<section class="pg"><h2 class="ptitle">Notas</h2><div class="grid" style="flex:1"></div><div class="folio">{folio}</div></section>'
+
+def fig(x):
+    """Dibujo opcional de un ejercicio (campo fig): reloj, barra de fracción, pictograma o cuadrícula."""
+    f = x.get("fig")
+    if not f: return ""
+    t = f[0]
+    if t == "reloj":
+        import math
+        h, mi = f[1], f[2]
+        nums = "".join(f'<text x="{50 + 38 * math.sin(math.radians(30 * k)):.1f}" y="{50 - 38 * math.cos(math.radians(30 * k)) + 4:.1f}">{k}</text>' for k in range(1, 13))
+        ah, am = math.radians(30 * (h % 12) + mi / 2), math.radians(6 * mi)
+        return (f'<div class="fig"><svg class="reloj" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#1d2336" stroke-width="3"/>{nums}'
+                f'<line x1="50" y1="50" x2="{50 + 22 * math.sin(ah):.1f}" y2="{50 - 22 * math.cos(ah):.1f}" stroke="#1d2336" stroke-width="4.5" stroke-linecap="round"/>'
+                f'<line x1="50" y1="50" x2="{50 + 34 * math.sin(am):.1f}" y2="{50 - 34 * math.cos(am):.1f}" stroke="#f47b2a" stroke-width="3" stroke-linecap="round"/>'
+                '<circle cx="50" cy="50" r="3.5" fill="#1d2336"/></svg></div>')
+    if t == "barra":
+        return '<div class="fig"><div class="barra">' + "".join(f'<i class="{"on" if k < f[1] else ""}"></i>' for k in range(f[2])) + "</div></div>"
+    if t == "picto":
+        sym, val, filas = f[1], f[2], f[3]
+        rows = "".join(f'<tr><th>{html.escape(n)}</th><td>{sym * c}</td></tr>' for n, c in filas)
+        return f'<div class="fig"><table class="picto">{rows}<tr><td colspan="2" class="ley">{sym} = {val}</td></tr></table></div>'
+    if t == "cuadricula":
+        cols = "ABCD"
+        rows = "".join("<tr><th>" + str(r) + "</th>" + "".join(f"<td>{f[1].get(c + str(r), '')}</td>" for c in cols) + "</tr>" for r in (4, 3, 2, 1))
+        return f'<div class="fig"><table class="cuad">{rows}<tr><th></th>' + "".join(f"<th>{c}</th>" for c in cols) + "</tr></table></div>"
+    raise ValueError(t)
 
 def unidades():
     return sorted(E.UNIDADES)
@@ -161,7 +205,7 @@ def libro_ejercicios(n, ejercicios, color):
 <div class="box"><ol class="how"><li>Lee cada ejercicio con calma.</li><li>Resuelve en el cuadriculado. Escribe todos tus pasos, no solo el resultado.</li>
 <li>Anota tu resultado en la línea de <b>Respuesta</b>.</li><li>Revisa con el <b>Libro 3 · Soluciones</b>. Si te equivocaste, busca en qué paso.</li></ol></div>
 <div class="box"><h3>¿Qué hay en este libro?</h3><table class="auto"><tr><th>Unidad</th><th>Tema</th><th>Ejercicios</th></tr>{filas}</table></div>
-<div class="box"><h3>Cómo escribimos</h3><ul style="margin:0;padding-left:16px"><li><b>·</b> es multiplicar y <b>:</b> es dividir.</li><li>Los decimales llevan coma: 3,14.</li><li>En los precios usamos punto para los miles: $12.000.</li></ul></div>
+<div class="box"><h3>Cómo escribimos</h3><ul style="margin:0;padding-left:16px">{"".join(f"<li>{x}</li>" for x in getattr(E, "ESCRIBIMOS", ["<b>·</b> es multiplicar y <b>:</b> es dividir.", "Los decimales llevan coma: 3,14.", "En los precios usamos punto para los miles: $12.000."]))}</ul></div>
 <div class="box inqr" style="background:#eef4ff;border-color:#cfe0ff">{qr(72)}<div><h3>¿Quieres practicar más?</h3>Escanea el código: hay juegos de cálculo contra el reloj, problemas y más, para cada unidad.</div></div>
 <div class="folio">2</div></section>''')
     folio = 3
@@ -170,7 +214,7 @@ def libro_ejercicios(n, ejercicios, color):
         lst = [(i, x) for i, x in enumerate(ejercicios, 1) if x["u"] == u]
         rec = "".join(f"<li>{m(r)}</li>" for r in U["recuerda"])
         def ej(i, x):
-            return (f'<div class="ej"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div>'
+            return (f'<div class="ej"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div>{fig(x)}'
                     f'<div class="grid"></div><div class="resp">Respuesta:<i></i></div></div>')
         grupos = [lst[0:1]] + [lst[k:k + 2] for k in range(1, len(lst), 2)]
         for k, g in enumerate(grupos):
@@ -194,17 +238,19 @@ def libro_ejercicios(n, ejercicios, color):
     out.append(contra())
     return "".join(out) + "</body></html>"
 
+ERRORES_8B = '''<li>Olvidar la regla de los signos: (−3) · (−4) = 12, no −12.</li><li>Sumar fracciones sumando los denominadores: [[1|2]] + [[1|3]] no es [[2|5]].</li>
+<li>Multiplicar los exponentes cuando hay que sumarlos: 2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup>.</li><li>Calcular la mediana sin ordenar los datos.</li>
+<li>Confundir cm² (área) con cm³ (volumen).</li>'''
+
 def libro_soluciones():
     out = [head(f"Matemática {E.NOMBRE} · Libro 3 · Soluciones"),
            portada("Libro 3 · Soluciones", "#1fa463", f"Los {len(E.LIBRO1) + len(E.LIBRO2)} ejercicios de los libros 1 y 2, resueltos paso a paso.")]
     out.append('''<section class="pg"><h2 class="ptitle">Cómo usar las soluciones</h2>
 <div class="box"><ol class="how"><li>Primero resuelve el ejercicio solo o sola, en el Libro 1 o 2.</li><li>Después compara tu respuesta con la que está en verde.</li>
 <li>Si no te dio lo mismo, lee los pasos uno por uno y busca dónde cambió tu cálculo.</li><li>Vuelve a hacer el ejercicio sin mirar.</li></ol></div>
-<div class="box"><h3>Errores que conviene evitar</h3><ul style="margin:0;padding-left:16px">
-<li>Olvidar la regla de los signos: (−3) · (−4) = 12, no −12.</li><li>Sumar fracciones sumando los denominadores: [[1|2]] + [[1|3]] no es [[2|5]].</li>
-<li>Multiplicar los exponentes cuando hay que sumarlos: 2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup>.</li><li>Calcular la mediana sin ordenar los datos.</li>
-<li>Confundir cm² (área) con cm³ (volumen).</li></ul></div>
-<div class="folio">2</div></section>'''.replace("[[1|2]]", m("[[1|2]]")).replace("[[1|3]]", m("[[1|3]]")).replace("[[2|5]]", m("[[2|5]]")))
+<div class="box"><h3>Errores que conviene evitar</h3><ul style="margin:0;padding-left:16px">ERRORES</ul></div>
+<div class="folio">2</div></section>'''.replace("ERRORES", "".join(f"<li>{m(x)}</li>" for x in getattr(E, "ERRORES", None) or []) or ERRORES_8B)
+               .replace("[[1|2]]", m("[[1|2]]")).replace("[[1|3]]", m("[[1|3]]")).replace("[[2|5]]", m("[[2|5]]")))
     body = ['<div class="flow">']
     for n, lib in ((1, E.LIBRO1), (2, E.LIBRO2)):
         for u in unidades():
@@ -213,7 +259,7 @@ def libro_soluciones():
             for i, x in enumerate(lib, 1):
                 if x["u"] != u: continue
                 pasos = "".join(f"<li>{m(p)}</li>" for p in x["pasos"])
-                body.append(f'<div class="sol"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div><ol>{pasos}</ol><span class="rf">Respuesta: {m(x["r"])}</span></div>')
+                body.append(f'<div class="sol"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div>{fig(x)}<ol>{pasos}</ol><span class="rf">Respuesta: {m(x["r"])}</span></div>')
             body.append("</div>")
     body.append("</div>")
     return out, "".join(body)
