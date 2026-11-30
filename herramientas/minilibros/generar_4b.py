@@ -19,8 +19,8 @@ sys.path.insert(0, AQUI)
 import datos_4b_ma as E  # no se llama ejercicios_*_ma.py para que generar.py no lo tome: 4° usa dibujos y su propio diseño
 
 CURSO, CODIGO = "4° básico", "4b-ma"
-URL = "https://sergioandrescuello-sketch.github.io/gingerlab/estudia/#/c/4b/ma"  # igual que PAGINA en generar.py
-URL_TXT = "gingerlab.cl/estudia"
+URL = "https://www.gingerlab.cl/estudia/#/c/4b/ma"  # igual que PAGINA en generar.py
+URL_TXT = "www.gingerlab.cl/estudia"
 SALIDA = os.path.join(RAIZ, "estudia", "libros")
 FUENTES = os.path.join(RAIZ, "estudia")
 UNIS = sorted(E.UNIDADES)
