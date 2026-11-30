@@ -90,6 +90,7 @@ EJ.MATE = EJ.MATE || {};
 EJ.MATE["7b"] = true;
 EJ.MATE["8b"] = true;
 EJ.MATE["3b"] = true;
+EJ.MATE["6b"] = true;
 EJ.JUEGOS_MA = [
   { id: "reloj", nombre: "Contra el reloj", emoji: "⏱️", desc: "Resuelve todo lo que puedas en 60 segundos" },
   { id: "problemas", nombre: "Problemas cortos", emoji: "🧩", desc: "Lee, calcula y escribe el resultado" },
@@ -115,5 +116,10 @@ EJ.LIBROS = {
     { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/8b-ma-libro1.pdf", imprimir: "libros/8b-ma-libro1-imprimir.pdf" },
     { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/8b-ma-libro2.pdf", imprimir: "libros/8b-ma-libro2-imprimir.pdf" },
     { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/8b-ma-libro3-soluciones.pdf", imprimir: "libros/8b-ma-libro3-soluciones-imprimir.pdf" }
+  ],
+  "6b-ma": [
+    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/6b-ma-libro1.pdf", imprimir: "libros/6b-ma-libro1-imprimir.pdf" },
+    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/6b-ma-libro2.pdf", imprimir: "libros/6b-ma-libro2-imprimir.pdf" },
+    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/6b-ma-libro3-soluciones.pdf", imprimir: "libros/6b-ma-libro3-soluciones-imprimir.pdf" }
   ]
 };

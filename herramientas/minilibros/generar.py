@@ -146,9 +146,8 @@ def head(titulo):
 LOGO = "file://" + os.path.join(FUENTES, "logo.png")
 
 def portada(libro, color, texto):
-    syms = getattr(E, "SIMBOLOS", ["+", "−", "×", "÷", "x²", "√", "π", "%"])  # un curso puede traer los suyos
-    cols = ["#2f7cf6", "#7a4ff0", "#1fa463", "#f47b2a", "#e8467c", "#0f9d8a", "#ffc83d", "#3b5bdb"]
-    s = "".join(f'<span style="background:{c}">{t}</span>' for t, c in zip(syms, cols))
+    syms = getattr(E, "SIMBOLOS", None) or [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("x²", "#e8467c"), ("√", "#0f9d8a"), ("π", "#ffc83d"), ("%", "#3b5bdb")]
+    s = "".join(f'<span style="background:{c}">{t}</span>' for t, c in syms)
     return f'''<section class="pg cover" style="--bc:{color}">
 <div class="top"><img src="{LOGO}" alt=""><span>Estudia <b>jugando</b></span></div>
 <div><div class="kicker">Mini libro de</div><h1>Mate<span>mática</span></h1><div class="curso">{html.escape(E.NOMBRE)}</div><div class="badge">{libro}</div>

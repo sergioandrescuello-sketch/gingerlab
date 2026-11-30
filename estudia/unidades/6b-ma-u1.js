@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "6b", asig: "ma", n: 1,
   titulo: "Operaciones, múltiplos, fracciones, decimales y porcentajes",
 
+  mate: {
+    gen: ["s6_mcm", "s6_factores", "s6_operac", "s6_mixto", "s6_fsuma", "s6_dec_suma", "s6_dec_mult", "s6_dec_div", "s6_porc", "s6_porc_frac"],
+    problemas: [
+      { p: "Un bus pasa cada 4 minutos y otro cada 6. Si salen juntos, ¿en cuántos minutos vuelven a salir juntos?", r: "12", u: "minutos", x: "Es el MCM de 4 y 6: los múltiplos de 4 son 4, 8, 12… y los de 6 son 6, 12… El primero común es 12." },
+      { p: "Compras 3 cuadernos de $1.200 y pagas con $5.000. ¿Cuánto vuelto recibes?", r: "1400", u: "pesos", x: "3 · 1 200 = 3 600, y 5 000 − 3 600 = 1 400." },
+      { p: "Una pizza tiene 8 trozos. Ana come 3/8 y Luis 1/4. ¿Qué fracción de la pizza comieron?", r: "5/8", x: "1/4 = 2/8, entonces 3/8 + 2/8 = 5/8." },
+      { p: "Una cinta mide 2,4 m y se corta en 3 partes iguales. ¿Cuánto mide cada parte?", r: "0,8", u: "m", x: "2,4 : 3 = 0,8." },
+      { p: "Un lápiz cuesta $350. ¿Cuánto cuestan 6 lápices?", r: "2100", u: "pesos", x: "350 · 6 = 2 100." },
+      { p: "En un curso de 40 estudiantes, el 25 % usa lentes. ¿Cuántos usan lentes?", r: "10", u: "estudiantes", x: "El 25 % es la cuarta parte: 40 : 4 = 10." },
+      { p: "Una polera cuesta $8.000 y tiene 10 % de descuento. ¿Cuánto se paga?", r: "7200", u: "pesos", x: "El 10 % de 8 000 es 800, y 8 000 − 800 = 7 200." },
+      { p: "Una botella tiene 1,5 litros de jugo y se toman 0,75 litros. ¿Cuánto jugo queda?", r: "0,75", u: "litros", x: "1,50 − 0,75 = 0,75." }
+    ]
+  },
+
   conceptos: [
     { t: "MÚLTIPLO", d: "Resultado de multiplicar un número por 0, 1, 2, 3…", e: "✖️" },
     { t: "FACTOR", d: "Número que divide a otro de forma exacta (también se llama divisor)", e: "🧩" },

@@ -15,7 +15,7 @@ from fractions import Fraction as Fr
 CURSO = "3b"                 # código del curso (como en catalogo.js)
 NOMBRE = "3° básico"         # se muestra en la portada
 POR_LIBRO = 30               # ejercicios en cada libro (Libro 1 y Libro 2)
-SIMBOLOS = ["+", "−", "•", ":", "=", "<", "½", "🕒"]
+SIMBOLOS = [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("•", "#1fa463"), (":", "#f47b2a"), ("=", "#e8467c"), ("<", "#0f9d8a"), ("½", "#ffc83d"), ("🕒", "#3b5bdb")]
 ESCRIBIMOS = ["<b>•</b> es multiplicar y <b>:</b> es dividir.", "Las centenas, decenas y unidades se abrevian C, D y U.",
               "En los precios y en los números grandes usamos punto para los miles: $1.500."]
 ERRORES = ["Olvidar la reserva: en 268 + 157, 8 + 7 = 15, se anota 5 y se lleva 1 a las decenas.",
