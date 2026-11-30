@@ -89,6 +89,7 @@ EJ.JUEGOS = [
 EJ.MATE = EJ.MATE || {};
 EJ.MATE["7b"] = true;
 EJ.MATE["8b"] = true;
+EJ.MATE["3b"] = true;
 EJ.MATE["5b"] = true;
 EJ.MATE["6b"] = true;
 EJ.JUEGOS_MA = [
@@ -102,6 +103,11 @@ EJ.JUEGOS_MA = [
 
 /* Mini libros para imprimir, por curso y asignatura */
 EJ.LIBROS = {
+  "3b-ma": [
+    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/3b-ma-libro1.pdf", imprimir: "libros/3b-ma-libro1-imprimir.pdf" },
+    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/3b-ma-libro2.pdf", imprimir: "libros/3b-ma-libro2-imprimir.pdf" },
+    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/3b-ma-libro3-soluciones.pdf", imprimir: "libros/3b-ma-libro3-soluciones-imprimir.pdf" }
+  ],
   "7b-ma": [
     { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/7b-ma-libro1.pdf", imprimir: "libros/7b-ma-libro1-imprimir.pdf" },
     { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/7b-ma-libro2.pdf", imprimir: "libros/7b-ma-libro2-imprimir.pdf" },

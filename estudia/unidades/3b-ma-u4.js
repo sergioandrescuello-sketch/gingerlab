@@ -1,10 +1,58 @@
 /* 3° básico · Matemática · Unidad 4
    Actividades originales de Gin/Ger Lab basadas en los contenidos del currículum nacional.
    (Formato explicado en unidades/1b-cn-u1.js) */
+/* Generadores de ejercicios de 3° básico para los juegos de cálculo (mate.js).
+   Cada uno da { q: operación, a: respuesta, w: [errores típicos], pide?: texto bajo la operación }. */
+(function () {
+  var M = EJ.MATE = EJ.MATE || {}, G = M.gen = M.gen || {}, R = M.R;
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  /* problemas de dos pasos (sumas, restas y multiplicaciones) */
+  G.b3_combinada = function () {
+    var t = ri(0, 2), a, b, c;
+    if (t === 0) { a = ri(20, 90); b = ri(10, 60); c = ri(5, Math.min(a + b - 5, 60)); return { q: a + " + " + b + " − " + c, a: R(a + b - c), w: [R(a + b + c), R(a - b + c > 0 ? a - b + c : a + b - c + 10)] }; }
+    if (t === 1) { a = ri(2, 9); b = pick([2, 3, 4, 5, 10]); c = ri(1, 20); return { q: a + " • " + b + " + " + c, a: R(a * b + c), w: [R(a * (b + c)), R(a + b + c)] }; }
+    a = ri(150, 500); b = ri(10, 99); c = ri(10, a - b - 10); return { q: a + " − " + b + " − " + c, a: R(a - b - c), w: [R(a - b + c), R(a - b - c + 10)] };
+  };
+  /* fracción pintada de una figura */
+  G.b3_fraccion = function () {
+    var d, n; do { d = ri(2, 8); n = ri(1, d - 1); } while (M.R(n, d).d !== d);
+    var s = ""; for (var i = 0; i < d; i++) s += i < n ? "🟦" : "⬜";
+    if (Math.random() < 0.5) return { q: s, pide: "Fracción pintada = ?", a: R(n, d), w: [R(d, n), R(d - n, d), R(n, d - n)] };
+    return { q: s, pide: "Fracción en blanco = ?", a: R(d - n, d), w: [R(n, d), R(d, d - n), R(d - n, n)] };
+  };
+  /* masa: kilogramos y gramos */
+  G.b3_masa = function () {
+    var k = ri(1, 5);
+    if (Math.random() < 0.5) return { q: k + " kg en gramos", a: R(1000 * k), w: [R(100 * k), R(10 * k)] };
+    var g = pick([100, 200, 250, 300, 500, 750]); return { q: k + " kg y " + g + " g en gramos", a: R(1000 * k + g), w: [R(k + g), R(100 * k + g)] };
+  };
+  /* ángulos rectos */
+  G.b3_angulo = function () {
+    var t = ri(0, 2);
+    if (t === 0) { var n = ri(2, 4); return { q: n + " ángulos rectos juntos", pide: "grados = ?", a: R(90 * n), w: [R(90 + n), R(45 * n)] }; }
+    if (t === 1) return { q: "La mitad de un ángulo recto", pide: "grados = ?", a: R(45), w: [R(90), R(30)] };
+    return { q: "Un ángulo recto", pide: "grados = ?", a: R(90), w: [R(180), R(100)] };
+  };
+})();
 EJ.unidad({
   id: "3b-ma-u4",
   curso: "3b", asig: "ma", n: 4,
   titulo: "Problemas, fracciones, ubicación, ángulos y masa",
+
+  mate: {
+    gen: ["b3_combinada", "b3_fraccion", "b3_masa", "b3_angulo"],
+    problemas: [
+      { p: "Ana tenía 45 láminas, ganó 20 y después regaló 15. ¿Cuántas láminas tiene ahora?", r: "50", u: "láminas", x: "45 + 20 = 65 y 65 − 15 = 50." },
+      { p: "Compré 3 cuadernos de $400 y una goma de $150. ¿Cuánto gasté?", r: "1350", u: "pesos", x: "3 • 400 = 1 200 y 1 200 + 150 = 1 350." },
+      { p: "Una pizza tiene 8 trozos iguales y comimos 3. ¿Qué fracción de la pizza quedó?", r: "5/8", x: "Quedan 8 − 3 = 5 trozos de 8: 5/8." },
+      { p: "Una barra de chocolate tiene 4 partes iguales. Si me como 1, ¿qué fracción me comí?", r: "1/4", x: "Comí 1 parte de 4: 1/4." },
+      { p: "Un saco de papas pesa 3 kg. ¿Cuántos gramos son?", r: "3000", u: "gramos", x: "1 kg = 1 000 g, entonces 3 kg = 3 000 g." },
+      { p: "Un paquete de arroz pesa 1 kg y otro 500 g. ¿Cuántos gramos pesan juntos?", r: "1500", u: "gramos", x: "1 kg = 1 000 g, y 1 000 + 500 = 1 500 g." },
+      { p: "En un bus iban 32 personas. Bajaron 10 y subieron 6. ¿Cuántas personas van ahora?", r: "28", u: "personas", x: "32 − 10 = 22 y 22 + 6 = 28." },
+      { p: "¿Cuántos grados miden 2 ángulos rectos juntos?", r: "180", u: "grados", x: "Cada ángulo recto mide 90°: 90 + 90 = 180." }
+    ]
+  },
 
   conceptos: [
     { t: "FRACCIÓN", d: "Número que indica partes iguales de un entero", e: "🍕" },
