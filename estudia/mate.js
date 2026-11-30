@@ -124,6 +124,85 @@
     prob: function () { var r = ri(1, 8), b = ri(1, 8); return { q: "🔴 " + r + "   🔵 " + b + "   →  P(🔴)", a: R(r, r + b), w: [R(r, b), R(b, r + b)] }; }
   };
 
+  /* ---------- 5° básico (• multiplica y : divide, como en sus unidades) ---------- */
+  var X5 = " • ";
+  function dec5(n, d) { return show(R(n, d), true); }
+  var G5 = {
+    /* --- grandes números y operaciones --- */
+    g5_mult: function () {
+      var a, b; if (Math.random() < 0.5) { a = ri(102, 899); b = ri(3, 9); } else { a = ri(12, 49); b = ri(11, 39); }
+      return { q: grp(a) + X5 + b, a: R(a * b), w: [R(a * b + 10), R(a * (b - 1))] };
+    },
+    g5_div: function () { var d = ri(3, 9), c = ri(21, d < 6 ? 999 : 450); return { q: grp(c * d) + " : " + d, a: R(c), w: [R(c + 1), R(c * 10)] }; },
+    g5_resto: function () { var d = ri(3, 9), c = ri(4, 19), r = ri(1, d - 1); return { q: (c * d + r) + " : " + d, pide: "Resto = ?", a: R(r), w: [R(c), R(d - r)] }; },
+    g5_ceros: function () {
+      if (Math.random() < 0.5) { var a = ri(2, 9) * pick([10, 100]), b = ri(2, 9) * pick([10, 100]); return { q: grp(a) + X5 + grp(b), a: R(a * b), w: [R(a * b / 10), R(a * b * 10)] }; }
+      var d = ri(2, 9) * 10, c = ri(2, 9) * pick([10, 100]); return { q: grp(c * d) + " : " + d, a: R(c), w: [R(c * 10), R(c / 10)] };
+    },
+    g5_orden: function () {
+      var t = ri(0, 2), a, b, c;
+      if (t === 0) { b = ri(2, 9); c = ri(2, 9); a = b * c + ri(1, 30); return { q: a + " − " + b + X5 + c, a: R(a - b * c), w: [R((a - b) * c), R(a - b + c)] }; }
+      if (t === 1) { c = ri(2, 9); var s = c * ri(2, 9); a = ri(1, s - 1); b = s - a; return { q: "(" + a + " + " + b + ") : " + c, a: R(s / c), w: [R(a + b / c), R(s * c)] }; }
+      a = ri(2, 20); b = ri(2, 9); c = ri(2, 9); return { q: a + " + " + b + X5 + c, a: R(a + b * c), w: [R((a + b) * c), R(a + b + c)] };
+    },
+    g5_valor: function () {
+      var ds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].sort(function () { return Math.random() - 0.5; });
+      if (ds[0] === 0) ds.push(ds.shift());
+      var n = +ds.slice(0, 7).join(""), k = ri(0, 5), d = ds[k]; if (d === 0) { k = 0; d = ds[0]; }
+      var v = d * Math.pow(10, 6 - k);
+      return { q: grp(n), pide: "Valor del dígito " + d + " = ?", a: R(v), w: [R(v * 10), R(v / 10 >= 1 ? v / 10 : d)] };
+    },
+    g5_redondeo: function () {
+      var u = pick([[1000, "unidad de mil"], [10000, "decena de mil"], [100000, "centena de mil"], [1000000, "unidad de millón"]]);
+      var n = ri(1000000, 9999999); if (u[0] < 100000) n = ri(10000, 999999);
+      var r = Math.round(n / u[0]) * u[0], abajo = Math.floor(n / u[0]) * u[0];
+      return { q: grp(n), pide: "Redondeado a la " + u[1] + " = ?", a: R(r), w: [R(r === abajo ? abajo + u[0] : abajo), R(Math.round(n / (u[0] * 10)) * u[0] * 10)] };
+    },
+    g5_patron: function () { var a = ri(2, 30), d = ri(3, 15), s = []; for (var i = 0; i < 4; i++) s.push(a + i * d); return { q: s.join(", ") + ", …", pide: "Número que sigue = ?", a: R(a + 4 * d), w: [R(a + 4 * d + 1), R(a + 5 * d)] }; },
+    /* --- medidas y geometría --- */
+    g5_long: function () {
+      var t = ri(0, 3), n;
+      if (t === 0) { n = ri(2, 9); return { q: n + " km", pide: "En metros = ?", a: R(n * 1000), w: [R(n * 100), R(n * 10)] }; }
+      if (t === 1) { n = ri(2, 9); var c = ri(5, 95); return { q: n + " m " + c + " cm", pide: "En centímetros = ?", a: R(n * 100 + c), w: [R(n * 10 + c), R(n + c)] }; }
+      if (t === 2) { n = ri(2, 30); return { q: (n * 10) + " mm", pide: "En centímetros = ?", a: R(n), w: [R(n * 100), R(n * 10 / 100)] }; }
+      n = ri(2, 9) * 1000; return { q: grp(n) + " m", pide: "En kilómetros = ?", a: R(n / 1000), w: [R(n / 100), R(n / 10)] };
+    },
+    g5_perim: function () { var a = ri(3, 15), b = ri(2, a); return { q: "Perímetro del rectángulo de " + a + " × " + b + " cm", a: R(2 * (a + b)), w: [R(a * b), R(a + b)] }; },
+    g5_area_rect: function () { var a = ri(3, 15), b = ri(2, 12); return { q: "Área del rectángulo de " + a + " × " + b + " cm", a: R(a * b), w: [R(2 * (a + b)), R(a + b)] }; },
+    g5_area_tri: function () { var b, h; do { b = ri(3, 16); h = ri(2, 12); } while ((b * h) % 2); return { q: "Área del triángulo: base " + b + ", altura " + h + " cm", a: R(b * h / 2), w: [R(b * h), R(b + h)] }; },
+    g5_area_par: function () { var b = ri(3, 15), h = ri(2, 12); return { q: "Área del paralelogramo: base " + b + ", altura " + h + " cm", a: R(b * h), w: [R(b + h), R(2 * (b + h))] }; },
+    g5_area_trap: function () { var B, b, h; do { B = ri(5, 14); b = ri(2, B - 1); h = ri(2, 9); } while (((B + b) * h) % 2); return { q: "Área del trapecio: bases " + B + " y " + b + ", altura " + h + " cm", a: R((B + b) * h / 2), w: [R((B + b) * h), R(B * b * h / 2)] }; },
+    /* --- fracciones, decimales y álgebra --- */
+    g5_frac_igual: function () { var d = pick([5, 6, 7, 8, 9, 10, 12]), a = ri(1, d - 2), b = ri(1, d - a - 1), resta = Math.random() < 0.4; if (resta && a < b) { var t = a; a = b; b = t; } if (resta && a === b) a++; return { q: a + "/" + d + (resta ? " − " : " + ") + b + "/" + d, a: R(resta ? a - b : a + b, d), w: [R(resta ? a - b : a + b, 2 * d), R((resta ? a - b : a + b) + 1, d)] }; },
+    g5_frac_suma: function () {
+      var p = pick([[2, 4], [2, 6], [3, 6], [2, 8], [4, 8], [3, 9], [5, 10], [2, 10], [3, 12], [4, 12], [6, 12]]), d1 = p[0], d2 = p[1], a, b;
+      do { a = ri(1, d1 - 1); b = ri(1, d2 - 1); } while (gcd(a, d1) !== 1);
+      var resta = Math.random() < 0.4 && a * d2 > b * d1;
+      return { q: a + "/" + d1 + (resta ? " − " : " + ") + b + "/" + d2, a: R(resta ? a * d2 - b * d1 : a * d2 + b * d1, d1 * d2), w: [R(resta ? Math.abs(a - b) : a + b, d1 + d2), R(resta ? Math.abs(a - b) : a + b, d2)] };
+    },
+    g5_frac_equiv: function () { var x = irr(4, 9), k = ri(2, 6); return { q: x[0] + "/" + x[1] + " = x/" + (x[1] * k), pide: "x = ?", a: R(x[0] * k), w: [R(x[0] + k), R(x[0] * k + 1)] }; },
+    g5_impropia: function () { var e = ri(1, 5), d = ri(2, 9), n = ri(1, d - 1); while (gcd(n, d) !== 1) n = ri(1, d - 1); return { q: e + " entero" + (e > 1 ? "s" : "") + " y " + n + "/" + d, pide: "Como fracción = ?", a: R(e * d + n, d), w: [R(e * n + d, d), R(e + n, d)] }; },
+    g5_frac_dec: function () { var d = pick([10, 100, 1000]), n = d === 10 ? ri(1, 9) : d === 100 ? ri(1, 99) : ri(1, 99); return { q: n + "/" + grp(d), pide: "Como decimal = ?", a: R(n, d), w: [R(n, d * 10), R(n * 10, d)], dec: true }; },
+    g5_dec_op: function () {
+      var a = ri(11, 999), b = ri(11, 999), da = pick([10, 100]), db = pick([10, 100]), resta = Math.random() < 0.45;
+      var A = R(a, da), B = R(b, db); if (resta && A.n * B.d < B.n * A.d) { var t = A; A = B; B = t; t = a; a = b; b = t; t = da; da = db; db = t; }
+      var res = resta ? R(A.n * B.d - B.n * A.d, A.d * B.d) : R(A.n * B.d + B.n * A.d, A.d * B.d);
+      var mal = R(resta ? Math.abs(a - b) : a + b, Math.max(da, db));
+      return { q: show(A, true) + (resta ? " − " : " + ") + show(B, true), a: res, w: [mal, R(res.n + res.d, res.d)], dec: true };
+    },
+    g5_ec: function () { var x = ri(5, 80), b = ri(3, 60), suma = Math.random() < 0.6; return suma ? { q: "x + " + b + " = " + (x + b), pide: "x = ?", a: R(x), w: [R(x + 2 * b), R(x + b + 1)] } : { q: "x − " + b + " = " + x, pide: "x = ?", a: R(x + b), w: [R(x - b), R(x + b + 1)] }; },
+    g5_expr: function () { var k = ri(2, 9), c = ri(1, 20), v = ri(2, 10); return { q: k + X5 + "a + " + c + ", si a = " + v, a: R(k * v + c), w: [R(k * (v + c)), R(k + v + c)] }; },
+    /* --- datos y probabilidades --- */
+    g5_promedio: function () {
+      var n = ri(3, 5), m, v, last;
+      do { m = ri(3, 12); v = []; for (var i = 0; i < n - 1; i++) v.push(ri(0, 20)); last = n * m - v.reduce(function (s, x) { return s + x; }, 0); } while (last < 0 || last > 20);
+      v.push(last); return { q: "Promedio de " + v.join(", "), a: R(m), w: [R(n * m), R(m + 1)] };
+    },
+    g5_votos: function () { var a = ri(3, 20), b = ri(3, 20), c = ri(1, 15); return { q: "Votos: ⚽ " + a + "   🏀 " + b + "   🏐 " + c + "  →  total", a: R(a + b + c), w: [R(a + b), R(a + b + c + 1)] }; },
+    g5_dif: function () { var a = ri(8, 30), b = ri(1, a - 1); return { q: "📚 Marzo " + a + ", abril " + b + "  →  diferencia", a: R(a - b), w: [R(a + b), R(a - b + 1)] }; },
+    g5_tallo: function () { var t = ri(1, 8), h = []; while (h.length < 3) { var x = ri(0, 9); if (h.indexOf(x) < 0) h.push(x); } h.sort(); var mx = h[2]; return { q: "Tallo " + t + " | hojas " + h.join(" "), pide: "Mayor dato = ?", a: R(t * 10 + mx), w: [R(mx), R(t * 10 + h[0])] }; }
+  };
+  for (var k5 in G5) G[k5] = G5[k5];
   /* ---------- 4° básico (generadores b4_*) ---------- */
   (function () {
     var X = " • ";

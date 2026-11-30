@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "5b", asig: "ma", n: 1,
   titulo: "Grandes números, operaciones y patrones",
 
+  mate: {
+    gen: ["g5_mult", "g5_div", "g5_resto", "g5_ceros", "g5_orden", "g5_valor", "g5_redondeo", "g5_patron"],
+    problemas: [
+      { p: "Un estadio tiene 48 filas con 125 asientos cada una. ¿Cuántos asientos tiene en total?", r: "6000", u: "asientos", x: "48 • 125 = 6 000." },
+      { p: "Una ciudad tenía 2 350 000 habitantes y llegaron 145 000 más. ¿Cuántos habitantes tiene ahora?", r: "2495000", u: "habitantes", x: "2 350 000 + 145 000 = 2 495 000." },
+      { p: "Se reparten 936 láminas en partes iguales entre 4 amigos. ¿Cuántas recibe cada uno?", r: "234", u: "láminas", x: "936 : 4 = 234." },
+      { p: "Una caja trae 24 lápices. ¿Cuántos lápices hay en 35 cajas?", r: "840", u: "lápices", x: "24 • 35 = 840." },
+      { p: "Hay 75 estudiantes y en cada bus caben 8. ¿Cuántos buses se llenan completos?", r: "9", u: "buses", x: "75 : 8 = 9 y sobran 3 estudiantes, así que se llenan 9 buses." },
+      { p: "Una bicicleta cuesta $189.000 y un casco $23.500. ¿Cuánto cuestan juntos?", r: "212500", u: "pesos", x: "189 000 + 23 500 = 212 500." },
+      { p: "Un álbum tiene 360 láminas y Pedro ya pegó 287. ¿Cuántas le faltan?", r: "73", u: "láminas", x: "360 − 287 = 73." },
+      { p: "Ana ahorra $1.500 cada semana. ¿Cuánto junta en 12 semanas?", r: "18000", u: "pesos", x: "1 500 • 12 = 18 000." }
+    ]
+  },
+
   conceptos: [
     { t: "MILLÓN", d: "Mil veces mil: 1 000 000", e: "💰" },
     { t: "PERÍODO", d: "Grupo de tres cifras que ayuda a leer números grandes", e: "🔢" },

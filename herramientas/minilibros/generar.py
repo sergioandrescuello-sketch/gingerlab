@@ -118,9 +118,17 @@ table.auto th{background:#fff1e5;font-family:Fredoka;font-weight:600}
 .cover .qrbox{background:#fff;border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;color:#1d2336;font-size:7pt;font-weight:800;text-align:center;line-height:1.1}
 .back .qrbig{background:#fff;border-radius:18px;padding:10px;margin-top:6px}
 .inqr{display:flex;gap:10px;align-items:center}
+.fig{display:block;margin:6px auto 0;max-width:100%}
+table.fig{width:auto;min-width:60%}
+table.fig td svg{vertical-align:middle}
+.sol .fig{margin:3px auto}
+.ej .grid.short{flex:.6}
 .autos{display:flex;gap:8px;align-items:flex-start}
 .autos table{flex:1}
 """
+
+# «Cómo escribimos» por omisión (8° básico, en HTML); un curso puede traer su propia lista ESCRIBIMOS
+ESCRIBIMOS = ["<b>·</b> es multiplicar y <b>:</b> es dividir.", "Los decimales llevan coma: 3,14.", "En los precios usamos punto para los miles: $12.000."]
 
 def head(titulo):
     return ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>' + html.escape(titulo) +
@@ -161,7 +169,7 @@ def libro_ejercicios(n, ejercicios, color):
 <div class="box"><ol class="how"><li>Lee cada ejercicio con calma.</li><li>Resuelve en el cuadriculado. Escribe todos tus pasos, no solo el resultado.</li>
 <li>Anota tu resultado en la línea de <b>Respuesta</b>.</li><li>Revisa con el <b>Libro 3 · Soluciones</b>. Si te equivocaste, busca en qué paso.</li></ol></div>
 <div class="box"><h3>¿Qué hay en este libro?</h3><table class="auto"><tr><th>Unidad</th><th>Tema</th><th>Ejercicios</th></tr>{filas}</table></div>
-<div class="box"><h3>Cómo escribimos</h3><ul style="margin:0;padding-left:16px"><li><b>·</b> es multiplicar y <b>:</b> es dividir.</li><li>Los decimales llevan coma: 3,14.</li><li>En los precios usamos punto para los miles: $12.000.</li></ul></div>
+<div class="box"><h3>Cómo escribimos</h3><ul style="margin:0;padding-left:16px">{"".join(f"<li>{t}</li>" for t in getattr(E, "ESCRIBIMOS", ESCRIBIMOS))}</ul></div>
 <div class="box inqr" style="background:#eef4ff;border-color:#cfe0ff">{qr(72)}<div><h3>¿Quieres practicar más?</h3>Escanea el código: hay juegos de cálculo contra el reloj, problemas y más, para cada unidad.</div></div>
 <div class="folio">2</div></section>''')
     folio = 3
@@ -170,8 +178,9 @@ def libro_ejercicios(n, ejercicios, color):
         lst = [(i, x) for i, x in enumerate(ejercicios, 1) if x["u"] == u]
         rec = "".join(f"<li>{m(r)}</li>" for r in U["recuerda"])
         def ej(i, x):
-            return (f'<div class="ej"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div>'
-                    f'<div class="grid"></div><div class="resp">Respuesta:<i></i></div></div>')
+            fig = x.get("fig", "")  # dibujo opcional (SVG o tabla) del ejercicio
+            return (f'<div class="ej"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div>{fig}'
+                    f'<div class="grid{" short" if fig else ""}"></div><div class="resp">Respuesta:<i></i></div></div>')
         grupos = [lst[0:1]] + [lst[k:k + 2] for k in range(1, len(lst), 2)]
         for k, g in enumerate(grupos):
             top = ""
@@ -217,7 +226,8 @@ def libro_soluciones():
             for i, x in enumerate(lib, 1):
                 if x["u"] != u: continue
                 pasos = "".join(f"<li>{m(p)}</li>" for p in x["pasos"])
-                body.append(f'<div class="sol"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div><ol>{pasos}</ol><span class="rf">Respuesta: {m(x["r"])}</span></div>')
+                fig = x.get("sfig") or x.get("fig", "")  # sfig: dibujo con la respuesta, si lo hay
+                body.append(f'<div class="sol"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div>{fig}<ol>{pasos}</ol><span class="rf">Respuesta: {m(x["r"])}</span></div>')
             body.append("</div>")
     body.append("</div>")
     return out, "".join(body)
