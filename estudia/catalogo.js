@@ -57,6 +57,7 @@ EJ.CURSOS = [
     le: [[1, "El poder de la aventura, la imaginación y la creatividad", "🧭", true], [2, "El medioambiente y su protección", "🌳", true], [3, "El ser humano y su vínculo con el cosmos", "🌌", true], [4, "Respetar las diferencias y la igualdad de derechos", "🤝", true]]
   } },
   { id: "7b", nombre: "7° básico", nivel: "basica", asig: {
+    ma: [[1, "Números enteros, fracciones, decimales y porcentajes", "➖", true], [2, "Lenguaje algebraico y proporcionalidad", "⚖️", true], [3, "Plano cartesiano, vectores, círculo y construcciones geométricas", "⭕", true], [4, "Población, muestra, tablas, gráficos y probabilidades", "🎲", true]],
     cn: [[1, "La materia en nuestras vidas", "🧪", true], [2, "Las fuerzas y la Tierra", "🌋", true], [3, "¿Cómo se defiende nuestro cuerpo?", "🛡️", true]]
   } },
   { id: "8b", nombre: "8° básico", nivel: "basica" },
