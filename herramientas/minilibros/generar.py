@@ -194,9 +194,12 @@ def libro_ejercicios(n, ejercicios, color):
     out.append(contra())
     return "".join(out) + "</body></html>"
 
-# errores típicos de la página 2 del Libro 3 (cada curso puede traer su lista ERRORES)
-ERRORES_8B = ["Olvidar la regla de los signos: (−3) · (−4) = 12, no −12.", "Sumar fracciones sumando los denominadores: [[1|2]] + [[1|3]] no es [[2|5]].",
-              "Multiplicar los exponentes cuando hay que sumarlos: 2^3 · 2^4 = 2^7.", "Calcular la mediana sin ordenar los datos.", "Confundir cm² (área) con cm³ (volumen)."]
+# errores frecuentes del Libro 3 (cada curso puede traer su propia lista ERRORES)
+ERRORES_8B = ["Olvidar la regla de los signos: (−3) · (−4) = 12, no −12.",
+              "Sumar fracciones sumando los denominadores: [[1|2]] + [[1|3]] no es [[2|5]].",
+              "Multiplicar los exponentes cuando hay que sumarlos: 2^3 · 2^4 = 2^7.",
+              "Calcular la mediana sin ordenar los datos.",
+              "Confundir cm² (área) con cm³ (volumen)."]
 
 def libro_soluciones():
     out = [head(f"Matemática {E.NOMBRE} · Libro 3 · Soluciones"),
@@ -205,7 +208,7 @@ def libro_soluciones():
 <div class="box"><ol class="how"><li>Primero resuelve el ejercicio solo o sola, en el Libro 1 o 2.</li><li>Después compara tu respuesta con la que está en verde.</li>
 <li>Si no te dio lo mismo, lee los pasos uno por uno y busca dónde cambió tu cálculo.</li><li>Vuelve a hacer el ejercicio sin mirar.</li></ol></div>
 <div class="box"><h3>Errores que conviene evitar</h3><ul style="margin:0;padding-left:16px">ERRORES</ul></div>
-<div class="folio">2</div></section>'''.replace("ERRORES", "".join(f"<li>{m(t)}</li>" for t in (getattr(E, "ERRORES", None) or ERRORES_8B))))
+<div class="folio">2</div></section>'''.replace("ERRORES", "".join(f"<li>{m(t)}</li>" for t in getattr(E, "ERRORES", ERRORES_8B))))
     body = ['<div class="flow">']
     for n, lib in ((1, E.LIBRO1), (2, E.LIBRO2)):
         for u in unidades():
