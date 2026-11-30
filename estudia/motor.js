@@ -79,8 +79,10 @@
   /* ---------- estrellas ---------- */
   function getStars(uid, gid) { var s = store("ej_estrellas") || {}; return (s[uid] && s[uid][gid]) || 0; }
   function setStars(uid, gid, n) { var s = store("ej_estrellas") || {}; s[uid] = s[uid] || {}; if (n > (s[uid][gid] || 0)) s[uid][gid] = n; store("ej_estrellas", s); }
-  function unitStars(uid) { var s = (store("ej_estrellas") || {})[uid] || {}; var t = 0; EJ.JUEGOS.forEach(function (g) { if (!g.estudio) t += s[g.id] || 0; }); return t; }
-  var MAXSTARS = EJ.JUEGOS.filter(function (g) { return !g.estudio; }).length * 3;
+  /* Matemática de los cursos en EJ.MATE usa juegos de ejercicios (mate.js) */
+  function juegos(uid) { var m = /^(\w+)-(\w+)-/.exec(uid) || []; return m[2] === "ma" && EJ.MATE && EJ.MATE[m[1]] && EJ.JUEGOS_MA ? EJ.JUEGOS_MA : EJ.JUEGOS; }
+  function unitStars(uid) { var s = (store("ej_estrellas") || {})[uid] || {}; var t = 0; juegos(uid).forEach(function (g) { if (!g.estudio) t += s[g.id] || 0; }); return t; }
+  function maxStars(uid) { return juegos(uid).filter(function (g) { return !g.estudio; }).length * 3; }
 
   /* ---------- unidades ---------- */
   EJ.unidad = function (u) { EJ.U[u.id] = u; if (waiting[u.id]) { waiting[u.id].forEach(function (f) { f(u); }); delete waiting[u.id]; } };
@@ -160,9 +162,14 @@
     var rows = c.asig[a].map(function (u) {
       var uid = unitId(cid, a, u[0]);
       if (!u[3]) return '<div class="row off"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag">Muy pronto</span></div>';
-      return '<a class="row" href="#/u/' + uid + '"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag ok">⭐ ' + unitStars(uid) + "/" + MAXSTARS + "</span></a>";
+      return '<a class="row" href="#/u/' + uid + '"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag ok">⭐ ' + unitStars(uid) + "/" + maxStars(uid) + "</span></a>";
     }).join("");
-    app.innerHTML = '<div class="uhead"><div class="k">' + esc(c.nombre) + '</div><h1>' + A.emoji + " " + esc(A.nombre) + '</h1></div><div class="list">' + rows + "</div>";
+    var libros = (EJ.LIBROS || {})[cid + "-" + a], lh = "";
+    if (libros) lh = '<h2 class="sec">🖨️ Mini libros para imprimir</h2><p class="libnota">Ejercicios para resolver en papel. Para armar el mini libro: imprime en hoja carta por ambos lados (giro por el borde corto), dobla las hojas por la mitad y engrapa al centro.</p><div class="libros">' + libros.map(function (l) {
+      return '<div class="libro"><span class="em">' + l.emoji + "</span><div><h3>" + esc(l.titulo) + "</h3><small>" + esc(l.desc) + '</small><div class="lbtn"><a class="btn soft" href="' + esc(l.pdf) + '" target="_blank" rel="noopener">👀 Ver PDF</a>' +
+        (l.imprimir ? '<a class="btn" href="' + esc(l.imprimir) + '" target="_blank" rel="noopener">🖨️ Mini libro para imprimir</a>' : "") + "</div></div></div>";
+    }).join("") + "</div>";
+    app.innerHTML = '<div class="uhead"><div class="k">' + esc(c.nombre) + '</div><h1>' + A.emoji + " " + esc(A.nombre) + '</h1></div><div class="list">' + rows + "</div>" + lh;
   }
 
   function unitView(uid) {
@@ -171,15 +178,15 @@
     app.innerHTML = '<p class="count">Cargando…</p>';
     loadUnit(uid, function (U) {
       document.title = U.titulo + " · Estudia jugando";
-      var g = EJ.JUEGOS.map(function (j) {
+      var g = juegos(uid).map(function (j) {
         return '<a class="game' + (j.estudio ? " study" : "") + '" href="#/u/' + uid + "/" + j.id + '"><span class="em">' + j.emoji + "</span><h3>" + esc(j.nombre) + "</h3><small>" + esc(j.desc) + "</small>" + (j.estudio ? (store("ej_visto_" + uid) ? '<span class="stars">✅</span>' : "") : stars(getStars(uid, j.id))) + "</a>";
       }).join("");
-      app.innerHTML = '<div class="uhead"><div class="k">' + esc(info.curso.nombre) + " · " + esc(info.A.corto || info.A.nombre) + " · Unidad " + U.n + "</div><h1>" + esc(U.titulo) + '</h1><div class="st">⭐ ' + unitStars(uid) + " de " + MAXSTARS + ' estrellas</div></div><div class="games">' + g + "</div>";
+      app.innerHTML = '<div class="uhead"><div class="k">' + esc(info.curso.nombre) + " · " + esc(info.A.corto || info.A.nombre) + " · Unidad " + U.n + "</div><h1>" + esc(U.titulo) + '</h1><div class="st">⭐ ' + unitStars(uid) + " de " + maxStars(uid) + ' estrellas</div></div><div class="games">' + g + "</div>";
     });
   }
 
   function gameView(uid, gid) {
-    var info = unitInfo(uid), J = EJ.JUEGOS.filter(function (j) { return j.id === gid; })[0];
+    var info = unitInfo(uid), J = juegos(uid).filter(function (j) { return j.id === gid; })[0];
     if (!info || !info.u || !info.u[3] || !J) return home();
     setBack("#/u/" + uid); colors(info.asig);
     loadUnit(uid, function (U) {
@@ -250,11 +257,11 @@
     return isNum(c.d) ? '<span class="big">' + esc(c.d) + "</span>" : esc(c.d);
   }
   GAMES.memo = function (ctx) {
-    var pairs = shuffle(ctx.U.conceptos).slice(0, 6), cards = [];
+    var pairs = ctx.pares || shuffle(ctx.U.conceptos).slice(0, 6), cards = [];
     pairs.forEach(function (c, k) { cards.push({ k: k, s: "t", c: c }); cards.push({ k: k, s: "d", c: c }); });
     cards = shuffle(cards);
     var open = [], moves = 0, found = 0, lock = false;
-    shell(ctx, '<p class="msg" id="msg">Toca dos cartas para encontrar su pareja</p><div class="memo">' + cards.map(function (x, i) {
+    shell(ctx, '<p class="msg" id="msg">' + (ctx.pares ? "Encuentra cada operación con su resultado" : "Toca dos cartas para encontrar su pareja") + '</p><div class="memo">' + cards.map(function (x, i) {
       return '<button class="mc" data-i="' + i + '" aria-label="Carta ' + (i + 1) + '"><span class="in"><span class="f">?</span><span class="b">' + face(x.c, x.s) + "</span></span></button>";
     }).join("") + "</div>");
     var cnt = $("#cnt"); function upd() { progress(found, pairs.length); cnt.textContent = "Intentos: " + moves; }
@@ -282,10 +289,10 @@
 
   /* Une líneas */
   GAMES.une = function (ctx) {
-    var items = shuffle(ctx.U.conceptos).slice(0, 5), right = shuffle(items.map(function (c, k) { return k; }));
+    var items = ctx.pares || shuffle(ctx.U.conceptos).slice(0, 5), right = shuffle(items.map(function (c, k) { return k; }));
     var pal = ["#2f7cf6", "#1fa463", "#e8467c", "#7a4ff0", "#f47b2a"];
     var sel = null, done = 0, errors = 0, links = [];
-    shell(ctx, '<p class="msg" id="msg">Toca una palabra y luego su pareja</p><div class="une" id="une"><svg id="lines" aria-hidden="true"></svg><div class="ucol">' +
+    shell(ctx, '<p class="msg" id="msg">' + (ctx.pares ? "Toca una operación y luego su resultado" : "Toca una palabra y luego su pareja") + '</p><div class="une" id="une"><svg id="lines" aria-hidden="true"></svg><div class="ucol">' +
       items.map(function (c, k) { return '<button class="ui" data-side="L" data-k="' + k + '">' + face(c, "t") + "</button>"; }).join("") + '</div><div class="ucol">' +
       right.map(function (k) { return '<button class="ui" data-side="R" data-k="' + k + '">' + face(items[k], "d") + "</button>"; }).join("") + "</div></div>");
     var cnt = $("#cnt"); function upd() { progress(done, items.length); cnt.textContent = done + " / " + items.length; } upd(); $("#bar").style.width = "0";
@@ -433,6 +440,15 @@
     show();
   };
 
+  /* juegos de ejercicios de Matemática (mate.js) */
+  var api = {
+    $: $, $$: $$, esc: esc, shuffle: shuffle, say: say, beep: beep, later: later, sayBtn: sayBtn, starsByRatio: starsByRatio,
+    shell: shell, progress: progress, result: result, games: GAMES,
+    bar: function (r) { var b = $("#bar"); if (b) b.style.width = Math.round(Math.min(1, r) * 100) + "%"; },
+    speed: function () { return EJ.TEST.speed; },
+    onCleanup: function (f) { var prev = cleanup; cleanup = function () { if (prev) prev(); f(); }; }
+  };
+  Object.keys(EJ.MATE_GAMES || {}).forEach(function (k) { GAMES[k] = function (ctx) { delete ctx.pares; EJ.MATE_GAMES[k](ctx, api); }; });
   EJ.GAMES = GAMES;
   window.addEventListener("hashchange", route);
   route();

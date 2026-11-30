@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "8b", asig: "ma", n: 2,
   titulo: "Expresiones algebraicas, ecuaciones, inecuaciones y funciones",
 
+  mate: {
+    gen: ["alg_valor", "ec_lineal", "ec_dos", "inec_min", "fun_eval", "fun_pend"],
+    problemas: [
+      { p: "Pienso un número, lo multiplico por 3 y le sumo 7. Obtengo 31. ¿Qué número pensé?", r: "8", x: "3n + 7 = 31, entonces 3n = 24 y n = 8." },
+      { p: "El largo de un rectángulo es el doble de su ancho y su perímetro es 36 cm. ¿Cuánto mide el ancho?", r: "6", u: "cm", x: "2 · (2a + a) = 6a = 36, entonces a = 6." },
+      { p: "Un plan de celular cobra $8.000 fijos más $50 por minuto extra. Pagaste $9.500. ¿Cuántos minutos extra hablaste?", r: "30", u: "minutos", x: "8 000 + 50m = 9 500, entonces 50m = 1 500 y m = 30." },
+      { p: "Si f(x) = 5x − 3, ¿cuánto es f(−2)?", r: "−13", x: "5 · (−2) − 3 = −10 − 3 = −13." },
+      { p: "Sofía y su hermano, que tiene 4 años más que ella, suman 28 años. ¿Qué edad tiene Sofía?", r: "12", u: "años", x: "x + (x + 4) = 28, entonces 2x = 24 y x = 12." },
+      { p: "Tienes $10.000 y cada cuaderno cuesta $1.200. ¿Cuántos cuadernos puedes comprar como máximo?", r: "8", u: "cuadernos", x: "1 200x ≤ 10 000 da x ≤ 8,33…; el mayor entero es 8." },
+      { p: "Un taxi cobra $300 al subir y $150 por cada 200 m. ¿Cuánto cuesta un viaje de 2 km?", r: "1800", u: "pesos", x: "2 km = 2 000 m = 10 tramos de 200 m: 300 + 10 · 150 = 1 800." },
+      { p: "Tres números consecutivos suman 51. ¿Cuál es el menor?", r: "16", x: "n + (n + 1) + (n + 2) = 51, entonces 3n = 48 y n = 16." }
+    ]
+  },
+
   conceptos: [
     { t: "VARIABLE", d: "Letra que representa un valor que puede cambiar", e: "🔤" },
     { t: "COEFICIENTE", d: "Número que multiplica a la parte literal de un término, como el 5 en 5x", e: "🔢" },
