@@ -132,7 +132,7 @@
     g.as = show(g.a, g.dec); g.gen = name; return g;
   }
   EJ.MATE = EJ.MATE || {};
-  EJ.MATE.gen = G; EJ.MATE.parse = parse; EJ.MATE.show = show; EJ.MATE.eq = eq; EJ.MATE.R = R; EJ.MATE.ejercicio = ejercicio;
+  EJ.MATE.gen = G; EJ.MATE.util = { R: R, ri: ri, pick: pick, gcd: gcd, grp: grp, int: int, show: show, MINUS: MINUS }; EJ.MATE.parse = parse; EJ.MATE.show = show; EJ.MATE.eq = eq; EJ.MATE.R = R; EJ.MATE.ejercicio = ejercicio;
 
   /* ---------- teclado numérico ---------- */
   var activeKey = null;

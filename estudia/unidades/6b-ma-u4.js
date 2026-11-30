@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "6b", asig: "ma", n: 4,
   titulo: "Diagramas, gráficos y experimentos aleatorios",
 
+  mate: {
+    gen: ["s6_frel", "s6_circ", "s6_circ_falta", "s6_tallo", "s6_resultados"],
+    problemas: [
+      { p: "Se lanzó un dado 30 veces y salió el 6 en 5 ocasiones. ¿Cuál es la frecuencia relativa del 6?", r: "1/6", x: "5 de 30 lanzamientos: 5/30 = 1/6." },
+      { p: "En un gráfico circular de 60 personas, el sector del helado de chocolate es el 50 %. ¿Cuántas personas lo prefieren?", r: "30", u: "personas", x: "La mitad de 60 es 30." },
+      { p: "En un gráfico circular hay tres sectores: 45 %, 30 % y el resto. ¿Qué porcentaje es el resto?", r: "25", u: "%", x: "Todo el círculo es 100 %: 100 − 45 − 30 = 25." },
+      { p: "Se lanzan una moneda y un dado. ¿Cuántos resultados posibles hay?", r: "12", u: "resultados", x: "2 resultados de la moneda por 6 del dado: 2 · 6 = 12." },
+      { p: "En un diagrama de tallo y hojas, la fila «4 | 2 5 9» muestra tres datos. ¿Cuál es el mayor?", r: "49", x: "Tallo 4 y hoja 9 forman el 49." },
+      { p: "Se lanzó una moneda 50 veces y salió sello 20 veces. ¿Cuál es la frecuencia relativa de sello en decimal?", r: "0,4", x: "20/50 = 2/5 = 0,4." },
+      { p: "Una ruleta tiene 4 colores y se gira dos veces. ¿Cuántos resultados posibles hay?", r: "16", u: "resultados", x: "4 · 4 = 16." },
+      { p: "En un curso de 20 estudiantes, 8 prefieren el básquetbol. ¿Qué porcentaje es?", r: "40", u: "%", x: "8/20 = 40/100 = 40 %." }
+    ]
+  },
+
   conceptos: [
     { t: "DATOS", d: "Información que se reúne para responder una pregunta", e: "🗂️" },
     { t: "ENCUESTA", d: "Preguntas que se hacen a varias personas para reunir datos", e: "📝" },
