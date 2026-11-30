@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "8b", asig: "ma", n: 3,
   titulo: "Teorema de Pitágoras, transformaciones isométricas, prismas y cilindros",
 
+  mate: {
+    gen: ["pit_hip", "pit_cat", "vol_prisma", "area_prisma", "vol_cil"],
+    problemas: [
+      { p: "Una escalera de 13 m se apoya en un muro, con su base a 5 m de él. ¿A qué altura toca el muro?", r: "12", u: "m", x: "13² − 5² = 169 − 25 = 144, y √144 = 12." },
+      { p: "Una pantalla mide 30 cm de ancho y 40 cm de alto. ¿Cuánto mide su diagonal?", r: "50", u: "cm", x: "30² + 40² = 900 + 1 600 = 2 500, y √2 500 = 50." },
+      { p: "El hilo tirante de un volantín mide 25 m. El volantín está sobre un punto a 7 m de la niña. ¿A qué altura vuela? (no cuentes la altura de la niña)", r: "24", u: "m", x: "25² − 7² = 625 − 49 = 576, y √576 = 24." },
+      { p: "Una pecera mide 50 cm × 30 cm × 40 cm. ¿Cuántos litros de agua le caben? (1 litro = 1 000 cm³)", r: "60", u: "litros", x: "50 · 30 · 40 = 60 000 cm³, que son 60 litros." },
+      { p: "¿Cuánto cartón se necesita para una caja cerrada de 10 cm × 6 cm × 5 cm?", r: "280", u: "cm²", x: "2 · (10 · 6 + 6 · 5 + 10 · 5) = 2 · 140 = 280." },
+      { p: "Un tarro cilíndrico tiene 3 cm de radio y 10 cm de altura. Usando π ≈ 3,14, ¿cuál es su volumen?", r: "282,6", u: "cm³", x: "3,14 · 3² · 10 = 3,14 · 90 = 282,6." },
+      { p: "El punto (−2, 5) se traslada con el vector (6, −3). ¿Cuál es la coordenada x del punto nuevo?", r: "4", x: "Se suma la x del vector: −2 + 6 = 4. El punto queda en (4, 2)." },
+      { p: "Un cubo tiene 125 cm³ de volumen. ¿Cuánto mide su arista?", r: "5", u: "cm", x: "5 · 5 · 5 = 125." }
+    ]
+  },
+
   conceptos: [
     { t: "PITÁGORAS", d: "Matemático griego; su teorema relaciona los lados de un triángulo rectángulo", e: "📜" },
     { t: "HIPOTENUSA", d: "Lado más largo de un triángulo rectángulo, opuesto al ángulo recto", e: "📐" },

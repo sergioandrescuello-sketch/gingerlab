@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "8b", asig: "ma", n: 1,
   titulo: "Enteros, racionales, potencias, raíz cuadrada y variaciones porcentuales",
 
+  mate: {
+    gen: ["ent_mult", "ent_div", "ent_comb", "frac_suma", "frac_mult", "frac_div", "pot_mult", "pot_div", "pot_pot", "pot_val", "raiz", "porc", "porc_var"],
+    problemas: [
+      { p: "En la mañana la temperatura era −4 °C y al mediodía subió 11 °C. ¿Qué temperatura hubo al mediodía?", r: "7", u: "°C", x: "−4 + 11 = 7." },
+      { p: "Un submarino está a −120 m. Sube 3 veces 25 m. ¿A qué altura queda?", r: "−45", u: "m", x: "Sube 3 · 25 = 75 m, y −120 + 75 = −45." },
+      { p: "Ana comió 1/4 de una pizza y Beto 3/8. ¿Qué fracción de la pizza comieron entre los dos?", r: "5/8", x: "1/4 = 2/8, y 2/8 + 3/8 = 5/8." },
+      { p: "Con 3/4 kg de harina se hacen 6 queques iguales. ¿Cuántos kg de harina lleva cada queque?", r: "1/8", u: "kg", x: "3/4 : 6 = 3/24 = 1/8." },
+      { p: "Un terreno cuadrado tiene 144 m² de área. ¿Cuánto mide su lado?", r: "12", u: "m", x: "El lado es √144 = 12, porque 12 · 12 = 144." },
+      { p: "Una bacteria se divide en 2 cada hora. Si hay 1 bacteria, ¿cuántas hay después de 6 horas?", r: "64", x: "2⁶ = 2 · 2 · 2 · 2 · 2 · 2 = 64." },
+      { p: "Unas zapatillas cuestan $40.000 y tienen 25 % de descuento. ¿Cuánto se paga?", r: "30000", u: "pesos", x: "Se paga el 75 %: 40 000 · 0,75 = 30 000." },
+      { p: "Un producto vale $5.000 sin IVA. ¿Cuánto vale con el 19 % de IVA?", r: "5950", u: "pesos", x: "5 000 · 1,19 = 5 950." }
+    ]
+  },
+
   conceptos: [
     { t: "ENTEROS", d: "Conjunto ℤ: los naturales, sus opuestos negativos y el cero", e: "ℤ" },
     { t: "RACIONALES", d: "Conjunto ℚ: números que se pueden escribir como fracción a/b, con b distinto de 0", e: "ℚ" },

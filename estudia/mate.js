@@ -1,0 +1,277 @@
+/* Juegos de ejercicios para Matemática · «Estudia jugando» · Gin/Ger Lab
+   Este archivo trae:
+   1. MATE.gen: generadores de ejercicios con números al azar (cada uno da una operación y su resultado).
+   2. Los juegos de ejercicios (Contra el reloj, Problemas, Empareja, Memorice de operaciones y Verdadero o falso).
+
+   Para usarlos en una unidad de Matemática:
+   - En catalogo.js, agrega el curso a EJ.MATE (por ejemplo  EJ.MATE = { "8b": true }).
+   - En el archivo de la unidad, agrega:
+       mate: {
+         gen: ["ent_mult", "raiz", ...],            // nombres de generadores de abajo
+         problemas: [ { p: "Enunciado corto", r: "24", u: "cm", x: "Explicación" } ]
+       }
+     r es la respuesta (entero, decimal con coma o fracción como 3/4). Se aceptan respuestas equivalentes.
+   Para otros cursos (3° a 7°) basta con agregar generadores nuevos aquí y nombrarlos en sus unidades. */
+(function () {
+  "use strict";
+  var EJ = window.EJ = window.EJ || {};
+
+  /* ---------- números racionales exactos ---------- */
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function R(n, d) { d = d === undefined ? 1 : d; if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); return { n: n / g, d: d / g }; }
+  function eq(a, b) { return a && b && a.n * b.d === b.n * a.d; }
+  var MINUS = "−";
+  function grp(n) { var s = String(Math.abs(n)); if (s.length >= 5) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, " "); return s; }
+  function int(n) { return (n < 0 ? MINUS : "") + grp(n); }
+  /* entero entre paréntesis si es negativo */
+  function P(n) { return n < 0 ? "(" + int(n) + ")" : int(n); }
+  /* muestra un racional: entero, fracción o decimal (dec = true) */
+  function show(r, dec) {
+    if (r.d === 1) return int(r.n);
+    if (dec) {
+      var d = r.d, k = 0; while (d % 2 === 0 || d % 5 === 0) { d = d % 2 === 0 ? d / 2 : d / 5; k++; }
+      if (d === 1) { var v = Math.abs(r.n) / r.d, s = v.toFixed(k).replace(/0+$/, "").replace(/\.$/, ""); var p = s.split("."); return (r.n < 0 ? MINUS : "") + grp(+p[0]) + (p[1] ? "," + p[1] : ""); }
+    }
+    return (r.n < 0 ? MINUS : "") + Math.abs(r.n) + "/" + r.d;
+  }
+  /* lee lo que escribe el estudiante: −12  3,5  -3/4  11 900 */
+  function parse(s) {
+    s = String(s).replace(/\s/g, "").replace(/[−–]/g, "-").replace(/^\$/, "");
+    if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); /* 30.000 = treinta mil */
+    s = s.replace(/\./g, ",");
+    var m = /^(-?)(\d+)(?:,(\d+))?(?:\/(-?)(\d+)(?:,(\d+))?)?$/.exec(s);
+    if (!m) return null;
+    function dec(i, f) { f = f || ""; return R(+(i + f), Math.pow(10, f.length)); }
+    var a = dec(m[2], m[3]); if (m[1]) a = R(-a.n, a.d);
+    if (m[5] === undefined) return a;
+    var b = dec(m[5], m[6]); if (b.n === 0) return null; if (m[4]) b = R(-b.n, b.d);
+    return R(a.n * b.d, a.d * b.n);
+  }
+  var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+  function sup(n) { return String(n).split("").map(function (c) { return SUP[c]; }).join(""); }
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function sg() { return Math.random() < 0.5 ? -1 : 1; }
+  /* fracción propia o impropia irreducible a/b, con b entre 2 y maxD */
+  function irr(maxN, maxD) { var a, b; do { a = ri(1, maxN); b = ri(2, maxD); } while (gcd(a, b) !== 1); return [a, b]; }
+  function fr(n, d) { return (n < 0 ? MINUS : "") + Math.abs(n) + "/" + d; }
+  /* término "ax" con su signo, para ecuaciones y expresiones */
+  function lin(a, v) { return (a === 1 ? "" : a === -1 ? MINUS : int(a)) + v; }
+  function plus(b) { return b < 0 ? " " + MINUS + " " + grp(b) : " + " + grp(b); }
+
+  /* Cada generador devuelve { q: operación, a: respuesta (racional), w: [respuestas erradas típicas], pide?: texto bajo la operación, dec?: mostrar decimal } */
+  var G = {
+    /* --- números enteros --- */
+    ent_mult: function () { var a = sg() * ri(2, 12), b = -ri(2, 12); if (Math.random() < 0.5) { var t = a; a = b; b = t; } return { q: P(a) + " · " + P(b), a: R(a * b), w: [R(-a * b), R(a + b)] }; },
+    ent_div: function () { var b = sg() * ri(2, 9), c = sg() * ri(2, 12); if (b > 0 && c > 0) c = -c; return { q: P(b * c) + " : " + P(b), a: R(c), w: [R(-c), R(b * c - b)] }; },
+    ent_comb: function () { var a = -ri(2, 9), b = ri(2, 9), c = sg() * ri(1, 20); return { q: P(a) + " · " + b + " + " + P(c), a: R(a * b + c), w: [R(-a * b + c), R(a * b - c)] }; },
+    /* --- fracciones --- */
+    frac_suma: function () {
+      var b, d, a, c, resta = Math.random() < 0.4;
+      do { b = pick([2, 3, 4, 5, 6, 8, 10]); d = pick([2, 3, 4, 5, 6, 8]); a = ri(1, b - 1); c = ri(1, d - 1); } while (gcd(a, b) !== 1 || gcd(c, d) !== 1 || b === d);
+      var res = R(a * d + (resta ? -1 : 1) * c * b, b * d);
+      return { q: a + "/" + b + (resta ? " " + MINUS + " " : " + ") + c + "/" + d, a: res, w: [R(resta ? a - c : a + c, b + d), R(resta ? a - c : a + c, b * d)] };
+    },
+    frac_mult: function () { var x = irr(5, 7), y = irr(5, 7), a = x[0], b = x[1], c = y[0], d = y[1], s = sg(); return { q: (s < 0 ? "(" + fr(-a, b) + ")" : a + "/" + b) + " · " + c + "/" + d, a: R(s * a * c, b * d), w: [R(s * a * d, b * c), R(-s * a * c, b * d)] }; },
+    frac_div: function () { var x = irr(6, 7), y = irr(6, 7), a = x[0], b = x[1], c = y[0], d = y[1]; return { q: a + "/" + b + " : " + c + "/" + d, a: R(a * d, b * c), w: [R(a * c, b * d), R(b * c, a * d)] }; },
+    /* --- potencias y raíces --- */
+    pot_mult: function () { var b = ri(2, 7), m = ri(2, 6), n = ri(2, 5); return { q: b + sup(m) + " · " + b + sup(n) + " = " + b + "ˣ", pide: "x = ?", a: R(m + n), w: [R(m * n), R(m + n + 1)] }; },
+    pot_div: function () { var b = ri(2, 9), n = ri(2, 5), m = n + ri(1, 6); return { q: b + sup(m) + " : " + b + sup(n) + " = " + b + "ˣ", pide: "x = ?", a: R(m - n), w: [R(m + n), R(m - n + 1)] }; },
+    pot_pot: function () { var b = ri(2, 6), m = ri(2, 4), n = ri(2, 4); return { q: "(" + b + sup(m) + ")" + sup(n) + " = " + b + "ˣ", pide: "x = ?", a: R(m * n), w: [R(m + n), R(m * n + 1)] }; },
+    pot_val: function () {
+      if (Math.random() < 0.3) { var p = ri(1, 4), q = ri(p + 1, 6); return { q: "(" + p + "/" + q + ")²", a: R(p * p, q * q), w: [R(2 * p, 2 * q), R(p * p, q)] }; }
+      var b = sg() * ri(2, 5), e = Math.abs(b) <= 3 ? ri(2, 4) : ri(2, 3); return { q: P(b) + sup(e), a: R(Math.pow(b, e)), w: [R(-Math.pow(b, e)), R(b * e)] };
+    },
+    raiz: function () { var n = ri(2, 20); return { q: "√" + grp(n * n), a: R(n), w: [R(n + 1), R(n * n / 2)] }; },
+    /* --- porcentajes --- */
+    porc: function () { var p = pick([5, 10, 15, 20, 25, 30, 40, 50, 75]), N = pick([20, 40, 60, 80, 120, 200, 240, 400, 600, 800]); return { q: p + " % de " + grp(N), a: R(p * N, 100), w: [R(p * N, 10), R(N - p * N / 100)] }; },
+    porc_var: function () {
+      var p = pick([10, 15, 20, 25, 30, 40]), N = ri(2, 18) * 500, sube = Math.random() < 0.4;
+      return { q: "$" + String(N).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (sube ? " con un aumento de " : " con " + p + " % de descuento") + (sube ? p + " %" : ""), a: R(N * (100 + (sube ? p : -p)), 100), w: [R(N * p, 100), R(N * (100 + (sube ? -p : p)), 100)] };
+    },
+    /* --- álgebra --- */
+    alg_valor: function () { var a = sg() * ri(2, 6), b = sg() * ri(1, 9), x = sg() * ri(1, 5); return { q: lin(a, "x") + plus(b) + ", si x = " + int(x), a: R(a * x + b), w: [R(-a * x + b), R(a + x + b)] }; },
+    ec_lineal: function () { var x = sg() * ri(1, 12), a = sg() * ri(2, 9), b = sg() * ri(1, 20), c = a * x + b; return { q: lin(a, "x") + plus(b) + " = " + int(c), pide: "x = ?", a: R(x), w: [R(c + b, a), R(c - b)] }; },
+    ec_dos: function () { var x = sg() * ri(1, 9), a = ri(3, 9), c = ri(1, a - 1), b = sg() * ri(1, 15), d = (a - c) * x + b; if (d === 0) d = (a - c) * x + (b += a - c); return { q: lin(a, "x") + plus(b) + " = " + lin(c, "x") + plus(d), pide: "x = ?", a: R(x), w: [R(-x), R(d - b, a + c)] }; },
+    inec_min: function () { var a = ri(2, 6), k = sg() * ri(0, 8), b = sg() * ri(1, 12), c = a * k + b; return { q: lin(a, "x") + plus(b) + " > " + int(c), pide: "Menor número entero x = ?", a: R(k + 1), w: [R(k), R(k - 1)] }; },
+    fun_eval: function () { var m = sg() * ri(2, 6), n = sg() * ri(1, 10), k = sg() * ri(1, 6); return { q: "f(x) = " + lin(m, "x") + plus(n) + "  →  f(" + int(k) + ")", a: R(m * k + n), w: [R(-m * k + n), R(m + k + n)] }; },
+    fun_pend: function () { var m = sg() * ri(1, 5), x1 = ri(-4, 3), dx = ri(1, 4), y1 = ri(-5, 5); var x2 = x1 + dx, y2 = y1 + m * dx; return { q: "Pendiente entre (" + int(x1) + ", " + int(y1) + ") y (" + int(x2) + ", " + int(y2) + ")", a: R(m), w: [R(-m), R(dx, m * dx)] }; },
+    /* --- geometría --- */
+    pit_hip: function () { var t = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [12, 16, 20], [20, 21, 29]]); return { q: "Catetos " + t[0] + " y " + t[1] + "  →  hipotenusa", a: R(t[2]), w: [R(t[0] + t[1]), R(t[2] + 1)] }; },
+    pit_cat: function () { var t = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [20, 21, 29]]), i = ri(0, 1); return { q: "Hipotenusa " + t[2] + ", un cateto " + t[i] + "  →  otro cateto", a: R(t[1 - i]), w: [R(t[2] - t[i]), R(t[2] + t[i])] }; },
+    vol_prisma: function () { var a = ri(2, 9), b = ri(2, 9), c = ri(2, 9); return { q: "Volumen de una caja de " + a + " × " + b + " × " + c, a: R(a * b * c), w: [R(a + b + c), R(2 * (a * b + b * c + a * c))] }; },
+    area_prisma: function () { var a = ri(1, 6), b = ri(2, 6), c = ri(2, 8); return { q: "Área total de una caja de " + a + " × " + b + " × " + c, a: R(2 * (a * b + b * c + a * c)), w: [R(a * b * c), R(a * b + b * c + a * c)] }; },
+    vol_cil: function () { var r = ri(1, 5), h = ri(1, 10); return { q: "Volumen de un cilindro de radio " + r + " y altura " + h + "  (π ≈ 3,14)", a: R(314 * r * r * h, 100), w: [R(314 * 2 * r * h, 100), R(314 * r * h, 100)], dec: true }; },
+    /* --- datos y azar --- */
+    media: function () {
+      var n = ri(4, 5), m, v;
+      do { m = ri(3, 15); v = []; for (var i = 0; i < n - 1; i++) v.push(ri(1, 20)); var last = n * m - v.reduce(function (s, x) { return s + x; }, 0); v.push(last); } while (last < 1 || last > 25);
+      return { q: "Promedio de " + v.join(", "), a: R(m), w: [R(m + 1), R(n * m, n - 1)], dec: true };
+    },
+    mediana: function () {
+      var n = pick([5, 6]), v = []; while (v.length < n) { var x = ri(1, 30); if (v.indexOf(x) < 0) v.push(x); }
+      var s = v.slice().sort(function (a, b) { return a - b; }), med = n % 2 ? R(s[(n - 1) / 2]) : R(s[n / 2 - 1] + s[n / 2], 2);
+      var mal = n % 2 ? R(v[(n - 1) / 2]) : R(v[n / 2 - 1] + v[n / 2], 2);
+      return { q: "Mediana de " + v.join(", "), a: med, w: [mal, R(s[n - 1] - s[0])], dec: true };
+    },
+    rango: function () { var v = []; while (v.length < 6) { var x = ri(1, 40); if (v.indexOf(x) < 0) v.push(x); } var mx = Math.max.apply(null, v), mn = Math.min.apply(null, v); return { q: "Rango de " + v.join(", "), a: R(mx - mn), w: [R(mx), R(v[v.length - 1] - v[0])] }; },
+    cuartil: function () {
+      var v = []; while (v.length < 8) { var x = ri(1, 40); if (v.indexOf(x) < 0) v.push(x); } v.sort(function (a, b) { return a - b; });
+      var q1 = R(v[1] + v[2], 2), q3 = R(v[5] + v[6], 2), uno = Math.random() < 0.5;
+      return { q: (uno ? "Q₁" : "Q₃") + " de " + v.join(", "), a: uno ? q1 : q3, w: [uno ? q3 : q1, R(v[3] + v[4], 2)], dec: true };
+    },
+    conteo: function () { var a = ri(2, 6), b = ri(2, 6), c = ri(2, 4); return { q: "👕 " + a + "   👖 " + b + "   👟 " + c + "   →  ¿cuántas tenidas?", a: R(a * b * c), w: [R(a + b + c), R(a * b + c)] }; },
+    prob: function () { var r = ri(1, 8), b = ri(1, 8); return { q: "🔴 " + r + "   🔵 " + b + "   →  P(🔴)", a: R(r, r + b), w: [R(r, b), R(b, r + b)] }; }
+  };
+
+  /* da un ejercicio de la unidad, con errores típicos distintos de la respuesta */
+  function ejercicio(U) {
+    var lista = (U.mate && U.mate.gen) || [], name = pick(lista), g = G[name] ? G[name]() : null;
+    if (!g) return null;
+    var seen = [g.a]; g.w = (g.w || []).filter(function (w) { if (!w || !isFinite(w.n / w.d) || seen.some(function (s) { return eq(s, w); })) return false; seen.push(w); return true; });
+    g.as = show(g.a, g.dec); g.gen = name; return g;
+  }
+  EJ.MATE = EJ.MATE || {};
+  EJ.MATE.gen = G; EJ.MATE.parse = parse; EJ.MATE.show = show; EJ.MATE.eq = eq; EJ.MATE.R = R; EJ.MATE.ejercicio = ejercicio;
+
+  /* ---------- teclado numérico ---------- */
+  var activeKey = null;
+  function keypad(api, onOk) {
+    var keys = ["7", "8", "9", "⌫", "4", "5", "6", MINUS, "1", "2", "3", "/", ",", "0", "OK"];
+    var box = api.$("#stage");
+    var html = '<div class="answer"><span id="ans" class="ans" aria-live="polite"></span></div><div class="keypad">' + keys.map(function (k) {
+      return '<button class="kp' + (k === "OK" ? " go" : k === "⌫" ? " del" : /\d/.test(k) ? "" : " sym") + '" data-k="' + k + '" aria-label="' + (k === "⌫" ? "Borrar" : k === "OK" ? "Revisar" : k === MINUS ? "Menos" : k === "/" ? "Fracción" : k === "," ? "Coma" : k) + '">' + (k === "OK" ? "✓ Listo" : k) + "</button>";
+    }).join("") + "</div>";
+    var val = "", lock = false;
+    function paint() { var a = api.$("#ans"); if (a) a.textContent = val || " "; }
+    function press(k) {
+      if (lock) return;
+      if (k === "⌫") val = val.slice(0, -1);
+      else if (k === "OK") { if (val && val !== MINUS) onOk(val); return; }
+      else if (k === MINUS) val = val.charAt(0) === MINUS ? val.slice(1) : MINUS + val;
+      else if (val.length < 9) val += k;
+      paint();
+    }
+    function onKey(e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var k = e.key;
+      if (/^\d$/.test(k)) press(k); else if (k === "-") press(MINUS); else if (k === "," || k === ".") press(","); else if (k === "/") press("/");
+      else if (k === "Backspace") press("⌫"); else if (k === "Enter") press("OK"); else return;
+      e.preventDefault();
+    }
+    return {
+      html: html,
+      bind: function () {
+        api.$$(".kp").forEach(function (b) { b.onclick = function () { press(b.getAttribute("data-k")); }; });
+        if (activeKey) document.removeEventListener("keydown", activeKey);
+        activeKey = onKey; document.addEventListener("keydown", onKey);
+        api.onCleanup(function () { document.removeEventListener("keydown", onKey); if (activeKey === onKey) activeKey = null; });
+        paint();
+      },
+      reset: function () { val = ""; lock = false; paint(); },
+      lock: function (v) { lock = v; },
+      mark: function (cls) { var a = api.$("#ans"); if (a) { a.className = "ans " + cls; } }
+    };
+  }
+
+  /* ---------- juegos ---------- */
+  var GM = {};
+
+  /* Contra el reloj: 60 segundos para resolver todos los que puedas */
+  GM.reloj = function (ctx, api) {
+    var T = 60, left = T, good = 0, tries = 0, cur = null, timer = null, over = false;
+    var st = api.shell(ctx, '<div class="rstart"><div class="big">⏱️</div><h2>60 segundos</h2><p>Resuelve todas las operaciones que puedas. Escribe el resultado con el teclado y toca ✓ Listo.</p><button class="btn" id="start">¡Partir!</button></div>');
+    api.$("#cnt").textContent = "";
+    api.$("#start").onclick = begin; api.say("Tienes 60 segundos. Resuelve todas las operaciones que puedas.");
+    var kp;
+    function begin() {
+      kp = keypad(api, check);
+      st.innerHTML = '<div class="clock"><span id="left">60</span> s<span class="pts">✅ <b id="good">0</b></span></div><div class="qbox mq"><div class="q" id="q"></div></div><div class="pide" id="pide"></div>' + kp.html;
+      kp.bind(); nextQ();
+      timer = setInterval(tick, 1000 * api.speed()); api.onCleanup(stop);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function tick() {
+      left--; var l = api.$("#left"); if (l) l.textContent = left;
+      api.bar(1 - left / T);
+      if (left <= 0) finish();
+    }
+    function nextQ() { cur = ejercicio(ctx.U); api.$("#q").textContent = cur.q + (cur.pide ? "" : " = ?"); api.$("#pide").textContent = cur.pide || ""; kp.reset(); }
+    function check(v) {
+      if (over) return; tries++;
+      var ok = eq(parse(v), cur.a);
+      if (ok) { good++; api.$("#good").textContent = good; api.beep("ok"); kp.mark("ok"); kp.lock(true); api.later(function () { if (!over) nextQ(); }, 350); }
+      else { api.beep("bad"); kp.mark("bad"); kp.lock(true); api.$("#pide").innerHTML = "Era <b>" + api.esc(cur.as) + "</b>"; api.later(function () { if (!over) nextQ(); }, 1300); }
+    }
+    function finish() {
+      over = true; stop();
+      var n = good >= 10 ? 3 : good >= 6 ? 2 : good >= 3 ? 1 : 0;
+      api.result(ctx, n, "Resolviste " + good + (good === 1 ? " operación" : " operaciones") + " en 60 segundos" + (tries > good ? " (" + (tries - good) + " con error)." : "."));
+    }
+  };
+
+  /* Problemas cortos: lee, calcula y escribe el resultado */
+  GM.problemas = function (ctx, api) {
+    var list = api.shuffle((ctx.U.mate && ctx.U.mate.problemas) || []).slice(0, 6), i = 0, good = 0;
+    var st = api.shell(ctx); if (!list.length) { st.innerHTML = '<div class="res"><h2>Esta unidad todavía no tiene problemas</h2></div>'; return; }
+    function showP() {
+      api.progress(i, list.length);
+      var it = list[i], kp = keypad(api, check), done = false;
+      st.innerHTML = '<div class="qbox"><div class="q pq">' + api.esc(it.p) + "</div>" + api.sayBtn(it.p) + "</div>" + (it.u ? '<div class="pide">Respuesta en ' + api.esc(it.u) + "</div>" : "") + kp.html + '<div id="after"></div>';
+      kp.bind(); api.say(it.p);
+      function check(v) {
+        if (done) return; done = true; kp.lock(true);
+        if (eq(parse(v), parse(it.r))) { good++; kp.mark("ok"); api.beep("ok"); api.say("¡Bien!"); api.later(next, 1100); }
+        else {
+          kp.mark("bad"); api.beep("bad");
+          var ex = "La respuesta es " + it.r + (it.u ? " " + it.u : "") + ". " + (it.x || "");
+          api.$("#after").innerHTML = '<div class="explain"><div>💡 ' + api.esc(ex) + '</div><button class="btn" id="go">Seguir →</button></div>';
+          api.say(ex); api.$("#go").onclick = next; api.$("#go").focus();
+        }
+      }
+    }
+    function next() { i++; if (i >= list.length) api.result(ctx, api.starsByRatio(good / list.length), "Resolviste bien " + good + " de " + list.length + " problemas."); else showP(); }
+    showP();
+  };
+
+  /* pares operación–resultado sin resultados repetidos */
+  function pares(U, n) {
+    var out = [], guard = 0;
+    while (out.length < n && guard++ < 200) {
+      var g = ejercicio(U); if (!g || g.pide) continue;
+      if (out.some(function (o) { return eq(o.a, g.a) || o.t === g.q; })) continue;
+      out.push({ t: g.q, d: g.as, e: "", a: g.a });
+    }
+    return out;
+  }
+  GM.empareja = function (ctx, api) { ctx.pares = pares(ctx.U, 5); api.games.une(ctx); };
+  GM.memoop = function (ctx, api) { ctx.pares = pares(ctx.U, 6); api.games.memo(ctx); };
+
+  /* ¿Verdadero o falso? */
+  GM.vf = function (ctx, api) {
+    var N = 10, i = 0, good = 0, st = api.shell(ctx);
+    function showV() {
+      api.progress(i, N);
+      var g, tries = 0; do { g = ejercicio(ctx.U); } while (g && !g.w.length && tries++ < 30);
+      var real = Math.random() < 0.5 || !g.w.length, shown = real ? g.as : show(api.shuffle(g.w)[0], g.dec);
+      var txt = g.pide ? g.q + "\n" + g.pide.replace(/\?\s*$/, "") + shown : g.q + " = " + shown;
+      st.innerHTML = '<div class="qbox mq"><div class="q">' + api.esc(txt) + '</div></div><div class="vf"><button class="opt vbtn" data-v="1">✅ Verdadero</button><button class="opt vbtn" data-v="0">❌ Falso</button></div><div id="after"></div>';
+      api.$$(".vbtn").forEach(function (b) {
+        b.onclick = function () {
+          var said = b.getAttribute("data-v") === "1", ok = said === real;
+          api.$$(".vbtn").forEach(function (x) { x.disabled = true; if ((x.getAttribute("data-v") === "1") === real) x.classList.add("ok"); });
+          if (ok) { good++; api.beep("ok"); api.later(next, 800); }
+          else {
+            b.classList.add("bad"); api.beep("bad");
+            api.$("#after").innerHTML = '<div class="explain"><div>💡 ' + (real ? "Sí estaba bien: " : "El resultado correcto es ") + "<b>" + api.esc(g.as) + '</b></div><button class="btn" id="go">Seguir →</button></div>';
+            api.$("#go").onclick = next; api.$("#go").focus();
+          }
+        };
+      });
+    }
+    function next() { i++; if (i >= N) api.result(ctx, api.starsByRatio(good / N), "Acertaste " + good + " de " + N + "."); else showV(); }
+    showV();
+  };
+
+  EJ.MATE_GAMES = GM;
+})();

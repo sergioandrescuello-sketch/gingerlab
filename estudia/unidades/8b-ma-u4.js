@@ -6,6 +6,21 @@ EJ.unidad({
   curso: "8b", asig: "ma", n: 4,
   titulo: "Gráficos, cuartiles, percentiles, conteo y probabilidades",
 
+  mate: {
+    gen: ["media", "mediana", "rango", "cuartil", "conteo", "prob"],
+    problemas: [
+      { p: "Las notas de Tomás son 5,5; 6,0; 4,8 y 6,5. ¿Cuál es su promedio?", r: "5,7", x: "5,5 + 6,0 + 4,8 + 6,5 = 22,8, y 22,8 : 4 = 5,7." },
+      { p: "Edades de un grupo: 12, 15, 13, 14, 12, 16 y 13. ¿Cuál es la mediana?", r: "13", u: "años", x: "Ordenadas: 12, 12, 13, 13, 14, 15, 16. El dato del centro es 13." },
+      { p: "En un curso de 32 estudiantes, 8 prefieren el básquetbol. ¿Qué porcentaje es?", r: "25", u: "%", x: "8 de 32 es 8/32 = 1/4, que es el 25 %." },
+      { p: "Se lanzan dos dados. ¿Cuántos resultados posibles hay?", r: "36", x: "6 resultados de un dado por 6 del otro: 6 · 6 = 36." },
+      { p: "En una rifa hay 20 números y 3 tienen premio. ¿Cuál es la probabilidad de ganar con un número? (escríbela como fracción)", r: "3/20", x: "Casos favorables sobre casos posibles: 3/20." },
+      { p: "Una clave tiene 2 letras (de 5 posibles) y luego 2 dígitos (del 0 al 9). ¿Cuántas claves distintas hay?", r: "2500", u: "claves", x: "5 · 5 · 10 · 10 = 2 500." },
+      { p: "Datos ordenados: 2, 4, 5, 7, 8, 10, 11 y 13. ¿Cuál es el tercer cuartil (Q₃)?", r: "10,5", x: "La mitad de arriba es 8, 10, 11, 13; su mediana es (10 + 11) : 2 = 10,5." },
+      { p: "Al lanzar un dado, ¿cuál es la probabilidad de obtener un número mayor que 4? (como fracción)", r: "1/3", x: "Sirven el 5 y el 6: 2/6 = 1/3." },
+      { p: "En un gráfico circular, ¿cuántos grados ocupa un sector que representa el 30 %?", r: "108", u: "grados", x: "El 30 % de 360° es 0,3 · 360 = 108°." }
+    ]
+  },
+
   conceptos: [
     { t: "BARRAS", d: "Gráfico para comparar frecuencias de variables cualitativas o cuantitativas discretas", e: "📊" },
     { t: "HISTOGRAMA", d: "Gráfico de barras contiguas en que cada barra representa un intervalo de valores", e: "📶" },
