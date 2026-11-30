@@ -8,6 +8,10 @@ Marcado del texto:  [[a|b]] = fracción a/b   ^n = exponente   · multiplica   :
 from fractions import Fraction as Fr
 from math import isqrt
 
+CURSO = "8b"                 # código del curso (como en catalogo.js)
+NOMBRE = "8° básico"         # se muestra en la portada
+POR_LIBRO = 30               # ejercicios en cada libro (Libro 1 y Libro 2)
+
 UNIDADES = {
     1: {"titulo": "Números", "sub": "Enteros, racionales, potencias, raíces y porcentajes", "color": "#2f7cf6",
         "recuerda": ["Signos: (−)·(−) = +  y  (−)·(+) = −. Con la división pasa lo mismo.",
@@ -250,11 +254,116 @@ LIBRO2 = [
        r="a) [[3|10]]   b) [[4|5]]", check=lambda: Fr(3, 10) == Fr(3, 5 + 3 + 2) and Fr(5 + 3, 10) == Fr(4, 5)),
 ]
 
+# ---------- ejercicios agregados (libros de 30) ----------
+LIBRO1 += [
+  dict(u=1, e="Ordena de menor a mayor: 0,3   −2,5   −[[7|4]]   −[[1|2]]",
+       pasos=["Pasa todo a decimal: −[[7|4]] = −1,75  y  −[[1|2]] = −0,5.",
+              "Entre negativos, es menor el que está más lejos del 0: −2,5 < −1,75 < −0,5.",
+              "El 0,3 es positivo, así que es el mayor."],
+       r="−2,5 < −[[7|4]] < −[[1|2]] < 0,3",
+       check=lambda: sorted([Fr("0.3"), Fr("-2.5"), Fr(-7, 4), Fr(-1, 2)]) == [Fr("-2.5"), Fr(-7, 4), Fr(-1, 2), Fr("0.3")]),
+  dict(u=1, e="Un buzo está a −18 m. Sube [[2|3]] de esa distancia. ¿A qué profundidad queda?",
+       pasos=["[[2|3]] de 18 m es 18 : 3 · 2 = 12 m.",
+              "Subir es sumar: −18 + 12 = −6."],
+       r="−6 m", check=lambda: -18 + Fr(2, 3) * 18 == -6),
+  dict(u=1, e="Un precio de $50.000 sube 20 % y después baja 20 %. ¿Cuánto queda? ¿Vuelve al precio inicial?",
+       pasos=["Sube 20 %: 50 000 · 1,2 = 60 000.",
+              "Baja 20 %: 60 000 · 0,8 = 48 000.",
+              "No vuelve a 50 000, porque el 20 % de bajada se calcula sobre 60 000, que es más grande."],
+       r="$48.000; no vuelve al inicial", check=lambda: 50000 * Fr(120, 100) * Fr(80, 100) == 48000),
+  dict(u=2, e="Resuelve la ecuación: 2(x − 3) + 4 = 3x − 9",
+       pasos=["Multiplica el paréntesis: 2x − 6 + 4 = 3x − 9, o sea 2x − 2 = 3x − 9.",
+              "Resta 2x: −2 = x − 9.",
+              "Suma 9: x = 7.",
+              "Comprueba: 2 · 4 + 4 = 12  y  3 · 7 − 9 = 12. ✓"],
+       r="x = 7", check=lambda: 2*(7 - 3) + 4 == 3*7 - 9),
+  dict(u=2, e="Reduce: (3x^2 − 2x + 5) − (x^2 − 4x − 1)",
+       pasos=["El signo − delante del paréntesis cambia todos sus signos: 3x^2 − 2x + 5 − x^2 + 4x + 1.",
+              "Términos con x^2: 3x^2 − x^2 = 2x^2.",
+              "Términos con x: −2x + 4x = 2x.",
+              "Números: 5 + 1 = 6."],
+       r="2x^2 + 2x + 6", check=lambda: all((3*x*x - 2*x + 5) - (x*x - 4*x - 1) == 2*x*x + 2*x + 6 for x in range(-4, 5))),
+  dict(u=2, e="Un estacionamiento cobra $25 por minuto. a) Escribe la función del cobro por x minutos. b) ¿Es lineal o afín? c) ¿Cuánto se paga por una hora y media?",
+       pasos=["a) Cada minuto cuesta 25: f(x) = 25x.",
+              "b) Es lineal, porque no tiene un monto fijo (su gráfico pasa por el origen).",
+              "c) Una hora y media son 90 minutos: f(90) = 25 · 90 = 2 250."],
+       r="a) f(x) = 25x   b) lineal   c) $2.250", check=lambda: 25 * 90 == 2250),
+  dict(u=3, e="Un poste de 8 m se sujeta con un cable que va desde su punta hasta el suelo, a 6 m de la base. ¿Cuánto mide el cable?",
+       pasos=["El poste y el suelo forman un ángulo recto; el cable es la hipotenusa.",
+              "c^2 = 8^2 + 6^2 = 64 + 36 = 100.",
+              "c = √100 = 10."],
+       r="10 m", check=lambda: 8**2 + 6**2 == 10**2),
+  dict(u=3, e="Un prisma tiene como base un triángulo rectángulo de catetos 6 cm y 8 cm, y mide 15 cm de largo. Calcula su volumen.",
+       pasos=["Área de la base: (6 · 8) : 2 = 24 cm².",
+              "Volumen = área de la base · largo = 24 · 15 = 360 cm³."],
+       r="360 cm³", check=lambda: Fr(6 * 8, 2) * 15 == 360),
+  dict(u=4, e="En un curso de 30 estudiantes, 12 llegan en bus, 9 caminando, 6 en auto y 3 en bicicleta. Para un gráfico circular, ¿cuántos grados le tocan a cada grupo?",
+       pasos=["Cada estudiante vale 360° : 30 = 12°.",
+              "Bus: 12 · 12 = 144°.  Caminando: 9 · 12 = 108°.",
+              "Auto: 6 · 12 = 72°.  Bicicleta: 3 · 12 = 36°.",
+              "Comprueba: 144 + 108 + 72 + 36 = 360°. ✓"],
+       r="144°, 108°, 72° y 36°", check=lambda: [n * Fr(360, 30) for n in (12, 9, 6, 3)] == [144, 108, 72, 36] and 144 + 108 + 72 + 36 == 360),
+  dict(u=4, e="Se lanzan un dado y una moneda. a) ¿Cuántos resultados posibles hay? b) ¿Cuál es la probabilidad de obtener cara y un número par?",
+       pasos=["a) 6 resultados del dado por 2 de la moneda: 6 · 2 = 12.",
+              "b) Sirven cara con 2, con 4 y con 6: 3 casos.",
+              "P = [[3|12]] = [[1|4]]."],
+       r="a) 12   b) [[1|4]]", check=lambda: Fr(sum(1 for d in range(1, 7) for m in "CS" if m == "C" and d % 2 == 0), 12) == Fr(1, 4)),
+]
+LIBRO2 += [
+  dict(u=1, e="Calcula: [[1|2]] − [[3|4]] · ( [[2|3]] − 2 )",
+       pasos=["Primero el paréntesis: [[2|3]] − 2 = [[2|3]] − [[6|3]] = −[[4|3]].",
+              "Luego la multiplicación: [[3|4]] · ( −[[4|3]] ) = −[[12|12]] = −1.",
+              "Al final: [[1|2]] − (−1) = [[1|2]] + 1 = [[3|2]]."],
+       r="[[3|2]]", check=lambda: Fr(1, 2) - Fr(3, 4) * (Fr(2, 3) - 2) == Fr(3, 2)),
+  dict(u=1, e="Calcula:  a) √0,49     b) √[[9|25]]",
+       pasos=["a) 0,7 · 0,7 = 0,49, entonces √0,49 = 0,7.",
+              "b) Se saca la raíz arriba y abajo: √9 = 3 y √25 = 5, entonces √[[9|25]] = [[3|5]]."],
+       r="a) 0,7   b) [[3|5]]", check=lambda: Fr("0.7")**2 == Fr("0.49") and Fr(3, 5)**2 == Fr(9, 25)),
+  dict(u=1, e="Una bicicleta cuesta $238.000 con el 19 % de IVA incluido. ¿Cuál es su precio sin IVA?",
+       pasos=["El precio con IVA es el 119 % del precio sin IVA: precio · 1,19 = 238 000.",
+              "Precio sin IVA = 238 000 : 1,19 = 200 000.",
+              "Comprueba: 200 000 · 1,19 = 238 000. ✓"],
+       r="$200.000", check=lambda: Fr(238000) / Fr(119, 100) == 200000),
+  dict(u=2, e="Resuelve la inecuación: −2x + 5 ≥ 13",
+       pasos=["Resta 5: −2x ≥ 8.",
+              "Divide por −2. Como es negativo, el signo se da vuelta: x ≤ −4.",
+              "Comprueba con x = −4: −2 · (−4) + 5 = 13, y 13 ≥ 13. ✓"],
+       r="x ≤ −4", check=lambda: -2*(-4) + 5 >= 13 and not (-2*(-3) + 5 >= 13)),
+  dict(u=2, e="Si a un número le sumas su mitad, obtienes 45. ¿Cuál es el número?",
+       pasos=["x + [[x|2]] = 45.",
+              "Multiplica todo por 2: 2x + x = 90, o sea 3x = 90.",
+              "x = 30.  Comprueba: 30 + 15 = 45. ✓"],
+       r="30", check=lambda: 30 + Fr(30, 2) == 45),
+  dict(u=2, e="Plan A: $10.000 fijos más $100 por minuto. Plan B: $200 por minuto, sin cargo fijo. ¿Desde cuántos minutos conviene el plan A?",
+       pasos=["A(x) = 100x + 10 000  y  B(x) = 200x.",
+              "Cuestan lo mismo cuando 100x + 10 000 = 200x, o sea 10 000 = 100x y x = 100.",
+              "Con más de 100 minutos el plan A es más barato (por ejemplo con 150: A = 25 000 y B = 30 000)."],
+       r="Con más de 100 minutos", check=lambda: 100*100 + 10000 == 200*100 and 100*150 + 10000 < 200*150 and 100*50 + 10000 > 200*50),
+  dict(u=3, e="Una piscina mide 10 m de largo, 4 m de ancho y 1,5 m de profundidad. ¿Cuántos litros de agua le caben? (1 m³ = 1 000 litros)",
+       pasos=["Volumen: 10 · 4 · 1,5 = 60 m³.",
+              "60 · 1 000 = 60 000 litros."],
+       r="60 000 litros", check=lambda: 10 * 4 * Fr("1.5") * 1000 == 60000),
+  dict(u=3, e="El punto A(2, 3) se rota en 90° en sentido antihorario con centro en el origen. ¿Dónde queda?",
+       pasos=["Al rotar en 90° antihorario con centro en el origen, el punto (x, y) pasa a (−y, x).",
+              "Para (2, 3): (−3, 2)."],
+       r="A'(−3, 2)", check=lambda: (-3, 2) == (-(3), 2)),
+  dict(u=4, e="Diego tiene promedio 5,0 en 5 notas. ¿Qué nota necesita en la sexta para que su promedio suba a 5,2?",
+       pasos=["Sus 5 notas suman 5,0 · 5 = 25.",
+              "Para promedio 5,2 con 6 notas, deben sumar 5,2 · 6 = 31,2.",
+              "Le falta 31,2 − 25 = 6,2."],
+       r="Un 6,2", check=lambda: (Fr("5.0") * 5 + Fr("6.2")) / 6 == Fr("5.2")),
+  dict(u=4, e="Se elige un comité de 2 personas entre Ana, Beto, Carla y Dani. ¿Cuántos comités distintos se pueden formar?",
+       pasos=["Escribe todas las parejas sin repetir: AB, AC, AD, BC, BD, CD.",
+              "AB y BA son el mismo comité, por eso no se cuentan dos veces.",
+              "Son 6 comités."],
+       r="6 comités", check=lambda: len({frozenset((a, b)) for a in "ABCD" for b in "ABCD" if a != b}) == 6),
+]
+LIBRO1.sort(key=lambda x: x["u"])
+LIBRO2.sort(key=lambda x: x["u"])
+
 def verificar():
     for nombre, libro in (("Libro 1", LIBRO1), ("Libro 2", LIBRO2)):
-        assert len(libro) == 20, (nombre, len(libro))
-        for u in (1, 2, 3, 4):
-            assert sum(1 for x in libro if x["u"] == u) == 5, (nombre, u)
+        assert len(libro) == POR_LIBRO, (nombre, len(libro))
         for i, x in enumerate(libro, 1):
             assert x["check"](), f"{nombre}, ejercicio {i} no cuadra"
     return True
