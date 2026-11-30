@@ -24,10 +24,23 @@
   function later(fn, ms) { return setTimeout(fn, ms * EJ.TEST.speed); }
 
   /* ---------- voz y sonidos ---------- */
-  var voz = store("ej_voz"); if (voz === null) voz = true;
-  function paintVoz() { vozBtn.setAttribute("aria-pressed", voz ? "true" : "false"); vozBtn.textContent = voz ? "🔊" : "🔇"; vozBtn.title = voz ? "Voz activada" : "Voz desactivada"; }
+  /* La lectura en voz alta es para 1° y 2° básico (aún están aprendiendo a leer):
+     ahí parte activada. De 3° en adelante parte silenciada y el niño puede
+     activarla con el botón 🔇/🔊. Cada grupo recuerda su propia elección. */
+  var VOZ_PEQ = { "1b": true, "2b": true };
+  var vozGrupo = "peq";
+  function vozKey(g) { return g === "peq" ? "ej_voz" : "ej_voz_3mas"; }
+  function vozPref(g) { var v = store(vozKey(g)); return v === null ? g === "peq" : !!v; }
+  var voz = vozPref(vozGrupo);
+  function paintVoz() { vozBtn.setAttribute("aria-pressed", voz ? "true" : "false"); vozBtn.textContent = voz ? "🔊" : "🔇"; vozBtn.title = voz ? "Voz activada" : "Voz desactivada (toca para activarla)"; }
+  /* llamado al cambiar de pantalla: cid es el curso que se está viendo (o null en la portada) */
+  function vozCurso(cid) {
+    if (!cid) return;
+    vozGrupo = VOZ_PEQ[cid] ? "peq" : "3mas";
+    voz = vozPref(vozGrupo); paintVoz();
+  }
   paintVoz();
-  vozBtn.onclick = function () { voz = !voz; store("ej_voz", voz); paintVoz(); if (!voz) hush(); else say("Voz activada"); };
+  vozBtn.onclick = function () { voz = !voz; store(vozKey(vozGrupo), voz); paintVoz(); if (!voz) hush(); else say("Voz activada"); };
   var vozES = null;
   function pickVoice() {
     if (!("speechSynthesis" in window)) return;
@@ -51,8 +64,9 @@
   }
   EJ.say = say; EJ.speakable = speakable;
   var actx = null;
+  /* de 3° en adelante el botón solo silencia la voz: los sonidos de acierto/error siempre suenan */
   function beep(kind) {
-    if (!voz) return;
+    if (!voz && vozGrupo === "peq") return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       var notes = kind === "ok" ? [660, 880] : kind === "win" ? [523, 659, 784, 1047] : [220, 180];
@@ -114,6 +128,7 @@
     hush(); if (cleanup) { cleanup(); cleanup = null; }
     var h = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     window.scrollTo(0, 0);
+    vozCurso(h[0] === "c" ? h[1] : h[0] === "u" && h[1] ? h[1].split("-")[0] : null);
     if (!h.length) return home();
     if (h[0] === "c" && h[1] && !h[2]) return cursoView(h[1]);
     if (h[0] === "c" && h[1] && h[2]) return asigView(h[1], h[2]);
