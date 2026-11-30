@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "7b", asig: "ma", n: 1,
   titulo: "Números enteros, fracciones, decimales y porcentajes",
 
+  mate: {
+    gen: ["ent_suma", "ent_resta", "prioridad", "dec_mult", "dec_div", "frac_mult_pos", "frac_div", "frac_de", "porc", "porc_var"],
+    problemas: [
+      { p: "En la mañana había −6 °C y al mediodía la temperatura subió 11 °C. ¿Qué temperatura hubo al mediodía?", r: "5", u: "°C", x: "−6 + 11 = 5." },
+      { p: "Un ascensor está en el piso −3 (subterráneo). Sube 8 pisos. ¿En qué piso queda?", r: "5", x: "−3 + 8 = 5." },
+      { p: "Sofía tiene $3.500 y debe $5.200. ¿Cuál es su saldo?", r: "-1700", u: "pesos", x: "3 500 − 5 200 = −1 700. El saldo es negativo porque debe más de lo que tiene." },
+      { p: "Un kilo de tomates cuesta $1.250. ¿Cuánto cuestan 2,4 kg?", r: "3000", u: "pesos", x: "1 250 · 2,4 = 3 000." },
+      { p: "Una cinta de 4,5 m se corta en trozos de 0,9 m. ¿Cuántos trozos salen?", r: "5", u: "trozos", x: "4,5 : 0,9 = 45 : 9 = 5." },
+      { p: "Tienes 2/3 de una torta y comes la mitad de ese trozo. ¿Qué fracción de la torta comiste?", r: "1/3", x: "La mitad de 2/3 es 2/3 · 1/2 = 2/6 = 1/3." },
+      { p: "En un curso de 40 estudiantes, 3/8 practican un deporte. ¿Cuántos estudiantes son?", r: "15", u: "estudiantes", x: "40 : 8 = 5, y 5 · 3 = 15." },
+      { p: "Unas zapatillas cuestan $35.000 y tienen 20 % de descuento. ¿Cuánto se paga?", r: "28000", u: "pesos", x: "El 20 % de 35 000 es 7 000, y 35 000 − 7 000 = 28 000." }
+    ]
+  },
+
   conceptos: [
     { t: "ENTEROS", d: "Conjunto de los números positivos, los negativos y el cero (ℤ)", e: "ℤ" },
     { t: "NEGATIVO", d: "Número menor que cero; se escribe con el signo −", e: "🥶" },
