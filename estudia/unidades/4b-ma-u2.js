@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "4b", asig: "ma", n: 2,
   titulo: "Ángulos, vistas de figuras 3D, ubicación y movimientos de figuras",
 
+  mate: {
+    gen: ["b4_giro", "b4_reloj", "b4_falta", "b4_cuerpos"],
+    problemas: [
+      { p: "¿Cuántos grados son media vuelta?", r: "180", u: "°", x: "Una vuelta son 360°, y la mitad es 180°." },
+      { p: "Un ángulo recto se divide en dos ángulos. Uno mide 40°. ¿Cuánto mide el otro?", r: "50", u: "°", x: "El recto mide 90°: 90 − 40 = 50." },
+      { p: "¿Cuántos grados son tres cuartos de vuelta?", r: "270", u: "°", x: "Un cuarto son 90°: 3 • 90 = 270." },
+      { p: "¿Cuántas caras tiene una caja de zapatos (un prisma rectangular)?", r: "6", u: "caras", x: "Arriba, abajo, adelante, atrás y los dos lados: 6 caras." },
+      { p: "¿Cuántas aristas tiene un cubo?", r: "12", u: "aristas", x: "4 arriba, 4 abajo y 4 verticales: 12." },
+      { p: "¿Cuántos ejes de simetría tiene un cuadrado?", r: "4", u: "ejes", x: "2 por la mitad de los lados y 2 por las diagonales." },
+      { p: "Una hormiga está en la casilla B2 y avanza 3 casillas hacia arriba. ¿En qué fila queda?", r: "5", x: "La fila sube de 2 a 2 + 3 = 5. Queda en B5." },
+      { p: "¿Qué ángulo forman las manecillas del reloj a las 2:00?", r: "60", u: "°", x: "De un número al siguiente hay 30°: 2 • 30 = 60." }
+    ]
+  },
+
   conceptos: [
     { t: "ÁNGULO", d: "Abertura entre dos lados que parten de un mismo punto", e: "📐" },
     { t: "VÉRTICE", d: "Punto donde se juntan los dos lados de un ángulo", e: "📍" },

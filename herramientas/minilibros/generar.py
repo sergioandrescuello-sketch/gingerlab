@@ -127,11 +127,8 @@ table.fig td svg{vertical-align:middle}
 .autos table{flex:1}
 """
 
-# textos por omisión (los de 8° básico; ESCRIBIMOS es HTML); un curso puede cambiarlos con ESCRIBIMOS y ERRORES en su archivo de ejercicios
+# «Cómo escribimos» por omisión (8° básico, en HTML); un curso puede traer su propia lista ESCRIBIMOS
 ESCRIBIMOS = ["<b>·</b> es multiplicar y <b>:</b> es dividir.", "Los decimales llevan coma: 3,14.", "En los precios usamos punto para los miles: $12.000."]
-ERRORES = ["Olvidar la regla de los signos: (−3) · (−4) = 12, no −12.", "Sumar fracciones sumando los denominadores: [[1|2]] + [[1|3]] no es [[2|5]].",
-           "Multiplicar los exponentes cuando hay que sumarlos: 2^3 · 2^4 = 2^7.", "Calcular la mediana sin ordenar los datos.",
-           "Confundir cm² (área) con cm³ (volumen)."]
 
 def head(titulo):
     return ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>' + html.escape(titulo) +
@@ -140,9 +137,7 @@ def head(titulo):
 LOGO = "file://" + os.path.join(FUENTES, "logo.png")
 
 def portada(libro, color, texto):
-    syms = [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("x²", "#e8467c"), ("√", "#0f9d8a"), ("π", "#ffc83d"), ("%", "#3b5bdb")]
-    cols = [c for _, c in syms]
-    syms = list(zip(getattr(E, "SIMBOLOS", [t for t, _ in syms]), cols))  # un curso puede cambiar los 8 símbolos de la portada
+    syms = getattr(E, "SIMBOLOS", None) or [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("x²", "#e8467c"), ("√", "#0f9d8a"), ("π", "#ffc83d"), ("%", "#3b5bdb")]
     s = "".join(f'<span style="background:{c}">{t}</span>' for t, c in syms)
     return f'''<section class="pg cover" style="--bc:{color}">
 <div class="top"><img src="{LOGO}" alt=""><span>Estudia <b>jugando</b></span></div>
@@ -208,15 +203,21 @@ def libro_ejercicios(n, ejercicios, color):
     out.append(contra())
     return "".join(out) + "</body></html>"
 
+# errores frecuentes del Libro 3 (cada curso puede traer su propia lista ERRORES)
+ERRORES_8B = ["Olvidar la regla de los signos: (−3) · (−4) = 12, no −12.",
+              "Sumar fracciones sumando los denominadores: [[1|2]] + [[1|3]] no es [[2|5]].",
+              "Multiplicar los exponentes cuando hay que sumarlos: 2^3 · 2^4 = 2^7.",
+              "Calcular la mediana sin ordenar los datos.",
+              "Confundir cm² (área) con cm³ (volumen)."]
+
 def libro_soluciones():
     out = [head(f"Matemática {E.NOMBRE} · Libro 3 · Soluciones"),
            portada("Libro 3 · Soluciones", "#1fa463", f"Los {len(E.LIBRO1) + len(E.LIBRO2)} ejercicios de los libros 1 y 2, resueltos paso a paso.")]
     out.append('''<section class="pg"><h2 class="ptitle">Cómo usar las soluciones</h2>
 <div class="box"><ol class="how"><li>Primero resuelve el ejercicio solo o sola, en el Libro 1 o 2.</li><li>Después compara tu respuesta con la que está en verde.</li>
 <li>Si no te dio lo mismo, lee los pasos uno por uno y busca dónde cambió tu cálculo.</li><li>Vuelve a hacer el ejercicio sin mirar.</li></ol></div>
-<div class="box"><h3>Errores que conviene evitar</h3><ul style="margin:0;padding-left:16px">
-ERRORES_LI</ul></div>
-<div class="folio">2</div></section>'''.replace("ERRORES_LI", "".join(f"<li>{m(t)}</li>" for t in getattr(E, "ERRORES", ERRORES))))
+<div class="box"><h3>Errores que conviene evitar</h3><ul style="margin:0;padding-left:16px">ERRORES</ul></div>
+<div class="folio">2</div></section>'''.replace("ERRORES", "".join(f"<li>{m(t)}</li>" for t in getattr(E, "ERRORES", ERRORES_8B))))
     body = ['<div class="flow">']
     for n, lib in ((1, E.LIBRO1), (2, E.LIBRO2)):
         for u in unidades():

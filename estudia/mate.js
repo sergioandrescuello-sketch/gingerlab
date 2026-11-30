@@ -203,6 +203,119 @@
     g5_tallo: function () { var t = ri(1, 8), h = []; while (h.length < 3) { var x = ri(0, 9); if (h.indexOf(x) < 0) h.push(x); } h.sort(); var mx = h[2]; return { q: "Tallo " + t + " | hojas " + h.join(" "), pide: "Mayor dato = ?", a: R(t * 10 + mx), w: [R(mx), R(t * 10 + h[0])] }; }
   };
   for (var k5 in G5) G[k5] = G5[k5];
+  /* ---------- 4° básico (generadores b4_*) ---------- */
+  (function () {
+    var X = " • ";
+    function hm(h, m) { return h + ":" + (m < 10 ? "0" : "") + m; }
+    var B4 = {
+      /* U1: números hasta 10 000 y operaciones */
+      b4_suma: function () { var a = ri(1000, 6999), b = ri(100, 9999 - a); return { q: a + " + " + b, a: R(a + b), w: [R(a + b - 10), R(a + b + 100)] }; },
+      b4_resta: function () { var a = ri(2000, 9999), b = ri(100, a - 100); return { q: a + " " + MINUS + " " + b, a: R(a - b), w: [R(a - b + 10), R(a - b - 100)] }; },
+      b4_mult: function () { var a = Math.random() < 0.5 ? ri(12, 99) : ri(101, 999), b = ri(2, 9); return { q: a + X + b, a: R(a * b), w: [R(a * b + b), R(a * (b - 1))] }; },
+      b4_tabla: function () { var a = ri(2, 10), b = ri(2, 10); return { q: a + X + b, a: R(a * b), w: [R(a * b + a), R(a + b)] }; },
+      b4_div: function () { var b = ri(2, 9), c = ri(3, Math.floor(99 / b)); return { q: (b * c) + " : " + b, a: R(c), w: [R(c + 1), R(c - 1)] }; },
+      b4_valor: function () { var n, s, k, d; do { n = ri(1000, 9999); s = String(n); k = ri(0, 3); d = +s[k]; } while (!d || s.split(String(d)).length !== 2); var v = d * Math.pow(10, 3 - k); return { q: "¿Cuánto vale el " + d + " en " + n + "?", pide: "Vale = ?", a: R(v), w: [R(d), R(v === d ? d * 10 : v / 10)] }; },
+      b4_redondeo: function () { var a = pick([10, 100, 1000]), n = ri(1001, 9899), r = Math.floor((n + a / 2) / a) * a; if (n % a === 0) n += 3; r = Math.floor((n + a / 2) / a) * a; return { q: "Redondea " + n + " a la " + (a === 10 ? "decena" : a === 100 ? "centena" : "unidad de mil"), pide: "Resultado = ?", a: R(r), w: [R(Math.floor(n / a) * a === r ? r + a : Math.floor(n / a) * a), R(r + (a === 1000 ? 100 : a * 10))] }; },
+      b4_ec: function () {
+        if (Math.random() < 0.5) { var x = ri(10, 900), b = ri(50, 999), c = x + b; return { q: "x + " + b + " = " + c, pide: "x = ?", a: R(x), w: [R(c + b), R(x + 10)] }; }
+        var y = ri(2, 10), k = ri(2, 9); return { q: k + X + "x = " + (k * y), pide: "x = ?", a: R(y), w: [R(k * y - k), R(y + 1)] };
+      },
+      /* U2: ángulos */
+      b4_giro: function () { var f = pick([[1, 4], [1, 2], [3, 4], [1, 1]]), g = 360 * f[0] / f[1]; return { q: (f[1] === 1 ? "1 vuelta" : f[0] + "/" + f[1] + " de vuelta") + " en grados", a: R(g), w: [R(g === 90 ? 45 : g / 2), R(f[0] * 100 / f[1])] }; },
+      b4_reloj: function () { var h = ri(1, 6); return { q: "🕐 Ángulo a las " + h + ":00", a: R(30 * h), w: [R(h === 3 ? 60 : 90), R(h * 10)] }; },
+      b4_falta: function () { var t = pick([90, 180]), a = ri(2, t / 5 - 1) * 5; return { q: a + "° + ? = " + t + "°", pide: "? = ?", a: R(t - a), w: [R(t + a), R((t === 90 ? 180 : 90) - a)] }; },
+      b4_cuerpos: function () { var c = pick([["Caras de un cubo", 6, 8], ["Vértices de un cubo", 8, 6], ["Aristas de un cubo", 12, 8], ["Caras de una pirámide de base cuadrada", 5, 4], ["Vértices de una pirámide de base cuadrada", 5, 4], ["Aristas de una pirámide de base cuadrada", 8, 6], ["Caras de un prisma de base triangular", 5, 3], ["Aristas de un prisma de base triangular", 9, 6]]); return { q: c[0], a: R(c[1]), w: [R(c[2]), R(c[1] + 2)] }; },
+      /* U3: fracciones y decimales */
+      b4_fsuma: function () { var d, a, b; do { d = ri(3, 12); a = ri(1, d - 2); b = ri(1, d - 1 - a); } while (gcd(a + b, d) !== 1); return { q: a + "/" + d + " + " + b + "/" + d, a: R(a + b, d), w: [R(a + b, 2 * d), R(a + b + 1, d)] }; },
+      b4_fresta: function () { var d, a, b; do { d = ri(3, 12); a = ri(2, d); b = ri(1, a - 1); } while (gcd(a - b, d) !== 1); return { q: a + "/" + d + " " + MINUS + " " + b + "/" + d, a: R(a - b, d), w: [R(a + b, d), R(a - b + 1, d)] }; },
+      b4_fequiv: function () { var p = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [1, 5]]), k = ri(2, 4); return { q: p[0] + "/" + p[1] + " = ?/" + (p[1] * k), pide: "? = ?", a: R(p[0] * k), w: [R(p[0] + k), R(p[0] * k + 1)] }; },
+      b4_dec: function () { var c = Math.random() < 0.5, n = c ? ri(1, 99) : ri(1, 9), d = c ? 100 : 10; return { q: n + "/" + d + " en número decimal", a: R(n, d), w: [R(n, c ? 10 : 100), R(n + 1, d)], dec: true }; },
+      b4_dsuma: function () { var a = ri(1, 40), b = ri(1, 40), d = pick([10, 10, 100]), res = Math.random() < 0.4 && a !== b; if (res && a < b) { var t = a; a = b; b = t; } return { q: show(R(a, d), true) + (res ? " " + MINUS + " " : " + ") + show(R(b, d), true), a: R(res ? a - b : a + b, d), w: [R(res ? a - b : a + b, d === 10 ? 100 : 10), R((res ? a - b : a + b) + 1, d)], dec: true }; },
+      b4_fde: function () { var d = pick([2, 3, 4, 5, 10]), n = ri(1, d - 1), k = ri(2, 10); return { q: n + "/" + d + " de " + (d * k), a: R(n * k), w: [R(k), R(d * k - n * k === n * k ? n * k + 1 : d * k - n * k)] }; },
+      /* U4: tiempo, longitud, área y volumen */
+      b4_hmin: function () { var h = ri(2, 9); return Math.random() < 0.5 ? { q: h + " h en minutos", a: R(60 * h), w: [R(100 * h), R(60 * h - 60)] } : { q: (60 * h) + " min en horas", a: R(h), w: [R(6 * h), R(h + 1)] }; },
+      b4_minseg: function () { var m = ri(2, 9); return { q: m + " min en segundos", a: R(60 * m), w: [R(100 * m), R(60 * m + 60)] }; },
+      b4_mcm: function () { var m = ri(2, 15); return Math.random() < 0.5 ? { q: m + " m en cm", a: R(100 * m), w: [R(10 * m), R(1000 * m)] } : { q: (100 * m) + " cm en m", a: R(m), w: [R(10 * m), R(m * 1000)] }; },
+      b4_kmm: function () { var k = ri(2, 9); return { q: k + " km en metros", a: R(1000 * k), w: [R(100 * k), R(10000 * k)] }; },
+      b4_area: function () { var a = ri(2, 10), b = ri(2, 9); return { q: "Área de " + a + " cm × " + b + " cm (en cm²)", a: R(a * b), w: [R(2 * (a + b)), R(a + b)] }; },
+      b4_vol: function () { var a = ri(2, 5), b = ri(2, 4), c = ri(2, 4); return { q: "🧊 Cubitos en una caja de " + a + " × " + b + " × " + c, a: R(a * b * c), w: [R(a + b + c), R(a * b)] }; },
+      b4_durac: function () { var h = ri(7, 17), m1 = pick([0, 5, 10, 15, 20, 30]), d = pick([15, 20, 25, 30, 35, 40, 45, 50]), t = h * 60 + m1 + d; return { q: "🕐 Minutos de " + hm(h, m1) + " a " + hm(Math.floor(t / 60), t % 60), a: R(d), w: [R(d + 10), R(d === 45 ? 55 : 45)] }; },
+      /* U5: datos y azar */
+      b4_total: function () { var a = ri(3, 15), b = ri(3, 15), c = ri(3, 15); return { q: "Votos: 🍎 " + a + "   🍌 " + b + "   🍇 " + c + "  →  total", a: R(a + b + c), w: [R(a + b + c + 1), R(Math.max(a, b, c))] }; },
+      b4_dif: function () { var a = ri(8, 20), b = ri(2, a - 1); return { q: "⚽ " + a + " votos   🏀 " + b + " votos  →  diferencia", a: R(a - b), w: [R(a + b), R(a - b + 1)] }; },
+      b4_picto: function () { var v = ri(2, 5), n = ri(2, 6), e = pick(["⭐", "🌳", "📚", "🍎"]); return { q: "Si " + e + " = " + v + ",  " + new Array(n + 1).join(e) + " en total", a: R(v * n), w: [R(n), R(v + n)] }; },
+      b4_picto_inv: function () { var v = pick([2, 3, 4, 5, 10]), n = ri(2, 7), e = pick(["⭐", "🌳", "📚", "🍎"]); return { q: "Si " + e + " = " + v + ", para " + (v * n) + " se dibujan…", pide: "Dibujos = ?", a: R(n), w: [R(v * n), R(n + 1)] }; },
+      b4_dado: function () { var t = pick(["mayores que", "menores que"]), k = ri(2, 5), c = t === "mayores que" ? 6 - k : k - 1; return { q: "🎲 Resultados del dado " + t + " " + k, a: R(c), w: [R(c + 1), R(6 - c)] }; }
+    };
+    Object.keys(B4).forEach(function (k) { G[k] = B4[k]; });
+  })();
+  /* --- 7° básico --- */
+  function dec1(n) { return show(R(n, 10), true); }   /* 25 -> "2,5" */
+  function pesos(n) { return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  Object.assign(G, {
+    ent_suma: function () { var a = sg() * ri(1, 20), b = sg() * ri(1, 20); if (a > 0 && b > 0) b = -b; return { q: int(a) + " + " + P(b), a: R(a + b), w: [R(-(a + b)), R(Math.abs(a) + Math.abs(b))] }; },
+    ent_resta: function () { var a = sg() * ri(1, 15), b = sg() * ri(1, 15); return { q: int(a) + " " + MINUS + " " + P(b), a: R(a - b), w: [R(a + b), R(b - a)] }; },
+    prioridad: function () {
+      var a = ri(2, 20), b = ri(2, 9), c = ri(2, 9);
+      if (Math.random() < 0.5) return { q: a + " + " + b + " · " + c, a: R(a + b * c), w: [R((a + b) * c), R(a + b + c)] };
+      return { q: a + " " + MINUS + " " + b + " · " + c, a: R(a - b * c), w: [R((a - b) * c), R(b * c - a)] };
+    },
+    dec_mult: function () {
+      var A; do { A = ri(11, 49); } while (A % 10 === 0);
+      if (Math.random() < 0.5) { var b = ri(2, 9); return { q: dec1(A) + " · " + b, a: R(A * b, 10), w: [R(A * b, 100), R(A * b)], dec: true }; }
+      var B = ri(2, 9); return { q: dec1(A) + " · " + dec1(B), a: R(A * B, 100), w: [R(A * B, 10), R(A * B, 1000)], dec: true };
+    },
+    dec_div: function () { var B = ri(2, 9), c = ri(2, 15); return { q: dec1(B * c) + " : " + dec1(B), a: R(c), w: [R(c, 10), R(c * 10)], dec: true }; },
+    frac_mult_pos: function () { var x = irr(5, 7), y = irr(5, 7); return { q: x[0] + "/" + x[1] + " · " + y[0] + "/" + y[1], a: R(x[0] * y[0], x[1] * y[1]), w: [R(x[0] * y[1], x[1] * y[0]), R(x[0] + y[0], x[1] + y[1])] }; },
+    frac_de: function () { var d = pick([2, 3, 4, 5, 6, 8, 10]), n; do { n = ri(1, d - 1); } while (gcd(n, d) !== 1); var N = d * ri(2, 12); return { q: n + "/" + d + " de " + N, a: R(n * N, d), w: [R(N, d), R(n * N)] }; },
+    /* álgebra y proporciones */
+    alg_red: function () { var a = ri(2, 9), b = ri(1, 9), c = ri(1, a + b - 1), L = pick(["x", "a", "m", "y"]); function co(n) { return (n === 1 ? "" : n) + L; } return { q: co(a) + " + " + co(b) + " " + MINUS + " " + co(c) + " = □" + L, pide: "□ = ?", a: R(a + b - c), w: [R(a + b + c), R(a - b - c)] }; },
+    alg_dos: function () {
+      var p = ri(2, 5), k = ri(1, 4), s = sg(), A = ri(-4, 6) || 3, B = ri(-4, 6) || -2;
+      return { q: p + "a" + (s > 0 ? " + " : " " + MINUS + " ") + (k === 1 ? "" : k) + "b, si a = " + int(A) + " y b = " + int(B), a: R(p * A + s * k * B), w: [R(p * A - s * k * B), R(p + A + s * (k + B))] };
+    },
+    ec_simple: function () {
+      var x = ri(1, 12), a = ri(2, 9), b = ri(1, 20), t = ri(0, 2);
+      if (t === 0) return { q: "x + " + b + " = " + (x + b), pide: "x = ?", a: R(x), w: [R(x + 2 * b), R(b)] };
+      if (t === 1) return { q: a + "x = " + a * x, pide: "x = ?", a: R(x), w: [R(a * x - a), R(a * a * x)] };
+      return { q: a + "x + " + b + " = " + (a * x + b), pide: "x = ?", a: R(x), w: [R(a * x + 2 * b, a), R(a * x)] };
+    },
+    prop_dir: function () {
+      var it = pick([["cuadernos", [400, 500, 600, 800, 900, 1200]], ["kg de pan", [1500, 1800, 2000, 2400]], ["entradas", [2500, 3000, 3500, 4000]], ["helados", [700, 800, 1000, 1200]]]);
+      var k = pick(it[1]), a = ri(2, 6), b; do { b = ri(2, 12); } while (b === a);
+      return { q: a + " " + it[0] + " cuestan " + pesos(a * k), pide: b + " " + it[0] + " cuestan $?", a: R(b * k), w: [R(k * (b + 1)), R(k * (b - 1))] };
+    },
+    prop_inv: function () {
+      var a = ri(2, 6), d = ri(2, 12), K = a * d, ds = [];
+      for (var b = 2; b <= 12; b++) if (b !== a && K % b === 0) ds.push(b);
+      if (!ds.length) { a = 4; d = 6; K = 24; ds = [3, 8, 6]; }
+      var n = pick(ds);
+      return { q: a + " pintores tardan " + d + " días", pide: "Con " + n + " pintores, días = ?", a: R(K / n), w: [R(d * n, a), R(d)] };
+    },
+    proporcion: function () { var r = pick([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [1, 3]]), m = ri(2, 6); return { q: "x : " + r[1] * m + " = " + r[0] + " : " + r[1], pide: "x = ?", a: R(r[0] * m), w: [R(r[0] * m + 1), R(r[1] * m * r[1], r[0])] }; },
+    /* geometría */
+    circ_per: function () { var r = ri(1, 10); return { q: "Perímetro de una circunferencia de radio " + r + "  (π ≈ 3,14)", a: R(628 * r, 100), w: [R(314 * r * r, 100), R(314 * r, 100)], dec: true }; },
+    circ_area: function () { var r = ri(1, 10); return { q: "Área de un círculo de radio " + r + "  (π ≈ 3,14)", a: R(314 * r * r, 100), w: [R(628 * r, 100), R(314 * 2 * r * r, 100)], dec: true }; },
+    diametro: function () { var r = ri(2, 40); return Math.random() < 0.5 ? { q: "Radio " + r + " cm  →  diámetro", a: R(2 * r), w: [R(r, 2), R(r * r)] } : { q: "Diámetro " + 2 * r + " cm  →  radio", a: R(r), w: [R(4 * r), R(2 * r)] }; },
+    trasl: function () {
+      var x = ri(-6, 6), y = ri(-6, 6), a = sg() * ri(1, 6), b = sg() * ri(1, 6), ex = Math.random() < 0.5;
+      return { q: "(" + int(x) + ", " + int(y) + ") trasladado con el vector (" + int(a) + ", " + int(b) + ")", pide: (ex ? "Nueva x" : "Nueva y") + " = ?", a: R(ex ? x + a : y + b), w: [R(ex ? x - a : y - b), R(ex ? a : b)] };
+    },
+    vector: function () {
+      var x1 = ri(-5, 5), y1 = ri(-5, 5), x2 = ri(-5, 5), y2 = ri(-5, 5), ex = Math.random() < 0.5;
+      if (x1 === x2) x2++; if (y1 === y2) y2++;
+      return { q: "Vector de (" + int(x1) + ", " + int(y1) + ") a (" + int(x2) + ", " + int(y2) + ")", pide: (ex ? "Primera" : "Segunda") + " componente = ?", a: R(ex ? x2 - x1 : y2 - y1), w: [R(ex ? x1 - x2 : y1 - y2), R(ex ? x1 + x2 : y1 + y2)] };
+    },
+    bisectriz: function () { var g = 2 * ri(10, 89); return { q: "Bisectriz de un ángulo de " + g + "°  →  cada parte mide", a: R(g / 2), w: [R(2 * g), R(180 - g / 2)] }; },
+    /* datos y azar */
+    frec_rel: function () { var t = pick([10, 20, 25, 40, 50]), f; do { f = ri(1, t - 1); } while ((100 * f) % t); return { q: f + " de " + t + " datos  →  frecuencia relativa en %", a: R(100 * f, t), w: [R(f), R(100 - 100 * f / t)] }; },
+    sector: function () { var p = pick([5, 10, 15, 20, 25, 30, 40, 50, 75]); return { q: p + " % en un gráfico circular  →  grados", a: R(36 * p, 10), w: [R(p), R(18 * p, 10)] }; },
+    frec_acum: function () { var a = ri(1, 12), b = ri(1, 12), c = ri(1, 12); return { q: "Frecuencias " + a + ", " + b + " y " + c + "  →  acumulada del 3.° dato", a: R(a + b + c), w: [R(c), R(b + c)] }; },
+    prob_dado: function () {
+      var e = pick([["par", [2, 4, 6]], ["impar", [1, 3, 5]], ["mayor que 4", [5, 6]], ["menor que 3", [1, 2]], ["múltiplo de 3", [3, 6]], ["mayor que 2", [3, 4, 5, 6]], ["un 6", [6]], ["un 7", []]]);
+      var f = e[1].length; return { q: "🎲 P(" + e[0] + ")", a: R(f, 6), w: [R(6 - f, 6), R(f === 1 ? 2 : 1, 6)] };
+    }
+  });
 
   /* da un ejercicio de la unidad, con errores típicos distintos de la respuesta */
   function ejercicio(U) {
@@ -212,7 +325,7 @@
     g.as = show(g.a, g.dec); g.gen = name; return g;
   }
   EJ.MATE = EJ.MATE || {};
-  EJ.MATE.gen = G; EJ.MATE.parse = parse; EJ.MATE.show = show; EJ.MATE.eq = eq; EJ.MATE.R = R; EJ.MATE.ejercicio = ejercicio;
+  EJ.MATE.gen = G; EJ.MATE.util = { R: R, ri: ri, pick: pick, gcd: gcd, grp: grp, int: int, show: show, MINUS: MINUS }; EJ.MATE.parse = parse; EJ.MATE.show = show; EJ.MATE.eq = eq; EJ.MATE.R = R; EJ.MATE.ejercicio = ejercicio;
 
   /* ---------- teclado numérico ---------- */
   var activeKey = null;

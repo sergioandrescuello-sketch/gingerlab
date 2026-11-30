@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "6b", asig: "ma", n: 3,
   titulo: "Ángulos, triángulos, teselaciones, área y volumen",
 
+  mate: {
+    gen: ["s6_comp", "s6_supl", "s6_tri", "s6_cuad", "s6_area_tri", "s6_area_par", "s6_cubo_area", "s6_cubo_vol", "vol_prisma", "area_prisma"],
+    problemas: [
+      { p: "Dos ángulos son suplementarios y uno mide 65°. ¿Cuánto mide el otro?", r: "115", u: "grados", x: "Suplementarios suman 180°: 180 − 65 = 115." },
+      { p: "En un triángulo rectángulo, uno de los ángulos agudos mide 30°. ¿Cuánto mide el otro ángulo agudo?", r: "60", u: "grados", x: "Los tres suman 180°: 180 − 90 − 30 = 60." },
+      { p: "Un terreno rectangular mide 12 m de largo y 7 m de ancho. ¿Cuál es su área?", r: "84", u: "m²", x: "12 · 7 = 84." },
+      { p: "Una vela triangular tiene 6 m de base y 4 m de altura. ¿Cuál es su área?", r: "12", u: "m²", x: "(6 · 4) : 2 = 24 : 2 = 12." },
+      { p: "Una caja mide 10 cm de largo, 5 cm de ancho y 4 cm de alto. ¿Cuál es su volumen?", r: "200", u: "cm³", x: "10 · 5 · 4 = 200." },
+      { p: "¿Cuántos cubitos de 1 cm³ caben en un cubo de 4 cm de arista?", r: "64", u: "cubitos", x: "4 · 4 · 4 = 64." },
+      { p: "Se quiere forrar un cubo de 5 cm de arista. ¿Cuánto papel se necesita como mínimo?", r: "150", u: "cm²", x: "El cubo tiene 6 caras de 5 · 5 = 25 cm², y 6 · 25 = 150." },
+      { p: "Un cuadrilátero tiene ángulos de 90°, 90° y 120°. ¿Cuánto mide el cuarto ángulo?", r: "60", u: "grados", x: "Suman 360°: 360 − 90 − 90 − 120 = 60." }
+    ]
+  },
+
   conceptos: [
     { t: "AGUDO", d: "Ángulo que mide más de 0° y menos de 90°", e: "📐" },
     { t: "RECTO", d: "Ángulo que mide exactamente 90°", e: "🔲" },

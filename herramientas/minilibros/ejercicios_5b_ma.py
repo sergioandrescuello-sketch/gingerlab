@@ -10,7 +10,7 @@ from fractions import Fraction as Fr
 
 CURSO = "5b"
 NOMBRE = "5° básico"
-SIMBOLOS = ["+", "−", "×", "÷", "½", "0,5", "cm²", "x"]
+SIMBOLOS = [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("½", "#e8467c"), ("0,5", "#0f9d8a"), ("cm²", "#ffc83d"), ("x", "#3b5bdb")]
 ESCRIBIMOS = ["<b>•</b> es multiplicar y <b>:</b> es dividir.", "Los decimales llevan coma: 3,75.",
               "Los números grandes se separan en grupos de tres cifras: 4 308 520."]
 ERRORES = ["Leer mal los números grandes: sepáralos siempre en grupos de tres cifras.",
