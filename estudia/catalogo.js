@@ -63,7 +63,8 @@ EJ.CURSOS = [
     le: [[1, "¿Qué me hace sentir bien?", "💖", true], [2, "¿Cómo construimos comunidad?", "🤝", true], [3, "Somos naturaleza", "🐋", true], [4, "¿Qué nos cuenta el mundo?", "📰", true]]
   } },
   { id: "8b", nombre: "8° básico", nivel: "basica", asig: {
-    cn: [[1, "Nutrición y salud", "🫁", true], [2, "Célula: unidad de vida", "🦠", true], [3, "La energía en nuestro planeta", "⚡", true], [4, "La materia más allá de lo visible", "⚛️", true]]
+    cn: [[1, "Nutrición y salud", "🫁", true], [2, "Célula: unidad de vida", "🦠", true], [3, "La energía en nuestro planeta", "⚡", true], [4, "La materia más allá de lo visible", "⚛️", true]],
+    hi: [[1, "La Edad Moderna", "🖋️", true], [2, "Sociedad colonial", "⛪", true], [3, "Ideas ilustradas y revoluciones", "💡", true], [4, "La región en América y Chile", "🗺️", true]]
   } },
   { id: "1m", nombre: "1° medio", nivel: "media" },
   { id: "2m", nombre: "2° medio", nivel: "media" },
