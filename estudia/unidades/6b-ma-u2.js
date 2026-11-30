@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "6b", asig: "ma", n: 2,
   titulo: "Patrones en tablas, expresiones algebraicas y ecuaciones",
 
+  mate: {
+    gen: ["s6_valor", "s6_ec_suma", "s6_ec_mult", "s6_secuencia"],
+    problemas: [
+      { p: "Una figura se arma con 3 palitos y cada figura nueva suma 3 más. ¿Cuántos palitos tiene la figura n.º 8?", r: "24", u: "palitos", x: "La regla es 3 · n. Para n = 8: 3 · 8 = 24." },
+      { p: "Pienso un número, le sumo 15 y obtengo 42. ¿Qué número pensé?", r: "27", x: "x + 15 = 42, entonces x = 42 − 15 = 27." },
+      { p: "El triple de un número es 36. ¿Cuál es el número?", r: "12", x: "3x = 36, entonces x = 36 : 3 = 12." },
+      { p: "Una entrada al cine cuesta $3.500, así que n entradas cuestan 3 500 · n. ¿Cuánto pagan 4 personas?", r: "14000", u: "pesos", x: "3 500 · 4 = 14 000." },
+      { p: "Martina tiene n láminas y le regalan 9. Ahora tiene 31. ¿Cuántas tenía?", r: "22", u: "láminas", x: "n + 9 = 31, entonces n = 31 − 9 = 22." },
+      { p: "La regla de una secuencia es 5n − 2. ¿Cuál es el término n.º 6?", r: "28", x: "5 · 6 − 2 = 30 − 2 = 28." },
+      { p: "Un número dividido por 4 da 9. ¿Cuál es el número?", r: "36", x: "x : 4 = 9, entonces x = 9 · 4 = 36." },
+      { p: "En una balanza, 4 cajas iguales pesan lo mismo que 20 kg. ¿Cuánto pesa cada caja?", r: "5", u: "kg", x: "4x = 20, entonces x = 20 : 4 = 5." }
+    ]
+  },
+
   conceptos: [
     { t: "PATRÓN", d: "Regla que se repite y permite continuar una secuencia", e: "🔁" },
     { t: "SECUENCIA", d: "Lista ordenada de números o figuras que sigue una regla", e: "🔢" },

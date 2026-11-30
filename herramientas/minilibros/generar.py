@@ -129,7 +129,7 @@ def head(titulo):
 LOGO = "file://" + os.path.join(FUENTES, "logo.png")
 
 def portada(libro, color, texto):
-    syms = [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("x²", "#e8467c"), ("√", "#0f9d8a"), ("π", "#ffc83d"), ("%", "#3b5bdb")]
+    syms = getattr(E, "SIMBOLOS", None) or [("+", "#2f7cf6"), ("−", "#7a4ff0"), ("×", "#1fa463"), ("÷", "#f47b2a"), ("x²", "#e8467c"), ("√", "#0f9d8a"), ("π", "#ffc83d"), ("%", "#3b5bdb")]
     s = "".join(f'<span style="background:{c}">{t}</span>' for t, c in syms)
     return f'''<section class="pg cover" style="--bc:{color}">
 <div class="top"><img src="{LOGO}" alt=""><span>Estudia <b>jugando</b></span></div>
@@ -194,17 +194,21 @@ def libro_ejercicios(n, ejercicios, color):
     out.append(contra())
     return "".join(out) + "</body></html>"
 
+# errores frecuentes del Libro 3 (cada curso puede traer su propia lista ERRORES)
+ERRORES_8B = ["Olvidar la regla de los signos: (−3) · (−4) = 12, no −12.",
+              "Sumar fracciones sumando los denominadores: [[1|2]] + [[1|3]] no es [[2|5]].",
+              "Multiplicar los exponentes cuando hay que sumarlos: 2^3 · 2^4 = 2^7.",
+              "Calcular la mediana sin ordenar los datos.",
+              "Confundir cm² (área) con cm³ (volumen)."]
+
 def libro_soluciones():
     out = [head(f"Matemática {E.NOMBRE} · Libro 3 · Soluciones"),
            portada("Libro 3 · Soluciones", "#1fa463", f"Los {len(E.LIBRO1) + len(E.LIBRO2)} ejercicios de los libros 1 y 2, resueltos paso a paso.")]
     out.append('''<section class="pg"><h2 class="ptitle">Cómo usar las soluciones</h2>
 <div class="box"><ol class="how"><li>Primero resuelve el ejercicio solo o sola, en el Libro 1 o 2.</li><li>Después compara tu respuesta con la que está en verde.</li>
 <li>Si no te dio lo mismo, lee los pasos uno por uno y busca dónde cambió tu cálculo.</li><li>Vuelve a hacer el ejercicio sin mirar.</li></ol></div>
-<div class="box"><h3>Errores que conviene evitar</h3><ul style="margin:0;padding-left:16px">
-<li>Olvidar la regla de los signos: (−3) · (−4) = 12, no −12.</li><li>Sumar fracciones sumando los denominadores: [[1|2]] + [[1|3]] no es [[2|5]].</li>
-<li>Multiplicar los exponentes cuando hay que sumarlos: 2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup>.</li><li>Calcular la mediana sin ordenar los datos.</li>
-<li>Confundir cm² (área) con cm³ (volumen).</li></ul></div>
-<div class="folio">2</div></section>'''.replace("[[1|2]]", m("[[1|2]]")).replace("[[1|3]]", m("[[1|3]]")).replace("[[2|5]]", m("[[2|5]]")))
+<div class="box"><h3>Errores que conviene evitar</h3><ul style="margin:0;padding-left:16px">ERRORES</ul></div>
+<div class="folio">2</div></section>'''.replace("ERRORES", "".join(f"<li>{m(t)}</li>" for t in getattr(E, "ERRORES", ERRORES_8B))))
     body = ['<div class="flow">']
     for n, lib in ((1, E.LIBRO1), (2, E.LIBRO2)):
         for u in unidades():
