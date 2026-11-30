@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "7b", asig: "ma", n: 3,
   titulo: "Plano cartesiano, vectores, círculo y construcciones geométricas",
 
+  mate: {
+    gen: ["circ_per", "circ_area", "diametro", "bisectriz", "trasl", "vector"],
+    problemas: [
+      { p: "El punto (3, −2) se traslada con el vector (−5, 4). ¿Cuál es la nueva coordenada x?", r: "-2", x: "3 + (−5) = −2. El punto queda en (−2, 2)." },
+      { p: "Una hormiga va del punto (−1, 2) al punto (4, 2). ¿Cuántas unidades avanzó hacia la derecha?", r: "5", u: "unidades", x: "4 − (−1) = 5. El vector es (5, 0)." },
+      { p: "Una circunferencia tiene 9 cm de radio. ¿Cuánto mide su diámetro?", r: "18", u: "cm", x: "El diámetro mide dos radios: 2 · 9 = 18." },
+      { p: "Usando π ≈ 3,14, ¿cuál es el perímetro de una circunferencia de 5 cm de radio?", r: "31,4", u: "cm", x: "2 · 3,14 · 5 = 31,4." },
+      { p: "Usando π ≈ 3,14, ¿cuál es el área de un círculo de 3 cm de radio?", r: "28,26", u: "cm²", x: "π · r² = 3,14 · 9 = 28,26." },
+      { p: "Una rueda mide 50 cm de diámetro. Usando π ≈ 3,14, ¿cuánto avanza en una vuelta?", r: "157", u: "cm", x: "Avanza su perímetro: 3,14 · 50 = 157." },
+      { p: "Se traza la bisectriz de un ángulo de 150°. ¿Cuánto mide cada ángulo que se forma?", r: "75", u: "grados", x: "La bisectriz lo divide en dos partes iguales: 150 : 2 = 75." },
+      { p: "Un segmento mide 14 cm y se traza su simetral. ¿A cuántos cm de cada extremo corta al segmento?", r: "7", u: "cm", x: "La simetral pasa por el punto medio: 14 : 2 = 7." }
+    ]
+  },
+
   conceptos: [
     { t: "ORIGEN", d: "Punto (0, 0), donde se cruzan los ejes del plano cartesiano", e: "🎯" },
     { t: "ABSCISA", d: "Primera coordenada de un punto; se mide en el eje X", e: "↔️" },

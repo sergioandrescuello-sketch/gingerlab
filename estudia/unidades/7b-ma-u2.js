@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "7b", asig: "ma", n: 2,
   titulo: "Lenguaje algebraico y proporcionalidad",
 
+  mate: {
+    gen: ["alg_red", "alg_valor", "alg_dos", "ec_simple", "prop_dir", "prop_inv", "proporcion"],
+    problemas: [
+      { p: "Si x = 4, ¿cuánto vale la expresión 5x − 3?", r: "17", x: "5 · 4 − 3 = 20 − 3 = 17." },
+      { p: "El doble de un número aumentado en 6 es 30. ¿Cuál es el número?", r: "12", x: "2x + 6 = 30, entonces 2x = 24 y x = 12." },
+      { p: "Un número disminuido en 9 es igual a 16. ¿Cuál es el número?", r: "25", x: "x − 9 = 16, entonces x = 16 + 9 = 25." },
+      { p: "Si 4 cuadernos cuestan $3.200, ¿cuánto cuestan 7 cuadernos?", r: "5600", u: "pesos", x: "Un cuaderno cuesta 3 200 : 4 = 800, y 7 · 800 = 5 600." },
+      { p: "3 máquinas iguales hacen un trabajo en 8 horas. ¿Cuántas horas tardan 6 de esas máquinas?", r: "4", u: "horas", x: "Es proporción inversa: el doble de máquinas tarda la mitad. 3 · 8 = 24 y 24 : 6 = 4." },
+      { p: "Una receta usa 3 huevos por cada 2 tazas de harina. ¿Cuántos huevos se necesitan para 8 tazas?", r: "12", u: "huevos", x: "8 tazas es 4 veces 2 tazas, así que se usan 4 · 3 = 12 huevos." },
+      { p: "En un mapa de escala 1 : 100 000, dos ciudades están a 6 cm. ¿A cuántos km están en la realidad?", r: "6", u: "km", x: "6 · 100 000 = 600 000 cm, que son 6 000 m, o sea 6 km." },
+      { p: "Un auto a 90 km/h tarda 2 horas en un viaje. ¿Cuántas horas tarda a 60 km/h?", r: "3", u: "horas", x: "La distancia es 90 · 2 = 180 km, y 180 : 60 = 3 horas." }
+    ]
+  },
+
   conceptos: [
     { t: "VARIABLE", d: "Letra que representa un número que puede cambiar", e: "🔤" },
     { t: "EXPRESIÓN", d: "Combinación de números, letras y signos de operaciones, como 3x + 2", e: "🧮" },
