@@ -85,7 +85,7 @@ EJ.JUEGOS = [
 ];
 
 
-/* Matemática con juegos de ejercicios (ver mate.js). Agrega aquí cada curso que ya tenga ejercicios en sus unidades. */
+/* Matemática con juegos de ejercicios (ver mate.js), sin Tarjetas de repaso. Agrega aquí cada curso que ya tenga ejercicios en sus unidades. */
 EJ.MATE = EJ.MATE || {};
 EJ.MATE["8b"] = true;
 EJ.JUEGOS_MA = [
@@ -94,15 +94,14 @@ EJ.JUEGOS_MA = [
   { id: "empareja", nombre: "Empareja", emoji: "🔗", desc: "Une cada operación con su resultado" },
   { id: "memoop", nombre: "Memorice de operaciones", emoji: "🃏", desc: "Encuentra la operación y su resultado" },
   { id: "vf", nombre: "¿Verdadero o falso?", emoji: "✅", desc: "Decide si el resultado está bien" },
-  { id: "quiz", nombre: "Cuestionario", emoji: "❓", desc: "Elige la respuesta correcta" },
-  { id: "tarjetas", nombre: "Tarjetas de repaso", emoji: "📇", desc: "Repasa antes de jugar", estudio: true }
+  { id: "quiz", nombre: "Cuestionario", emoji: "❓", desc: "Elige la respuesta correcta" }
 ];
 
 /* Mini libros para imprimir, por curso y asignatura */
 EJ.LIBROS = {
   "8b-ma": [
-    { titulo: "Libro 1 · Ejercicios", desc: "20 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/8b-ma-libro1.pdf", imprimir: "libros/8b-ma-libro1-imprimir.pdf" },
-    { titulo: "Libro 2 · Ejercicios", desc: "Otros 20 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/8b-ma-libro2.pdf", imprimir: "libros/8b-ma-libro2-imprimir.pdf" },
-    { titulo: "Libro 3 · Soluciones", desc: "Los 40 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/8b-ma-libro3-soluciones.pdf", imprimir: "libros/8b-ma-libro3-soluciones-imprimir.pdf" }
+    { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 4 unidades", emoji: "📘", pdf: "libros/8b-ma-libro1.pdf", imprimir: "libros/8b-ma-libro1-imprimir.pdf" },
+    { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 4 unidades", emoji: "📗", pdf: "libros/8b-ma-libro2.pdf", imprimir: "libros/8b-ma-libro2-imprimir.pdf" },
+    { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/8b-ma-libro3-soluciones.pdf", imprimir: "libros/8b-ma-libro3-soluciones-imprimir.pdf" }
   ]
 };

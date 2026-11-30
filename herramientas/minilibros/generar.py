@@ -1,19 +1,38 @@
 # -*- coding: utf-8 -*-
-"""Genera los mini libros de Matemática 8° básico (Gin/Ger Lab).
+"""Genera los mini libros de Matemática de «Estudia jugando» (Gin/Ger Lab).
 
-Uso (desde la raíz del repositorio):  python3 herramientas/minilibros/generar.py
-Necesita Python 3 con pypdf y Node con playwright (Chromium).
+Uso (desde la raíz del repositorio):
+  python3 herramientas/minilibros/generar.py          -> todos los cursos con ejercicios_<curso>_ma.py
+  python3 herramientas/minilibros/generar.py 8b 5b    -> solo esos cursos
+Necesita Python 3 con pypdf y segno (pip install pypdf segno) y Node con playwright (Chromium).
+
+Para un curso nuevo, copia ejercicios_8b_ma.py como ejercicios_<curso>_ma.py y cambia
+CURSO, NOMBRE, UNIDADES, LIBRO1 y LIBRO2 (cada ejercicio con su check). El resto es igual.
+
 Crea en estudia/libros/:
-  8b-ma-libro1.pdf, 8b-ma-libro2.pdf, 8b-ma-libro3-soluciones.pdf   (páginas en orden, media carta)
+  <curso>-ma-libro1.pdf, <curso>-ma-libro2.pdf, <curso>-ma-libro3-soluciones.pdf   (páginas en orden, media carta)
   ...-imprimir.pdf  (versión mini libro: 2 páginas por hoja carta, para imprimir por ambos lados y doblar)
+Cada libro lleva un código QR que abre la página de Matemática de su curso.
 """
-import html, os, re, subprocess, sys, tempfile
+import glob, html, io, importlib, os, re, subprocess, sys, tempfile, base64
+import segno
 from pypdf import PdfReader, PdfWriter, PageObject, Transformation
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, AQUI)
-import ejercicios_8b_ma as E
+E = None  # módulo de ejercicios del curso que se está generando
+PAGINA = "https://sergioandrescuello-sketch.github.io/gingerlab/estudia/#/c/{curso}/ma"
+
+def url():
+    return PAGINA.format(curso=E.CURSO)
+
+def qr(px=110, oscuro="#0f1b2d"):
+    """Código QR (imagen SVG) que abre la página de Matemática del curso."""
+    buf = io.BytesIO()
+    segno.make(url(), error="m").save(buf, kind="svg", scale=4, dark=oscuro, light="#ffffff", border=4, xmldecl=False)
+    data = base64.b64encode(buf.getvalue()).decode("ascii")
+    return f'<img class="qr" src="data:image/svg+xml;base64,{data}" width="{px}" height="{px}" alt="Código QR">'
 
 SALIDA = os.path.join(RAIZ, "estudia", "libros")
 FUENTES = os.path.join(RAIZ, "estudia")
@@ -93,6 +112,14 @@ table.auto th{background:#fff1e5;font-family:Fredoka;font-weight:600}
 .back h2{color:#fff;font-size:18pt}
 .back h2 span{color:#f47b2a}
 .back p{max-width:3.6in;font-size:9pt;margin:0}
+.qr{display:block;border-radius:8px;background:#fff}
+.cover .qrrow{display:flex;gap:10px;align-items:stretch}
+.cover .qrrow .name{flex:1}
+.cover .qrbox{background:#fff;border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;color:#1d2336;font-size:7pt;font-weight:800;text-align:center;line-height:1.1}
+.back .qrbig{background:#fff;border-radius:18px;padding:10px;margin-top:6px}
+.inqr{display:flex;gap:10px;align-items:center}
+.autos{display:flex;gap:8px;align-items:flex-start}
+.autos table{flex:1}
 """
 
 def head(titulo):
@@ -106,38 +133,46 @@ def portada(libro, color, texto):
     s = "".join(f'<span style="background:{c}">{t}</span>' for t, c in syms)
     return f'''<section class="pg cover" style="--bc:{color}">
 <div class="top"><img src="{LOGO}" alt=""><span>Estudia <b>jugando</b></span></div>
-<div><div class="kicker">Mini libro de</div><h1>Mate<span>mática</span></h1><div class="curso">8° básico</div><div class="badge">{libro}</div>
+<div><div class="kicker">Mini libro de</div><h1>Mate<span>mática</span></h1><div class="curso">{html.escape(E.NOMBRE)}</div><div class="badge">{libro}</div>
 <div class="syms">{s}</div><p style="margin:0;color:#c9d3e6;font-weight:700">{texto}</p></div>
-<div class="name"><div>Nombre:</div><div>Curso:</div></div></section>'''
+<div class="qrrow"><div class="name"><div>Nombre:</div><div>Curso:</div></div><div class="qrbox">{qr(74)}Juega en<br>la web</div></div></section>'''
 
 def contra(folio=None):
     return f'''<section class="pg back"><img src="{LOGO}" alt=""><h2>Estudia <span>jugando</span></h2>
-<p>Más juegos para repasar cada unidad en <b>gingerlab.cl/estudia</b>.</p>
+<div class="qrbig">{qr(150)}</div>
+<p><b>Escanea el código</b> para jugar con los ejercicios de {html.escape(E.NOMBRE)} en la web, o entra a <b>gingerlab.cl/estudia</b>.</p>
 <p style="margin-top:14px;opacity:.75">Actividades originales de Gin/Ger Lab, basadas en los contenidos del currículum nacional. No es material oficial del Mineduc.</p></section>'''
 
 def notas(folio):
     return f'<section class="pg"><h2 class="ptitle">Notas</h2><div class="grid" style="flex:1"></div><div class="folio">{folio}</div></section>'
 
+def unidades():
+    return sorted(E.UNIDADES)
+
 def libro_ejercicios(n, ejercicios, color):
-    out = [head(f"Matemática 8° básico · Libro {n}"),
-           portada(f"Libro {n} · Ejercicios", color, "20 ejercicios para resolver en papel, de las 4 unidades del año.")]
-    filas = "".join(f'<tr><td>{u}</td><td style="text-align:left">{html.escape(E.UNIDADES[u]["titulo"])}</td><td>{(u-1)*5+1} al {u*5}</td></tr>' for u in (1, 2, 3, 4))
+    N, U_ = len(ejercicios), unidades()
+    out = [head(f"Matemática {E.NOMBRE} · Libro {n}"),
+           portada(f"Libro {n} · Ejercicios", color, f"{N} ejercicios para resolver en papel, de las {len(U_)} unidades del año.")]
+    def rango(u):
+        idx = [i for i, x in enumerate(ejercicios, 1) if x["u"] == u]
+        return f"{idx[0]} al {idx[-1]}" if idx else "—"
+    filas = "".join(f'<tr><td>{u}</td><td style="text-align:left">{html.escape(E.UNIDADES[u]["titulo"])}</td><td>{rango(u)}</td></tr>' for u in U_)
     out.append(f'''<section class="pg"><h2 class="ptitle">Cómo usar este mini libro</h2>
 <div class="box"><ol class="how"><li>Lee cada ejercicio con calma.</li><li>Resuelve en el cuadriculado. Escribe todos tus pasos, no solo el resultado.</li>
 <li>Anota tu resultado en la línea de <b>Respuesta</b>.</li><li>Revisa con el <b>Libro 3 · Soluciones</b>. Si te equivocaste, busca en qué paso.</li></ol></div>
 <div class="box"><h3>¿Qué hay en este libro?</h3><table class="auto"><tr><th>Unidad</th><th>Tema</th><th>Ejercicios</th></tr>{filas}</table></div>
 <div class="box"><h3>Cómo escribimos</h3><ul style="margin:0;padding-left:16px"><li><b>·</b> es multiplicar y <b>:</b> es dividir.</li><li>Los decimales llevan coma: 3,14.</li><li>En los precios usamos punto para los miles: $12.000.</li></ul></div>
-<div class="box" style="background:#eef4ff;border-color:#cfe0ff"><h3>¿Quieres practicar más?</h3>En gingerlab.cl/estudia hay juegos de cálculo contra el reloj, problemas y más, para cada unidad.</div>
+<div class="box inqr" style="background:#eef4ff;border-color:#cfe0ff">{qr(72)}<div><h3>¿Quieres practicar más?</h3>Escanea el código: hay juegos de cálculo contra el reloj, problemas y más, para cada unidad.</div></div>
 <div class="folio">2</div></section>''')
     folio = 3
-    for u in (1, 2, 3, 4):
+    for u in U_:
         U = E.UNIDADES[u]
         lst = [(i, x) for i, x in enumerate(ejercicios, 1) if x["u"] == u]
         rec = "".join(f"<li>{m(r)}</li>" for r in U["recuerda"])
         def ej(i, x):
             return (f'<div class="ej"><div class="enun"><span class="num">{i}</span><div>{m(x["e"])}</div></div>'
                     f'<div class="grid"></div><div class="resp">Respuesta:<i></i></div></div>')
-        grupos = [lst[0:1], lst[1:3], lst[3:5]]
+        grupos = [lst[0:1]] + [lst[k:k + 2] for k in range(1, len(lst), 2)]
         for k, g in enumerate(grupos):
             top = ""
             if k == 0:
@@ -145,17 +180,23 @@ def libro_ejercicios(n, ejercicios, color):
                        f'<div class="rec"><b>Recuerda</b><ul>{rec}</ul></div>')
             out.append(f'<section class="pg" style="--uc:{U["color"]}">{top}' + "".join(ej(i, x) for i, x in g) + f'<div class="folio">{folio}</div></section>')
             folio += 1
-    filas = "".join(f'<tr><td>{i}</td><td>{x["u"]}</td><td>☐</td><td>☐</td><td>☐</td></tr>' for i, x in enumerate(ejercicios, 1))
+    # páginas de notas para que el total sea múltiplo de 4 (portada + intro + ejercicios + autoevaluación + contratapa)
+    while (folio + 1) % 4:
+        out.append(notas(folio)); folio += 1
+    def tabla(lst):
+        f = "".join(f'<tr><td>{i}</td><td>{x["u"]}</td><td>☐</td><td>☐</td><td>☐</td></tr>' for i, x in lst)
+        return f'<table class="auto"><tr><th>Ej.</th><th>U.</th><th>¡Bien!</th><th>Casi</th><th>Repasar</th></tr>{f}</table>'
+    todos = list(enumerate(ejercicios, 1)); mitad = (len(todos) + 1) // 2
     out.append(f'''<section class="pg"><h2 class="ptitle">¿Cómo me fue?</h2><p style="margin:0 0 6px;font-size:9pt;font-weight:700">Después de revisar con el Libro 3, marca cada ejercicio.</p>
-<table class="auto"><tr><th>Ej.</th><th>Unidad</th><th>¡Bien!</th><th>Casi</th><th>Repasar</th></tr>{filas}</table>
+<div class="autos">{tabla(todos[:mitad])}{tabla(todos[mitad:])}</div>
 <p style="margin:10px 0 2px;font-weight:800;font-size:9.5pt">Lo que más me costó y quiero repasar:</p><div class="lines"><div></div><div></div><div></div></div>
 <div class="folio">{folio}</div></section>''')
     out.append(contra())
     return "".join(out) + "</body></html>"
 
 def libro_soluciones():
-    out = [head("Matemática 8° básico · Libro 3 · Soluciones"),
-           portada("Libro 3 · Soluciones", "#1fa463", "Los 40 ejercicios de los libros 1 y 2, resueltos paso a paso.")]
+    out = [head(f"Matemática {E.NOMBRE} · Libro 3 · Soluciones"),
+           portada("Libro 3 · Soluciones", "#1fa463", f"Los {len(E.LIBRO1) + len(E.LIBRO2)} ejercicios de los libros 1 y 2, resueltos paso a paso.")]
     out.append('''<section class="pg"><h2 class="ptitle">Cómo usar las soluciones</h2>
 <div class="box"><ol class="how"><li>Primero resuelve el ejercicio solo o sola, en el Libro 1 o 2.</li><li>Después compara tu respuesta con la que está en verde.</li>
 <li>Si no te dio lo mismo, lee los pasos uno por uno y busca dónde cambió tu cálculo.</li><li>Vuelve a hacer el ejercicio sin mirar.</li></ol></div>
@@ -166,7 +207,7 @@ def libro_soluciones():
 <div class="folio">2</div></section>'''.replace("[[1|2]]", m("[[1|2]]")).replace("[[1|3]]", m("[[1|3]]")).replace("[[2|5]]", m("[[2|5]]")))
     body = ['<div class="flow">']
     for n, lib in ((1, E.LIBRO1), (2, E.LIBRO2)):
-        for u in (1, 2, 3, 4):
+        for u in unidades():
             U = E.UNIDADES[u]
             body.append(f'<div style="--uc:{U["color"]}"><div class="shead">Libro {n} · Unidad {u}: {html.escape(U["titulo"])}</div>')
             for i, x in enumerate(lib, 1):
@@ -206,26 +247,35 @@ def imponer(origen, destino):
     w.add_metadata({"/Title": os.path.basename(destino), "/Author": "Gin/Ger Lab"})
     with open(destino, "wb") as f: w.write(f)
 
-def main():
+def generar_curso(mod):
+    global E
+    E = importlib.import_module(mod)
     E.verificar()
     os.makedirs(SALIDA, exist_ok=True)
+    c = E.CURSO
     with tempfile.TemporaryDirectory() as tmp:
         hechos = []
         for n, lib, color in ((1, E.LIBRO1, "#2f7cf6"), (2, E.LIBRO2, "#7a4ff0")):
             p = pdf(libro_ejercicios(n, lib, color), f"libro{n}", tmp)
             k = len(PdfReader(p).pages); assert k % 4 == 0, f"Libro {n}: {k} páginas"
-            dest = os.path.join(SALIDA, f"8b-ma-libro{n}.pdf"); numerar_y_unir([p], dest, tmp); hechos.append(dest)
+            dest = os.path.join(SALIDA, f"{c}-ma-libro{n}.pdf"); numerar_y_unir([p], dest, tmp); hechos.append(dest)
         # soluciones: portada + intro, páginas que fluyen, notas para completar múltiplo de 4, contratapa
         ini, flow = libro_soluciones()
         a = pdf("".join(ini) + "</body></html>", "sol_ini", tmp)
         b = pdf(head("s").replace("@page{size:5.5in 8.5in;margin:0}", "@page{size:5.5in 8.5in;margin:.42in .42in .5in}").replace(".flow{padding:.42in .42in .5in}", ".flow{padding:0}") + flow + "</body></html>", "sol_flow", tmp)
         nb = len(PdfReader(b).pages)
-        total = 2 + nb + 1; extra = (-total) % 4
-        c = pdf(head("n") + "".join(notas("") for _ in range(extra)) + contra() + "</body></html>", "sol_fin", tmp)
-        dest = os.path.join(SALIDA, "8b-ma-libro3-soluciones.pdf"); numerar_y_unir([a, b, c], dest, tmp); hechos.append(dest)
+        extra = (-(2 + nb + 1)) % 4
+        c2 = pdf(head("n") + "".join(notas("") for _ in range(extra)) + contra() + "</body></html>", "sol_fin", tmp)
+        dest = os.path.join(SALIDA, f"{c}-ma-libro3-soluciones.pdf"); numerar_y_unir([a, b, c2], dest, tmp); hechos.append(dest)
         for d in hechos:
             imponer(d, d.replace(".pdf", "-imprimir.pdf"))
             print(os.path.relpath(d, RAIZ), len(PdfReader(d).pages), "páginas")
+
+def main():
+    cursos = sys.argv[1:] or sorted(re.match(r"ejercicios_(\w+)_ma\.py$", os.path.basename(f)).group(1)
+                                    for f in glob.glob(os.path.join(AQUI, "ejercicios_*_ma.py")))
+    for c in cursos:
+        generar_curso(f"ejercicios_{c}_ma")
 
 if __name__ == "__main__":
     main()
