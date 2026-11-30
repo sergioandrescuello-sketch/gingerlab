@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "5b", asig: "ma", n: 2,
   titulo: "Medidas de longitud, rectas, área y plano cartesiano",
 
+  mate: {
+    gen: ["g5_long", "g5_perim", "g5_area_rect", "g5_area_tri", "g5_area_par", "g5_area_trap"],
+    problemas: [
+      { p: "Camila corrió 3 km y 400 m. ¿Cuántos metros corrió?", r: "3400", u: "m", x: "3 km = 3 000 m, y 3 000 + 400 = 3 400 m." },
+      { p: "Una cinta mide 2 m. Se cortan 65 cm. ¿Cuántos centímetros quedan?", r: "135", u: "cm", x: "2 m = 200 cm, y 200 − 65 = 135 cm." },
+      { p: "Un jardín rectangular mide 9 m por 6 m. ¿Cuántos metros de reja se necesitan para rodearlo?", r: "30", u: "m", x: "Es el perímetro: 9 + 6 + 9 + 6 = 30 m." },
+      { p: "Una pieza rectangular mide 5 m por 4 m. ¿Cuántos metros cuadrados de piso tiene?", r: "20", u: "m²", x: "Área = 5 • 4 = 20 m²." },
+      { p: "Un banderín triangular tiene 30 cm de base y 40 cm de altura. ¿Cuál es su área?", r: "600", u: "cm²", x: "30 • 40 : 2 = 600 cm²." },
+      { p: "El lado de un cuadrado mide 8 cm. ¿Cuál es su área?", r: "64", u: "cm²", x: "8 • 8 = 64 cm²." },
+      { p: "Un trapecio tiene bases de 10 cm y 6 cm y una altura de 4 cm. ¿Cuál es su área?", r: "32", u: "cm²", x: "(10 + 6) • 4 : 2 = 32 cm²." },
+      { p: "Una lombriz mide 85 mm y otra mide 6 cm. ¿Cuántos milímetros más mide la primera?", r: "25", u: "mm", x: "6 cm = 60 mm, y 85 − 60 = 25 mm." }
+    ]
+  },
+
   conceptos: [
     { t: "KILÓMETRO", d: "Mil metros", e: "🛣️" },
     { t: "METRO", d: "Cien centímetros", e: "📏" },
