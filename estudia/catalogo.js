@@ -56,7 +56,9 @@ EJ.CURSOS = [
     hi: [[1, "Organización política y derechos fundamentales en Chile", "🏛️", true], [2, "Chile en el siglo XIX: Independencia, República y territorio", "🇨🇱", true], [3, "Chile en el siglo XX: democracia, dictadura y transición", "🗳️", true], [4, "Ambientes naturales y regiones de Chile", "🏔️", true]],
     le: [[1, "El poder de la aventura, la imaginación y la creatividad", "🧭", true], [2, "El medioambiente y su protección", "🌳", true], [3, "El ser humano y su vínculo con el cosmos", "🌌", true], [4, "Respetar las diferencias y la igualdad de derechos", "🤝", true]]
   } },
-  { id: "7b", nombre: "7° básico", nivel: "basica" },
+  { id: "7b", nombre: "7° básico", nivel: "basica", asig: {
+    hi: [[1, "Primeras sociedades agrícolas y civilizaciones", "🌾", true], [2, "La Antigüedad clásica", "🏛️", true], [3, "La Edad Media", "🏰", true], [4, "Civilizaciones de América", "🌽", true]]
+  } },
   { id: "8b", nombre: "8° básico", nivel: "basica" },
   { id: "1m", nombre: "1° medio", nivel: "media" },
   { id: "2m", nombre: "2° medio", nivel: "media" },
