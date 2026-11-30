@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "4b", asig: "ma", n: 3,
   titulo: "Fracciones y números decimales",
 
+  mate: {
+    gen: ["b4_fsuma", "b4_fresta", "b4_fequiv", "b4_dec", "b4_dsuma", "b4_fde"],
+    problemas: [
+      { p: "Una pizza tiene 8 trozos iguales. Ana come 3 y Luis 2. ¿Qué fracción de la pizza comieron?", r: "5/8", x: "3/8 + 2/8 = 5/8." },
+      { p: "Una cinta se divide en 10 partes iguales y se usan 7. ¿Qué fracción de la cinta queda?", r: "3/10", x: "10/10 − 7/10 = 3/10." },
+      { p: "De 24 globos, 1/4 son rojos. ¿Cuántos globos rojos hay?", r: "6", u: "globos", x: "24 : 4 = 6." },
+      { p: "Un vaso tiene 0,5 litros de jugo y se le agregan 0,3 litros. ¿Cuántos litros tiene ahora?", r: "0,8", u: "litros", x: "5 décimos + 3 décimos = 8 décimos: 0,8." },
+      { p: "Una botella tiene 1,75 litros y se toman 0,5 litros. ¿Cuántos litros quedan?", r: "1,25", u: "litros", x: "1,75 − 0,50 = 1,25." },
+      { p: "Completa: 1/2 = ?/10. ¿Qué número va arriba?", r: "5", x: "De 2 a 10 se multiplica por 5: 1 • 5 = 5." },
+      { p: "Escribe 35/100 como número decimal.", r: "0,35", x: "35 centésimos se escriben 0,35." },
+      { p: "Un chocolate tiene 12 cuadritos. Te comes 2/3. ¿Cuántos cuadritos comiste?", r: "8", u: "cuadritos", x: "12 : 3 = 4, y 2 • 4 = 8." }
+    ]
+  },
+
   conceptos: [
     { t: "FRACCIÓN", d: "Parte de un entero dividido en partes iguales", e: "🍕" },
     { t: "NUMERADOR", d: "Número de arriba: cuántas partes se toman", e: "⬆️" },

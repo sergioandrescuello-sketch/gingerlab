@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "4b", asig: "ma", n: 1,
   titulo: "Números hasta 10 000, operaciones y ecuaciones",
 
+  mate: {
+    gen: ["b4_suma", "b4_resta", "b4_mult", "b4_tabla", "b4_div", "b4_valor", "b4_redondeo", "b4_ec"],
+    problemas: [
+      { p: "En un estadio hay 3 450 personas en la tribuna norte y 2 875 en la sur. ¿Cuántas personas hay en total?", r: "6325", u: "personas", x: "3 450 + 2 875 = 6 325." },
+      { p: "Una tienda tenía 5 000 stickers y vendió 1 760. ¿Cuántos le quedan?", r: "3240", u: "stickers", x: "5 000 − 1 760 = 3 240." },
+      { p: "Cada caja trae 24 lápices. ¿Cuántos lápices hay en 6 cajas?", r: "144", u: "lápices", x: "24 • 6 = 144." },
+      { p: "Se reparten 96 galletas en 8 bolsas iguales. ¿Cuántas galletas lleva cada bolsa?", r: "12", u: "galletas", x: "96 : 8 = 12, porque 8 • 12 = 96." },
+      { p: "Tomás tenía algunas láminas. Le regalaron 125 y ahora tiene 400. ¿Cuántas tenía?", r: "275", u: "láminas", x: "x + 125 = 400, entonces x = 400 − 125 = 275." },
+      { p: "Un libro tiene 1 200 páginas. Si lees 300 cada semana, ¿en cuántas semanas lo terminas?", r: "4", u: "semanas", x: "1 200 : 300 = 4." },
+      { p: "Un bus lleva 45 pasajeros en cada viaje. ¿Cuántos pasajeros lleva en 7 viajes?", r: "315", u: "pasajeros", x: "45 • 7 = 280 + 35 = 315." },
+      { p: "La secuencia suma 250 cada vez: 500, 750, 1 000… ¿Qué número sigue?", r: "1250", x: "1 000 + 250 = 1 250." }
+    ]
+  },
+
   conceptos: [
     { t: "UNIDAD DE MIL", d: "Grupo de 1 000 unidades", e: "🏆" },
     { t: "CENTENA", d: "Grupo de 100 unidades", e: "💯" },

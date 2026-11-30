@@ -117,3 +117,11 @@ EJ.LIBROS = {
     { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/6b-ma-libro3-soluciones.pdf", imprimir: "libros/6b-ma-libro3-soluciones-imprimir.pdf" }
   ]
 };
+
+/* Matemática 4° básico: juegos de ejercicios y mini libros */
+EJ.MATE["4b"] = true;
+EJ.LIBROS["4b-ma"] = [
+  { titulo: "Libro 1 · Ejercicios", desc: "30 ejercicios de las 5 unidades", emoji: "📘", pdf: "libros/4b-ma-libro1.pdf", imprimir: "libros/4b-ma-libro1-imprimir.pdf" },
+  { titulo: "Libro 2 · Ejercicios", desc: "Otros 30 ejercicios de las 5 unidades", emoji: "📗", pdf: "libros/4b-ma-libro2.pdf", imprimir: "libros/4b-ma-libro2-imprimir.pdf" },
+  { titulo: "Libro 3 · Soluciones", desc: "Los 60 ejercicios resueltos paso a paso", emoji: "📙", pdf: "libros/4b-ma-libro3-soluciones.pdf", imprimir: "libros/4b-ma-libro3-soluciones-imprimir.pdf" }
+];

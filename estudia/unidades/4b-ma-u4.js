@@ -6,6 +6,20 @@ EJ.unidad({
   curso: "4b", asig: "ma", n: 4,
   titulo: "La hora, el tiempo, longitud, área y volumen",
 
+  mate: {
+    gen: ["b4_hmin", "b4_minseg", "b4_mcm", "b4_kmm", "b4_area", "b4_vol", "b4_durac"],
+    problemas: [
+      { p: "Una película dura 2 horas. ¿Cuántos minutos son?", r: "120", u: "minutos", x: "2 • 60 = 120." },
+      { p: "El recreo empieza a las 10:15 y termina a las 10:45. ¿Cuántos minutos dura?", r: "30", u: "minutos", x: "45 − 15 = 30." },
+      { p: "Una cuerda mide 3 m. ¿Cuántos centímetros mide?", r: "300", u: "cm", x: "1 m = 100 cm: 3 • 100 = 300." },
+      { p: "Un camino mide 4 km. ¿Cuántos metros son?", r: "4000", u: "m", x: "1 km = 1 000 m: 4 • 1 000 = 4 000." },
+      { p: "Un rectángulo mide 7 cm de largo y 5 cm de ancho. ¿Cuál es su área?", r: "35", u: "cm²", x: "7 • 5 = 35." },
+      { p: "En una caja caben 3 filas de 4 cubitos en el fondo, y hay 2 capas. ¿Cuántos cubitos caben?", r: "24", u: "cubitos", x: "3 • 4 = 12 por capa, y 12 • 2 = 24." },
+      { p: "Entrenas 30 minutos cada día durante 4 días. ¿Cuántos minutos entrenas en total?", r: "120", u: "minutos", x: "30 • 4 = 120, que son 2 horas." },
+      { p: "Un patio cuadrado mide 6 m de lado. ¿Cuál es su área?", r: "36", u: "m²", x: "6 • 6 = 36." }
+    ]
+  },
+
   conceptos: [
     { t: "HORA", d: "Unidad de tiempo que tiene 60 minutos", e: "🕐" },
     { t: "MINUTO", d: "Unidad de tiempo que tiene 60 segundos", e: "⏲️" },
