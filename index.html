@@ -64,6 +64,47 @@ nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .ring{position:absolute;inset:14%;border-radius:50%;border:2px dashed rgba(244,123,42,.35)}
 
+/* ---- carrusel ---- */
+.hero{padding-bottom:28px}
+.slides{display:grid}
+.slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;width:100%;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease,visibility 0s}
+.slide.out{transform:translateX(-40px)}
+.sk{display:inline-block;margin:0 0 14px!important;font-weight:800;font-size:14px!important;color:#fff!important;background:var(--orange);padding:5px 12px;border-radius:999px}
+.hero .h1{font-size:clamp(34px,5.4vw,58px)}
+.hero .h1 span{color:var(--orange)}
+.vis{justify-self:center;width:100%;max-width:500px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grades .g{aspect-ratio:1;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#fff;background:linear-gradient(140deg,var(--a),var(--b));box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .15s}
+.grades .g:hover{transform:translateY(-4px)}
+.grades b{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1}
+.grades small{font-weight:800;font-size:13px;opacity:.9}
+.g1{--a:#e8467c;--b:#ff8db3}.g2{--a:#f47b2a;--b:#ffb27a}.g3{--a:#e0a800;--b:#ffd24d}.g4{--a:#1fa463;--b:#6fd8a2}.g5{--a:#0f9d8a;--b:#5fd3c2}.g6{--a:#2f7cf6;--b:#7fb3ff}.g7{--a:#7a4ff0;--b:#b59bff}.g8{--a:#c2255c;--b:#f783ac}
+.playv{display:grid;gap:16px}
+.quiz{background:#fff;color:var(--ink);border-radius:24px;padding:20px;display:grid;gap:10px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.quiz small{font-weight:800;color:#1fa463;font-size:13px}
+.quiz b{font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;line-height:1.2}
+.op{padding:10px 14px;border-radius:14px;background:#f2f4f8;font-weight:800}
+.op.ok{background:#dcf7e8;color:#0b7e4a;box-shadow:inset 0 0 0 2px #1fa463}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font-weight:800;font-size:14px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2)}
+.books{display:flex;justify-content:center;align-items:flex-end;gap:0;padding:20px 0}
+.book{width:clamp(110px,14vw,150px);aspect-ratio:3/4.1;border-radius:10px 16px 16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;box-shadow:inset 10px 0 0 rgba(0,0,0,.15),0 16px 30px rgba(0,0,0,.4);text-align:center}
+.book span{font-size:40px;line-height:1}
+.book b{font-family:Fredoka,sans-serif;font-weight:600;font-size:21px}
+.book small{font-weight:800;font-size:13px;opacity:.9}
+.b1{background:linear-gradient(150deg,#2f7cf6,#1b4fb3);transform:rotate(-8deg) translateX(18px)}
+.b2{background:linear-gradient(150deg,#1fa463,#0b7e4a);transform:translateY(-14px);z-index:1}
+.b3{background:linear-gradient(150deg,#f47b2a,#c85a12);transform:rotate(8deg) translateX(-18px)}
+.pdfg{display:flex;flex-wrap:wrap;gap:10px}
+.pdfg a{display:inline-grid;place-items:center;min-width:56px;height:50px;padding:0 12px;border-radius:14px;background:var(--orange);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;text-decoration:none;box-shadow:0 4px 0 var(--orange-d)}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+.arr{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.arr:hover{background:rgba(255,255,255,.18)}
+.dots{display:flex;gap:8px}
+.dots button{width:12px;height:12px;padding:0;border-radius:999px;border:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .3s,background .3s}
+.dots button[aria-current="true"]{width:34px;background:var(--orange)}
+
 /* ---- juegos ---- */
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin-top:34px}
 .game{background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 0 var(--line),0 18px 40px rgba(60,30,0,.08);border:1.5px solid var(--line)}
@@ -111,7 +152,15 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-betwe
 footer a{color:#fff;font-weight:700}
 
 @media (max-width:820px){
-  .hero .in,.two{grid-template-columns:1fr}
+  .hero .in,.two,.slide{grid-template-columns:1fr}
+  .vis{order:-1;max-width:380px}
+  .slide{align-items:start}
+  .book{width:96px}
+  .book span{font-size:30px}
+  .book b{font-size:17px}
+  .b1{transform:rotate(-8deg) translateX(12px)}
+  .b3{transform:rotate(8deg) translateX(-12px)}
+  .slide .stage{max-width:300px}
   .stage{max-width:380px;order:-1}
   .bar{flex-wrap:wrap}
 }
@@ -122,7 +171,7 @@ footer a{color:#fff;font-weight:700}
   .games{grid-template-columns:1fr}
   .game .shot{width:112px}
 }
-@media (prefers-reduced-motion:reduce){.orb{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}.slide,.slide.on{transition:none;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -136,22 +185,71 @@ footer a{color:#fff;font-weight:700}
 </header>
 
 <main>
-<section class="band hero" id="inicio">
-  <div class="in">
-    <div>
-      <h1>Juegos para <span>aprender jugando</span></h1>
-      <p>En Gin/Ger Lab creamos juegos educativos para Android: geografía, geometría, ciencias, química y cálculo mental. Sin anuncios, sin recopilar datos y sin necesidad de internet.</p>
-      <div class="cta"><a class="btn main" href="#juegos">Ver los juegos</a><a class="btn soft" href="#familias">Para familias y colegios</a></div>
+<section class="band hero" id="inicio" aria-roledescription="carrusel" aria-label="Lo que hay en Gin/Ger Lab">
+  <div class="slides" id="slides">
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="1 de 4: Nuestras apps">
+      <div>
+        <p class="sk">🎮 Nuestras apps</p>
+        <h1>Juegos para <span>aprender jugando</span></h1>
+        <p>En Gin/Ger Lab creamos juegos educativos para Android: geografía, geometría, ciencias, química y cálculo mental. Sin anuncios, sin recopilar datos y sin necesidad de internet.</p>
+        <div class="cta"><a class="btn main" href="#juegos">Ver los juegos</a><a class="btn soft" href="#familias">Para familias y colegios</a></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="ring"></div>
+        <img class="cat" src="gin-ger-lab.png" alt="" width="788" height="612">
+        <span class="orb o1"><img src="geomaster-icono.png" alt=""></span>
+        <span class="orb o2"><img src="biomaster-icono.png" alt=""></span>
+        <span class="orb o3"><img src="geometrica-icono.png" alt=""></span>
+        <span class="orb o4"><img src="quimimaster-icono.png" alt=""></span>
+        <span class="orb o5"><img src="calcumaster-icono.png" alt=""></span>
+      </div>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="ring"></div>
-      <img class="cat" src="gin-ger-lab.png" alt="" width="788" height="612">
-      <span class="orb o1"><img src="geomaster-icono.png" alt=""></span>
-      <span class="orb o2"><img src="biomaster-icono.png" alt=""></span>
-      <span class="orb o3"><img src="geometrica-icono.png" alt=""></span>
-      <span class="orb o4"><img src="quimimaster-icono.png" alt=""></span>
-      <span class="orb o5"><img src="calcumaster-icono.png" alt=""></span>
+
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="2 de 4: Cursos">
+      <div>
+        <p class="sk">📚 Estudia jugando · Gratis</p>
+        <h2 class="h1">De <span>1° a 8° básico</span>, unidad por unidad</h2>
+        <p>Elige tu curso y repasa las unidades del colegio en Lenguaje, Matemática, Ciencias Naturales e Historia. Funciona en el navegador, sin instalar nada.</p>
+        <div class="cta"><a class="btn main" href="estudia/index.html">Elegir mi curso</a></div>
+      </div>
+      <div class="vis grades"><a class="g g1" href="estudia/#/c/1b"><b>1°</b><small>básico</small></a><a class="g g2" href="estudia/#/c/2b"><b>2°</b><small>básico</small></a><a class="g g3" href="estudia/#/c/3b"><b>3°</b><small>básico</small></a><a class="g g4" href="estudia/#/c/4b"><b>4°</b><small>básico</small></a><a class="g g5" href="estudia/#/c/5b"><b>5°</b><small>básico</small></a><a class="g g6" href="estudia/#/c/6b"><b>6°</b><small>básico</small></a><a class="g g7" href="estudia/#/c/7b"><b>7°</b><small>básico</small></a><a class="g g8" href="estudia/#/c/8b"><b>8°</b><small>básico</small></a></div>
     </div>
+
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="3 de 4: Juegos de cada curso">
+      <div>
+        <p class="sk">🎲 Juegos de cada curso</p>
+        <h2 class="h1">Cada unidad trae <span>sus propios juegos</span></h2>
+        <p>Cuestionario, memorice, une líneas, ahorcado y completa la frase. En Matemática, además, juegos de cálculo contra el reloj y problemas cortos.</p>
+        <div class="cta"><a class="btn main" href="estudia/index.html">Empezar a estudiar</a></div>
+      </div>
+      <div class="vis playv" aria-hidden="true">
+        <div class="quiz">
+          <small>3° básico · Ciencias Naturales</small>
+          <b>¿Qué planeta está más cerca del Sol?</b>
+          <span class="op ok">Mercurio ✓</span><span class="op">Marte</span><span class="op">Júpiter</span>
+        </div>
+        <div class="chips"><span>❓ Cuestionario</span><span>🃏 Memorice</span><span>🔗 Une líneas</span><span>🌼 Ahorcado</span><span>⏱️ Contra el reloj</span><span>✍️ Completa la frase</span></div>
+      </div>
+    </div>
+
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="4 de 4: Mini libros PDF">
+      <div>
+        <p class="sk">🖨️ Mini libros PDF</p>
+        <h2 class="h1">Matemática <span>para imprimir</span></h2>
+        <p>De 3° a 8° básico: dos libros con 30 ejercicios cada uno y un tercero con todo resuelto paso a paso. Elige tu curso:</p>
+        <div class="pdfg"><a href="estudia/#/c/3b/ma">3°</a><a href="estudia/#/c/4b/ma">4°</a><a href="estudia/#/c/5b/ma">5°</a><a href="estudia/#/c/6b/ma">6°</a><a href="estudia/#/c/7b/ma">7°</a><a href="estudia/#/c/8b/ma">8°</a></div>
+      </div>
+      <div class="vis books" aria-hidden="true">
+        <div class="book b1"><span>📘</span><b>Libro 1</b><small>30 ejercicios</small></div>
+        <div class="book b2"><span>📗</span><b>Libro 2</b><small>30 ejercicios</small></div>
+        <div class="book b3"><span>📙</span><b>Soluciones</b><small>paso a paso</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="arr" id="prev" type="button" aria-label="Anterior">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="arr" id="next" type="button" aria-label="Siguiente">›</button>
   </div>
 </section>
 
@@ -244,6 +342,31 @@ footer a{color:#fff;font-weight:700}
         ${g.play ? `<div class="acts"><a class="play" href="${g.play}">▶ Jugar gratis aquí</a><span class="soon">App muy pronto en Google Play</span></div>` : `<span class="soon">Muy pronto en Google Play</span>`}
       </div>
     </article>`).join("");
+}
+</script>
+<script>
+/* Carrusel de la portada: pasa solo cada 6 s, se detiene al pasar el mouse o tocarlo. */
+{
+  const slides = [...document.querySelectorAll("#slides .slide")], dots = document.getElementById("dots");
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, t = null;
+  slides.forEach((s, k) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Ir a la diapositiva " + (k + 1)); b.onclick = () => { ir(k); reinicia(); }; dots.appendChild(b); });
+  function ir(n) {
+    const prev = i; i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => { const on = k === i; s.classList.toggle("on", on); s.classList.toggle("out", k === prev && !on); s.inert = !on; s.setAttribute("aria-hidden", on ? "false" : "true"); });
+    [...dots.children].forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+  }
+  function para() { clearInterval(t); t = null; }
+  function reinicia() { para(); if (!quieto) t = setInterval(() => ir(i + 1), 6000); }
+  document.getElementById("prev").onclick = () => { ir(i - 1); reinicia(); };
+  document.getElementById("next").onclick = () => { ir(i + 1); reinicia(); };
+  const hero = document.getElementById("inicio");
+  hero.addEventListener("mouseenter", para); hero.addEventListener("mouseleave", reinicia);
+  hero.addEventListener("focusin", para); hero.addEventListener("focusout", reinicia);
+  let x0 = null;
+  hero.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; para(); }, { passive: true });
+  hero.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ir(i + (dx < 0 ? 1 : -1)); x0 = null; reinicia(); });
+  ir(0); reinicia();
 }
 </script>
 </body>
