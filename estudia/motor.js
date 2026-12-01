@@ -150,11 +150,14 @@
     function cards(list) {
       return list.map(function (c) {
         var n = cursoReady(c);
-        return n ? '<a class="card" href="#/c/' + c.id + '"><span class="em">🎒</span><h3>' + esc(c.nombre) + '</h3><span class="tag ok">' + n + (n === 1 ? " unidad" : " unidades") + "</span></a>"
+        var asg = "";
+        for (var a in c.asig || {}) { var k = readyCount(c, a); if (k) asg += '<li><span>' + EJ.ASIG[a].emoji + "</span>" + esc(EJ.ASIG[a].corto || EJ.ASIG[a].nombre) + "<b>" + k + "</b></li>"; }
+        var pdf = (EJ.LIBROS || {})[c.id + "-ma"] ? '<span class="tag pdf">🖨️ Mini libros PDF</span>' : "";
+        return n ? '<a class="card sheetc" href="#/c/' + c.id + '"><h3>' + esc(c.nombre) + '</h3><ul class="asg">' + asg + '</ul><div class="tags"><span class="tag ok">' + n + (n === 1 ? " unidad" : " unidades") + "</span>" + pdf + "</div></a>"
           : '<div class="card off" aria-disabled="true"><span class="em">🔒</span><h3>' + esc(c.nombre) + '</h3><span class="tag">Muy pronto</span></div>';
       }).join("");
     }
-    app.innerHTML = '<section class="hero"><h1>Estudia <span>jugando</span></h1><p>Elige tu curso, la asignatura y la unidad que estás viendo en el colegio. Cada unidad tiene 6 juegos y tarjetas para repasar.</p><div class="deco" aria-hidden="true">🎲</div></section>' +
+    app.innerHTML = '<section class="hero"><h1>Estudia <span>jugando</span><br>por curso y unidad</h1><p>Elige tu curso, la asignatura y la unidad que estás viendo en el colegio. Cada unidad trae sus propios juegos para repasar, y en Matemática hay mini libros PDF para imprimir.</p><div class="deco" aria-hidden="true"><i>📘</i><i>⭐</i><i>✏️</i><i>🎲</i></div></section>' +
       '<h2 class="sec">Educación básica</h2><div class="grid">' + cards(basica) + "</div>" +
       '<h2 class="sec">Educación media</h2><div class="grid">' + cards(media) + "</div>";
   }
