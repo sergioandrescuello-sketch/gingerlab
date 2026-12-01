@@ -122,6 +122,9 @@
     return U.conceptos.filter(function (c) { var w = c.t.trim(); return /^[A-ZÁÉÍÓÚÜÑ]+$/.test(w) && w.length >= 3 && w.length <= 10; });
   }
 
+  /* ícono propio (iconos.js) o emoji si no hay */
+  function ic(n, e) { return window.ICO ? ICO.o(n, e) : e; }
+
   /* ---------- pantallas ---------- */
   var cleanup = null;
   function route() {
@@ -151,13 +154,13 @@
       return list.map(function (c) {
         var n = cursoReady(c);
         var asg = "";
-        for (var a in c.asig || {}) { var k = readyCount(c, a); if (k) asg += '<li><span>' + EJ.ASIG[a].emoji + "</span>" + esc(EJ.ASIG[a].corto || EJ.ASIG[a].nombre) + "<b>" + k + "</b></li>"; }
-        var pdf = (EJ.LIBROS || {})[c.id + "-ma"] ? '<span class="tag pdf">🖨️ Mini libros PDF</span>' : "";
+        for (var a in c.asig || {}) { var k = readyCount(c, a); if (k) asg += '<li><span>' + ic(a, EJ.ASIG[a].emoji) + "</span>" + esc(EJ.ASIG[a].corto || EJ.ASIG[a].nombre) + "<b>" + k + "</b></li>"; }
+        var pdf = (EJ.LIBROS || {})[c.id + "-ma"] ? '<span class="tag pdf">' + ic("impresora") + ' Mini libros PDF</span>' : "";
         return n ? '<a class="card sheetc" href="#/c/' + c.id + '"><h3>' + esc(c.nombre) + '</h3><ul class="asg">' + asg + '</ul><div class="tags"><span class="tag ok">' + n + (n === 1 ? " unidad" : " unidades") + "</span>" + pdf + "</div></a>"
-          : '<div class="card off" aria-disabled="true"><span class="em">🔒</span><h3>' + esc(c.nombre) + '</h3><span class="tag">Muy pronto</span></div>';
+          : '<div class="card off" aria-disabled="true"><span class="em">' + ic("candado") + '</span><h3>' + esc(c.nombre) + '</h3><span class="tag">Muy pronto</span></div>';
       }).join("");
     }
-    app.innerHTML = '<section class="hero"><h1>Estudia <span>jugando</span><br>por curso y unidad</h1><p>Elige tu curso, la asignatura y la unidad que estás viendo en el colegio. Cada unidad trae sus propios juegos para repasar, y en Matemática hay mini libros PDF para imprimir.</p><div class="deco" aria-hidden="true"><i>📘</i><i>⭐</i><i>✏️</i><i>🎲</i></div></section>' +
+    app.innerHTML = '<section class="hero"><h1>Estudia <span>jugando</span><br>por curso y unidad</h1><p>Elige tu curso, la asignatura y la unidad que estás viendo en el colegio. Cada unidad trae sus propios juegos para repasar, y en Matemática hay mini libros PDF para imprimir.</p><div class="deco" aria-hidden="true"><i>' + ic("cuaderno") + "</i><i>" + ic("estrella") + "</i><i>" + ic("lapiz") + "</i><i>" + ic("dado") + '</i></div></section>' +
       '<h2 class="sec">Educación básica</h2><div class="grid">' + cards(basica) + "</div>" +
       '<h2 class="sec">Educación media</h2><div class="grid">' + cards(media) + "</div>";
   }
@@ -168,8 +171,8 @@
     var h = "";
     for (var a in c.asig) {
       var A = EJ.ASIG[a], n = readyCount(c, a);
-      h += n ? '<a class="card color" style="--c:' + A.c + ";--c2:" + A.c2 + '" href="#/c/' + cid + "/" + a + '"><span class="em">' + A.emoji + "</span><h3>" + esc(A.corto || A.nombre) + "</h3><small>" + n + " de " + c.asig[a].length + " unidades</small></a>"
-        : '<div class="card off"><span class="em">' + A.emoji + "</span><h3>" + esc(A.corto || A.nombre) + '</h3><span class="tag">Muy pronto</span></div>';
+      h += n ? '<a class="card color" style="--c:' + A.c + ";--c2:" + A.c2 + '" href="#/c/' + cid + "/" + a + '"><span class="em">' + ic(a, A.emoji) + "</span><h3>" + esc(A.corto || A.nombre) + "</h3><small>" + n + " de " + c.asig[a].length + " unidades</small></a>"
+        : '<div class="card off"><span class="em">' + ic(a, A.emoji) + "</span><h3>" + esc(A.corto || A.nombre) + '</h3><span class="tag">Muy pronto</span></div>';
     }
     app.innerHTML = '<h1 style="font-size:32px;margin:4px 0 14px">' + esc(c.nombre) + '</h1><div class="grid">' + h + "</div>";
   }
@@ -180,14 +183,14 @@
     var rows = c.asig[a].map(function (u) {
       var uid = unitId(cid, a, u[0]);
       if (!u[3]) return '<div class="row off"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag">Muy pronto</span></div>';
-      return '<a class="row" href="#/u/' + uid + '"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag ok">⭐ ' + unitStars(uid) + "/" + maxStars(uid) + "</span></a>";
+      return '<a class="row" href="#/u/' + uid + '"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag ok">' + ic("estrella") + " " + unitStars(uid) + "/" + maxStars(uid) + "</span></a>";
     }).join("");
     var libros = (EJ.LIBROS || {})[cid + "-" + a], lh = "";
-    if (libros) lh = '<h2 class="sec">🖨️ Mini libros para imprimir</h2><p class="libnota">Ejercicios para resolver en papel. Para armar el mini libro: imprime en hoja carta por ambos lados (giro por el borde corto), dobla las hojas por la mitad y engrapa al centro.</p><div class="libros">' + libros.map(function (l) {
-      return '<div class="libro"><span class="em">' + l.emoji + "</span><div><h3>" + esc(l.titulo) + "</h3><small>" + esc(l.desc) + '</small><div class="lbtn"><a class="btn soft" href="' + esc(l.pdf) + '" target="_blank" rel="noopener">👀 Ver PDF</a>' +
+    if (libros) lh = '<h2 class="sec">' + ic("impresora") + ' Mini libros para imprimir</h2><p class="libnota">Ejercicios para resolver en papel. Para armar el mini libro: imprime en hoja carta por ambos lados (giro por el borde corto), dobla las hojas por la mitad y engrapa al centro.</p><div class="libros">' + libros.map(function (l) {
+      return '<div class="libro"><span class="em">' + ic(l.emoji, l.emoji) + "</span><div><h3>" + esc(l.titulo) + "</h3><small>" + esc(l.desc) + '</small><div class="lbtn"><a class="btn soft" href="' + esc(l.pdf) + '" target="_blank" rel="noopener">' + ic("ojo") + ' Ver PDF</a>' +
         (l.imprimir ? '<a class="btn" href="' + esc(l.imprimir) + '" target="_blank" rel="noopener">🖨️ Mini libro para imprimir</a>' : "") + "</div></div></div>";
     }).join("") + "</div>";
-    app.innerHTML = '<div class="uhead"><div class="k">' + esc(c.nombre) + '</div><h1>' + A.emoji + " " + esc(A.nombre) + '</h1></div><div class="list">' + rows + "</div>" + lh;
+    app.innerHTML = '<div class="uhead"><div class="k">' + esc(c.nombre) + '</div><h1>' + ic(a, A.emoji) + " " + esc(A.nombre) + '</h1></div><div class="list">' + rows + "</div>" + lh;
   }
 
   function unitView(uid) {
@@ -197,7 +200,7 @@
     loadUnit(uid, function (U) {
       document.title = U.titulo + " · Estudia jugando";
       var g = juegos(uid).map(function (j) {
-        return '<a class="game' + (j.estudio ? " study" : "") + '" href="#/u/' + uid + "/" + j.id + '"><span class="em">' + j.emoji + "</span><h3>" + esc(j.nombre) + "</h3><small>" + esc(j.desc) + "</small>" + (j.estudio ? (store("ej_visto_" + uid) ? '<span class="stars">✅</span>' : "") : stars(getStars(uid, j.id))) + "</a>";
+        return '<a class="game' + (j.estudio ? " study" : "") + '" href="#/u/' + uid + "/" + j.id + '"><span class="em">' + ic(j.id, j.emoji) + "</span><h3>" + esc(j.nombre) + "</h3><small>" + esc(j.desc) + "</small>" + (j.estudio ? (store("ej_visto_" + uid) ? '<span class="stars">' + ic("ok") + "</span>" : "") : stars(getStars(uid, j.id))) + "</a>";
       }).join("");
       app.innerHTML = '<div class="uhead"><div class="k">' + esc(info.curso.nombre) + " · " + esc(info.A.corto || info.A.nombre) + " · Unidad " + U.n + "</div><h1>" + esc(U.titulo) + '</h1><div class="st">⭐ ' + unitStars(uid) + " de " + maxStars(uid) + ' estrellas</div></div><div class="games">' + g + "</div>";
     });
@@ -215,7 +218,7 @@
   }
 
   function shell(ctx, inner) {
-    app.innerHTML = '<div class="play"><div class="ghead"><h2>' + ctx.J.emoji + " " + esc(ctx.J.nombre) + '</h2><span class="count" id="cnt"></span></div><div class="prog"><i id="bar" style="width:0"></i></div><div id="stage">' + (inner || "") + "</div></div>";
+    app.innerHTML = '<div class="play"><div class="ghead"><h2>' + ic(ctx.J.id, ctx.J.emoji) + " " + esc(ctx.J.nombre) + '</h2><span class="count" id="cnt"></span></div><div class="prog"><i id="bar" style="width:0"></i></div><div id="stage">' + (inner || "") + "</div></div>";
     return $("#stage");
   }
   function progress(i, n) { var b = $("#bar"), c = $("#cnt"); if (b) b.style.width = Math.round((i / n) * 100) + "%"; if (c) c.textContent = Math.min(i + 1, n) + " / " + n; }
