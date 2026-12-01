@@ -37,6 +37,10 @@
     ok: '<circle cx="24" cy="24" r="17" fill="#b8efcf" ' + K + '/><path d="M16 24l6 6 11-12" ' + K + ' fill="none"/>',
     libro1: '<rect x="10" y="6" width="28" height="36" rx="3" fill="#7fb3ff" ' + K + '/><path d="M16 6v36" ' + K + ' fill="none"/>',
     libro2: '<rect x="10" y="6" width="28" height="36" rx="3" fill="#8fe0b4" ' + K + '/><path d="M16 6v36" ' + K + ' fill="none"/>',
+    parlante: '<path d="M8 19h8l10-8v26l-10-8H8z" fill="#ffd0e0" ' + K + '/><path d="M32 18c3 3 3 9 0 12M36 13c6 6 6 16 0 22" ' + K + ' fill="none"/>',
+    sol: '<circle cx="24" cy="24" r="9" fill="#ffd24d" ' + K + '/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2" ' + K + ' fill="none"/>',
+    calendario: '<rect x="7" y="10" width="34" height="31" rx="5" fill="#fff" ' + K + '/><path d="M7 18h34" ' + K + ' fill="none"/><path d="M16 6v8M32 6v8" ' + K + ' fill="none"/><path d="M14 25h4M22 25h4M30 25h4M14 32h4M22 32h4" ' + K + ' fill="none" stroke-width="2"/><circle cx="32" cy="32" r="3" fill="#f47b2a" ' + K + ' stroke-width="1.8"/>',
+    casa: '<path d="M7 23L24 9l17 14" ' + K + ' fill="none"/><path d="M11 20v20h26V20" fill="#ffd0e0" ' + K + '/><rect x="20" y="28" width="8" height="12" rx="2" fill="#ffb27a" ' + K + '/>',
     libro3: '<rect x="10" y="6" width="28" height="36" rx="3" fill="#ffb27a" ' + K + '/><path d="M16 6v36" ' + K + ' fill="none"/>'
   };
   var A = { "📖": "le", "🔢": "ma", "🌱": "cn", "🗺️": "hi", "❓": "quiz", "🃏": "memo", "🔗": "une", "✍️": "frase", "🌼": "ahorcado", "🔀": "letras", "📇": "tarjetas", "⏱️": "reloj", "🧩": "problemas", "✅": "vf", "⭐": "estrella", "✏️": "lapiz", "📘": "libro1", "📗": "libro2", "📙": "libro3", "🖨️": "impresora", "🎲": "dado", "🎮": "control", "🔒": "candado", "👀": "ojo", "📚": "cuaderno" };

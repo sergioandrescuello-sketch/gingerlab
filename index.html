@@ -176,6 +176,12 @@ nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
 .feat h3{font-size:21px;margin:12px 0 6px}
 .feat p{margin:0;color:var(--muted);font-size:16px}
 .note{margin-top:22px;color:var(--muted);font-size:15px}
+.nb-verano{display:flex;align-items:center;gap:16px;margin-top:26px;padding:16px 20px;background:#fff8dc;border:2.5px solid var(--ink);border-radius:18px 26px 20px 24px/24px 18px 26px 20px;box-shadow:5px 6px 0 #ffd9bd;color:var(--ink);text-decoration:none}
+.nb-verano>span:first-child .ico,.nb-verano>span:first-child svg{width:48px;height:48px}
+.nb-verano b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px}
+.nb-verano small{display:block;color:var(--muted);font-weight:700;font-size:15px}
+.nb-verano .go{margin-left:auto;flex:none;font-weight:800;color:var(--orange-d)}
+@media (max-width:560px){.nb-verano{flex-wrap:wrap}.nb-verano .go{margin-left:0}}
 
 /* ---- nosotros y contacto ---- */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
@@ -216,7 +222,7 @@ footer a{color:#fff;font-weight:700}
   <div class="bar">
     <a class="brand" href="#inicio"><img src="gin-ger-lab.png" alt="" width="788" height="612"><span>Gin/Ger Lab</span></a>
     <nav aria-label="Secciones">
-      <a href="#juegos">Juegos</a><a href="estudia/index.html">Estudia jugando</a><a href="#familias">Familias</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+      <a href="#juegos">Juegos</a><a href="estudia/index.html">Estudia jugando</a><a href="verano/">Escuela de verano</a><a href="#familias">Familias</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>
@@ -224,7 +230,7 @@ footer a{color:#fff;font-weight:700}
 <main>
 <section class="band hero" id="inicio" aria-roledescription="carrusel" aria-label="Lo que hay en Gin/Ger Lab">
   <div class="slides" id="slides">
-    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="1 de 4: Nuestras apps">
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="1 de 5: Nuestras apps">
       <div>
         <p class="sk"><span data-ico="control">🎮</span> Nuestras apps</p>
         <h1>Juegos para <span>aprender jugando</span></h1>
@@ -242,7 +248,7 @@ footer a{color:#fff;font-weight:700}
       </div>
     </div>
 
-    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="2 de 4: Cursos">
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="2 de 5: Cursos">
       <div>
         <p class="sk"><span data-ico="cuaderno">📚</span> Estudia jugando · Gratis</p>
         <h2 class="h1">De <span>1° a 8° básico</span>, unidad por unidad</h2>
@@ -252,7 +258,7 @@ footer a{color:#fff;font-weight:700}
       <div class="vis grades"><a class="g g1" href="estudia/#/c/1b"><b>1°</b><small>básico</small></a><a class="g g2" href="estudia/#/c/2b"><b>2°</b><small>básico</small></a><a class="g g3" href="estudia/#/c/3b"><b>3°</b><small>básico</small></a><a class="g g4" href="estudia/#/c/4b"><b>4°</b><small>básico</small></a><a class="g g5" href="estudia/#/c/5b"><b>5°</b><small>básico</small></a><a class="g g6" href="estudia/#/c/6b"><b>6°</b><small>básico</small></a><a class="g g7" href="estudia/#/c/7b"><b>7°</b><small>básico</small></a><a class="g g8" href="estudia/#/c/8b"><b>8°</b><small>básico</small></a></div>
     </div>
 
-    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="3 de 4: Juegos de cada curso">
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="3 de 5: Juegos de cada curso">
       <div>
         <p class="sk"><span data-ico="dado">🎲</span> Juegos de cada curso</p>
         <h2 class="h1">Cada unidad trae <span>sus propios juegos</span></h2>
@@ -269,7 +275,7 @@ footer a{color:#fff;font-weight:700}
       </div>
     </div>
 
-    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="4 de 4: Mini libros PDF">
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="4 de 5: Mini libros PDF">
       <div>
         <p class="sk"><span data-ico="impresora">🖨️</span> Mini libros PDF</p>
         <h2 class="h1">Matemática <span>para imprimir</span></h2>
@@ -280,6 +286,20 @@ footer a{color:#fff;font-weight:700}
         <div class="book b1"><span data-ico="libro1">📘</span><b>Libro 1</b><small>30 ejercicios</small></div>
         <div class="book b2"><span data-ico="libro2">📗</span><b>Libro 2</b><small>30 ejercicios</small></div>
         <div class="book b3"><span data-ico="libro3">📙</span><b>Soluciones</b><small>paso a paso</small></div>
+      </div>
+    </div>
+
+    <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="5 de 5: Escuela de verano">
+      <div>
+        <p class="sk"><span data-ico="sol">☀️</span> Escuela de verano · Gratis</p>
+        <h2 class="h1">Repasa el año y <span>prepárate para marzo</span></h2>
+        <p>Del curso que terminó al que viene: un plan de cuatro semanas para jugar quince minutos al día, con ideas para hacer en familia. Elige el paso:</p>
+        <div class="pdfg"><a href="verano/#/p/1b">1°→2°</a><a href="verano/#/p/2b">2°→3°</a><a href="verano/#/p/3b">3°→4°</a><a href="verano/#/p/4b">4°→5°</a><a href="verano/#/p/5b">5°→6°</a><a href="verano/#/p/6b">6°→7°</a><a href="verano/#/p/7b">7°→8°</a></div>
+      </div>
+      <div class="vis books" aria-hidden="true">
+        <div class="book b1"><span data-ico="cuaderno">📚</span><b>Repasa</b><small>lo del año</small></div>
+        <div class="book b2"><span data-ico="une">🔗</span><b>Juego puente</b><small>al curso nuevo</small></div>
+        <div class="book b3"><span data-ico="calendario">📅</span><b>Plan</b><small>4 semanas</small></div>
       </div>
     </div>
   </div>
@@ -309,6 +329,7 @@ footer a{color:#fff;font-weight:700}
       <a class="btn main" href="estudia/index.html">¡Empezar a estudiar!</a>
     </div>
     <div class="nb-grid" id="nbCursos"></div>
+    <a class="nb-verano" href="verano/"><span data-ico="sol">☀️</span><span><b>Escuela de verano</b><small>¿Terminó el año? Repasa lo clave y prepárate para el curso que viene, con un plan de 4 semanas para hacer en familia.</small></span><span class="go">Ver el plan →</span></a>
     <p class="note">Educación media: muy pronto. Actividades originales de Gin/Ger Lab, basadas en los contenidos del currículum nacional; no es material oficial del Ministerio de Educación de Chile.</p>
   </div>
 </section>
