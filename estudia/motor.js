@@ -144,7 +144,9 @@
     backBtn.setAttribute("aria-label", href && href.charAt(0) !== "#" ? "Volver a Gin/Ger Lab" : "Volver");
     backBtn.onclick = function () { if (!href) return; if (href.charAt(0) === "#") location.hash = href; else location.href = href; };
   }
-  function readyCount(c, a) { return c.asig && c.asig[a] ? c.asig[a].filter(function (u) { return u[3]; }).length : 0; }
+  function readyCount(c, a) { return c.asig && c.asig[a] ? c.asig[a].filter(function (u) { return u[3] && u[0]; }).length : 0; }
+  /* la unidad 0 es el «Puente de verano» (Escuela de verano): no cuenta como unidad del libro */
+  function uLabel(n) { return n ? "Unidad " + n : "Puente de verano"; }
   function cursoReady(c) { if (!c.asig) return 0; var t = 0; for (var a in c.asig) t += readyCount(c, a); return t; }
 
   function home() {
@@ -171,7 +173,7 @@
     var h = "";
     for (var a in c.asig) {
       var A = EJ.ASIG[a], n = readyCount(c, a);
-      h += n ? '<a class="card color" style="--c:' + A.c + ";--c2:" + A.c2 + '" href="#/c/' + cid + "/" + a + '"><span class="em">' + ic(a, A.emoji) + "</span><h3>" + esc(A.corto || A.nombre) + "</h3><small>" + n + " de " + c.asig[a].length + " unidades</small></a>"
+      h += n ? '<a class="card color" style="--c:' + A.c + ";--c2:" + A.c2 + '" href="#/c/' + cid + "/" + a + '"><span class="em">' + ic(a, A.emoji) + "</span><h3>" + esc(A.corto || A.nombre) + "</h3><small>" + n + " de " + c.asig[a].filter(function (u) { return u[0]; }).length + " unidades</small></a>"
         : '<div class="card off"><span class="em">' + ic(a, A.emoji) + "</span><h3>" + esc(A.corto || A.nombre) + '</h3><span class="tag">Muy pronto</span></div>';
     }
     app.innerHTML = '<h1 style="font-size:32px;margin:4px 0 14px">' + esc(c.nombre) + '</h1><div class="grid">' + h + "</div>";
@@ -182,8 +184,8 @@
     var A = EJ.ASIG[a]; setBack("#/c/" + cid); colors(a); document.title = A.nombre + " · " + c.nombre;
     var rows = c.asig[a].map(function (u) {
       var uid = unitId(cid, a, u[0]);
-      if (!u[3]) return '<div class="row off"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag">Muy pronto</span></div>';
-      return '<a class="row" href="#/u/' + uid + '"><span class="em">' + u[2] + '</span><div><small>Unidad ' + u[0] + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag ok">' + ic("estrella") + " " + unitStars(uid) + "/" + maxStars(uid) + "</span></a>";
+      if (!u[3]) return '<div class="row off"><span class="em">' + u[2] + '</span><div><small>' + uLabel(u[0]) + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag">Muy pronto</span></div>';
+      return '<a class="row" href="#/u/' + uid + '"><span class="em">' + u[2] + '</span><div><small>' + uLabel(u[0]) + "</small><h3>" + esc(u[1]) + '</h3></div><span class="end tag ok">' + ic("estrella") + " " + unitStars(uid) + "/" + maxStars(uid) + "</span></a>";
     }).join("");
     var libros = (EJ.LIBROS || {})[cid + "-" + a], lh = "";
     if (libros) lh = '<h2 class="sec">' + ic("impresora") + ' Mini libros para imprimir</h2><p class="libnota">Ejercicios para resolver en papel. Para armar el mini libro: imprime en hoja carta por ambos lados (giro por el borde corto), dobla las hojas por la mitad y engrapa al centro.</p><div class="libros">' + libros.map(function (l) {
@@ -202,7 +204,7 @@
       var g = juegos(uid).map(function (j) {
         return '<a class="game' + (j.estudio ? " study" : "") + '" href="#/u/' + uid + "/" + j.id + '"><span class="em">' + ic(j.id, j.emoji) + "</span><h3>" + esc(j.nombre) + "</h3><small>" + esc(j.desc) + "</small>" + (j.estudio ? (store("ej_visto_" + uid) ? '<span class="stars">' + ic("ok") + "</span>" : "") : stars(getStars(uid, j.id))) + "</a>";
       }).join("");
-      app.innerHTML = '<div class="uhead"><div class="k">' + esc(info.curso.nombre) + " · " + esc(info.A.corto || info.A.nombre) + " · Unidad " + U.n + "</div><h1>" + esc(U.titulo) + '</h1><div class="st">⭐ ' + unitStars(uid) + " de " + maxStars(uid) + ' estrellas</div></div><div class="games">' + g + "</div>";
+      app.innerHTML = '<div class="uhead"><div class="k">' + esc(info.curso.nombre) + " · " + esc(info.A.corto || info.A.nombre) + " · " + uLabel(U.n) + "</div><h1>" + esc(U.titulo) + '</h1><div class="st">⭐ ' + unitStars(uid) + " de " + maxStars(uid) + ' estrellas</div></div><div class="games">' + g + "</div>";
     });
   }
 

@@ -45,10 +45,10 @@ EJ.CURSOS = [
     le: [[1, "El poder de los libros", "📚", true], [2, "Cada uno es especial", "🦒", true], [3, "Hay lugar para todos", "🌈", true], [4, "Voces de los pueblos", "🗿", true], [5, "Y ahora… ¿qué hago?", "🤔", true]]
   } },
   { id: "5b", nombre: "5° básico", nivel: "basica", asig: {
-    ma: [[1, "Grandes números, operaciones y patrones", "🧮", true], [2, "Medidas de longitud, rectas, área y plano cartesiano", "📐", true], [3, "Fracciones, números decimales y álgebra", "🍕", true], [4, "Tablas, gráficos, promedio y probabilidades", "📊", true]],
-    cn: [[1, "El agua en el planeta", "🌊", true], [2, "Seres vivos y alimentación", "🥗", true], [3, "¿Cómo prevenir enfermedades?", "🦠", true], [4, "La electricidad en nuestra vida", "💡", true]],
-    hi: [[1, "El territorio chileno y sus características", "🏔️", true], [2, "Expansión y dominio europeo en América", "⛵", true], [3, "La Colonia", "🏛️", true], [4, "Derechos, deberes y participación", "🗳️", true]],
-    le: [[1, "La unión hace la fuerza", "⚽", true], [2, "Emociones que sanan", "💖", true], [3, "Coexistir en armonía", "🌳", true], [4, "Un mundo en movimiento", "🦋", true]]
+    ma: [[0, "De los miles a los millones", "☀️", true], [1, "Grandes números, operaciones y patrones", "🧮", true], [2, "Medidas de longitud, rectas, área y plano cartesiano", "📐", true], [3, "Fracciones, números decimales y álgebra", "🍕", true], [4, "Tablas, gráficos, promedio y probabilidades", "📊", true]],
+    cn: [[0, "De la materia al agua del planeta", "☀️", true], [1, "El agua en el planeta", "🌊", true], [2, "Seres vivos y alimentación", "🥗", true], [3, "¿Cómo prevenir enfermedades?", "🦠", true], [4, "La electricidad en nuestra vida", "💡", true]],
+    hi: [[0, "De América a Chile", "☀️", true], [1, "El territorio chileno y sus características", "🏔️", true], [2, "Expansión y dominio europeo en América", "⛵", true], [3, "La Colonia", "🏛️", true], [4, "Derechos, deberes y participación", "🗳️", true]],
+    le: [[0, "Leer, contar y opinar", "☀️", true], [1, "La unión hace la fuerza", "⚽", true], [2, "Emociones que sanan", "💖", true], [3, "Coexistir en armonía", "🌳", true], [4, "Un mundo en movimiento", "🦋", true]]
   } },
   { id: "6b", nombre: "6° básico", nivel: "basica", asig: {
     ma: [[1, "Operaciones, múltiplos, fracciones, decimales y porcentajes", "➗", true], [2, "Patrones en tablas, expresiones algebraicas y ecuaciones", "⚖️", true], [3, "Ángulos, triángulos, teselaciones, área y volumen", "📐", true], [4, "Diagramas, gráficos y experimentos aleatorios", "📊", true]],
