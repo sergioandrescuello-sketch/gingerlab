@@ -65,6 +65,7 @@
     app.innerHTML =
       '<section class="uhead vhead"><div class="k">Escuela de verano</div><h1>' + NUM[p.de] + " → " + NUM[p.a] + " básico</h1>" +
       '<p>Dos semanas para repasar ' + NUM[p.de] + " y dos para prepararse para " + NUM[p.a] + ".</p></section>" +
+      '<a class="jpuente" href="#/p/' + p.de + '/puente">' + ic("une") + '<div><b>Juego puente</b><span>12 preguntas: 8 para repasar ' + NUM[p.de] + " y 4 para asomarse a " + NUM[p.a] + ".</span></div>" + puenteEstrellas(p.de) + "</a>" +
       '<h2 class="sec">Qué une un año con el otro</h2><div class="ramos">' + asigs + "</div>" +
       '<h2 class="sec">' + ic("calendario") + " Plan de 4 semanas</h2>" + plan(p) +
       '<p class="nota">Pueden imprimir esta página o tenerla abierta en el teléfono. Las marcas se guardan solo en este dispositivo.</p>';
@@ -80,7 +81,7 @@
     return '<div class="plan">' + EV.SEMANAS.map(function (s) {
       var dias = EV.DIAS.map(function (d) {
         var a = d[1], id = "s" + s.n + d[0], que;
-        if (a === "reto") que = "Reto libre: el juego que más le gustó";
+        if (a === "reto") que = "Juego puente";
         else que = nombreAsig(a);
         return '<label class="dia"><input type="checkbox" name="' + id + '"' + (m[id] ? " checked" : "") + "><span>" + d[0] + "</span><em>" + esc(que) + "</em></label>";
       }).join("");
@@ -88,9 +89,101 @@
     }).join("") + "</div>";
   }
 
+  /* ---------- juego puente ---------- */
+  /* Mezcla preguntas de las unidades ya publicadas: por asignatura, 2 de repaso y 1 para asomarse al curso nuevo. */
+  var VOZ_PEQ = { "1b": true, "2b": true }; /* voz por defecto solo para quienes vienen de 1° y 2° */
+  var vozES = null;
+  function pickVoice() { try { var vs = speechSynthesis.getVoices(); vozES = vs.filter(function (v) { return /^es[-_]CL/i.test(v.lang); })[0] || vs.filter(function (v) { return /^es/i.test(v.lang); })[0] || null; } catch (e) {} }
+  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function hush() { try { speechSynthesis.cancel(); } catch (e) {} }
+  function say(t) {
+    if (!("speechSynthesis" in window)) return; hush();
+    var u = new SpeechSynthesisUtterance(t); u.lang = vozES ? vozES.lang : "es-CL"; if (vozES) u.voice = vozES; u.rate = 0.92;
+    try { speechSynthesis.speak(u); } catch (e) {}
+  }
+  function mezcla(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var cargadas = {};
+  EJ.unidad = function (u) { cargadas[u.id] = u; };
+  function cargar(ids, cb) {
+    var faltan = ids.filter(function (id) { return !cargadas[id]; }), n = faltan.length;
+    if (!n) return cb();
+    faltan.forEach(function (id) {
+      var s = document.createElement("script"); s.src = "../estudia/unidades/" + id + ".js";
+      s.onload = s.onerror = function () { if (--n === 0) cb(); };
+      document.head.appendChild(s);
+    });
+  }
+  function puenteEstrellas(de) { var n = store("ev_puente_" + de) || 0; return '<span class="stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= n ? "on" : "no") + '">' + ic("estrella") + "</span>"; }).join("") + "</span>"; }
+
+  function juegoPuente(de) {
+    var p = paso(de); if (!p) return portada();
+    setBack("#/p/" + de); document.title = "Juego puente " + NUM[p.de] + " a " + NUM[p.a] + " · Escuela de verano";
+    app.innerHTML = '<div class="play"><p class="nota">Cargando preguntas…</p></div>';
+    var ids = [];
+    ORDEN.forEach(function (a) { p.asig[a].repasa.concat(p.asig[a].prepara).forEach(function (u) { if (unidad(u).lista) ids.push(u); }); });
+    cargar(ids, function () {
+      var lista = [];
+      ORDEN.forEach(function (a) {
+        var x = p.asig[a], rep = [];
+        x.repasa.forEach(function (u) { if (cargadas[u]) rep = rep.concat(cargadas[u].preguntas || []); });
+        mezcla(rep).slice(0, 2).forEach(function (q) { lista.push({ q: q, a: a, tipo: "rep" }); });
+        var pre = cargadas[x.prepara] ? mezcla(cargadas[x.prepara].preguntas || []).slice(0, 1) : [];
+        pre.forEach(function (q) { lista.push({ q: q, a: a, tipo: "pre" }); });
+      });
+      if (!lista.length) { app.innerHTML = '<div class="res"><h2>Aún no hay preguntas</h2><p>Este paso tendrá su juego cuando estén listas las unidades.</p><a class="btn" href="#/p/' + de + '">Volver</a></div>'; return; }
+      lista = mezcla(lista.filter(function (x) { return x.tipo === "rep"; })).concat(mezcla(lista.filter(function (x) { return x.tipo === "pre"; })));
+      jugar(p, lista);
+    });
+  }
+
+  function jugar(p, lista) {
+    var i = 0, ok = 0, vozOn = store("ev_voz_" + (VOZ_PEQ[p.de] ? "peq" : "mas"));
+    if (vozOn === null) vozOn = !!VOZ_PEQ[p.de];
+    function paint() {
+      var it = lista[i], q = it.q, A = EJ.ASIG[it.a], opts = mezcla(q.o);
+      var etiqueta = it.tipo === "rep" ? "Repaso de " + NUM[p.de] : "Asómate a " + NUM[p.a];
+      app.innerHTML = '<div class="play" style="--c:' + A.c + ";--c2:" + A.c2 + '">' +
+        '<div class="ghead"><h2>' + ic("une") + " Juego puente</h2>" +
+        '<button class="say vozsw" aria-pressed="' + vozOn + '" title="Leer en voz alta">' + ic("parlante") + "</button>" +
+        '<span class="count">' + (i + 1) + " / " + lista.length + "</span></div>" +
+        '<div class="prog"><i style="width:' + (i / lista.length * 100) + '%"></i></div>' +
+        '<p class="etq ' + it.tipo + '">' + ic(it.a) + " " + esc(nombreAsig(it.a)) + " · " + etiqueta + "</p>" +
+        '<div class="qbox"><div class="q">' + esc(q.p) + "</div></div>" +
+        '<div class="opts' + (opts.length === 4 && opts.every(function (o) { return o.length < 14; }) ? " two" : "") + '">' +
+        opts.map(function (o) { return '<button class="opt">' + esc(o) + "</button>"; }).join("") + "</div><div id=\"exp\"></div></div>";
+      if (vozOn) say(q.p + ". " + opts.join(", "));
+      app.querySelector(".vozsw").onclick = function () { vozOn = !vozOn; store("ev_voz_" + (VOZ_PEQ[p.de] ? "peq" : "mas"), vozOn); this.setAttribute("aria-pressed", vozOn); if (vozOn) say(q.p); else hush(); };
+      app.querySelectorAll(".opt").forEach(function (b) {
+        b.onclick = function () {
+          var bien = b.textContent === q.o[0];
+          app.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; if (x.textContent === q.o[0]) x.classList.add("ok"); });
+          if (bien) ok++; else b.classList.add("bad");
+          /* en las preguntas para asomarse siempre se muestra la explicación: es algo nuevo */
+          var msg = bien ? (it.tipo === "pre" ? "¡Bien! " + (q.x || "") : "¡Correcto!") : (q.x || "La respuesta correcta es: " + q.o[0]);
+          app.querySelector("#exp").innerHTML = '<div class="explain"><span>' + esc(msg) + '</span><button class="btn" id="sig">' + (i + 1 < lista.length ? "Siguiente" : "Ver resultado") + "</button></div>";
+          if (vozOn) say(msg);
+          app.querySelector("#sig").onclick = function () { i++; if (i < lista.length) paint(); else fin(); };
+          if (bien && it.tipo === "rep" && !q.x) setTimeout(function () { var s = app.querySelector("#sig"); if (s) s.focus(); }, 50);
+        };
+      });
+    }
+    function fin() {
+      var n = ok >= lista.length * 0.9 ? 3 : ok >= lista.length * 0.6 ? 2 : ok >= lista.length * 0.3 ? 1 : 0;
+      if (n > (store("ev_puente_" + p.de) || 0)) store("ev_puente_" + p.de, n);
+      var t = n === 3 ? "¡Listo para " + NUM[p.a] + "!" : n === 2 ? "¡Muy bien!" : "¡Sigue practicando!";
+      app.innerHTML = '<div class="res"><div class="big">' + puenteEstrellas(p.de).replace("stars", "stars big") + "</div><h2>" + t + "</h2><p>" + ok + " de " + lista.length + " correctas.</p>" +
+        '<div class="tools"><button class="btn" id="otra">Jugar otra vez</button><a class="btn soft" href="#/p/' + p.de + '">Volver al plan</a></div></div>';
+      if (vozOn) say(t + " " + ok + " de " + lista.length + " correctas.");
+      app.querySelector("#otra").onclick = function () { juegoPuente(p.de); };
+    }
+    paint();
+  }
+
   function route() {
     var h = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-    if (h[0] === "p" && h[1]) vistaPaso(h[1]); else portada();
+    hush();
+    if (h[0] === "p" && h[1] && h[2] === "puente") juegoPuente(h[1]);
+    else if (h[0] === "p" && h[1]) vistaPaso(h[1]); else portada();
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
