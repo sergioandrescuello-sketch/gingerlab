@@ -134,6 +134,15 @@ nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
 .sheet.off{opacity:.55}
 .sheet.off:hover{transform:none}
 
+/* ---- íconos propios ---- */
+.ico{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
+.sk .ico{width:1.35em;height:1.35em;vertical-align:-.32em}
+.feat .em .ico{width:44px;height:44px}
+.book span .ico{width:40px;height:40px}
+.doodle .ico{width:clamp(34px,4vw,50px);height:clamp(34px,4vw,50px)}
+.chips i{font-style:normal}
+.sheet li span .ico{width:22px;height:22px}
+
 /* ---- juegos ---- */
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin-top:34px}
 .game{background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 0 var(--line),0 18px 40px rgba(60,30,0,.08);border:1.5px solid var(--line)}
@@ -214,7 +223,7 @@ footer a{color:#fff;font-weight:700}
   <div class="slides" id="slides">
     <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="1 de 4: Nuestras apps">
       <div>
-        <p class="sk">🎮 Nuestras apps</p>
+        <p class="sk"><span data-ico="control">🎮</span> Nuestras apps</p>
         <h1>Juegos para <span>aprender jugando</span></h1>
         <p>En Gin/Ger Lab creamos juegos educativos para Android: geografía, geometría, ciencias, química y cálculo mental. Sin anuncios, sin recopilar datos y sin necesidad de internet.</p>
         <div class="cta"><a class="btn main" href="#juegos">Ver los juegos</a><a class="btn soft" href="#familias">Para familias y colegios</a></div>
@@ -232,7 +241,7 @@ footer a{color:#fff;font-weight:700}
 
     <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="2 de 4: Cursos">
       <div>
-        <p class="sk">📚 Estudia jugando · Gratis</p>
+        <p class="sk"><span data-ico="cuaderno">📚</span> Estudia jugando · Gratis</p>
         <h2 class="h1">De <span>1° a 8° básico</span>, unidad por unidad</h2>
         <p>Elige tu curso y repasa las unidades del colegio en Lenguaje, Matemática, Ciencias Naturales e Historia. Funciona en el navegador, sin instalar nada.</p>
         <div class="cta"><a class="btn main" href="estudia/index.html">Elegir mi curso</a></div>
@@ -242,7 +251,7 @@ footer a{color:#fff;font-weight:700}
 
     <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="3 de 4: Juegos de cada curso">
       <div>
-        <p class="sk">🎲 Juegos de cada curso</p>
+        <p class="sk"><span data-ico="dado">🎲</span> Juegos de cada curso</p>
         <h2 class="h1">Cada unidad trae <span>sus propios juegos</span></h2>
         <p>Cuestionario, memorice, une líneas, ahorcado y completa la frase. En Matemática, además, juegos de cálculo contra el reloj y problemas cortos.</p>
         <div class="cta"><a class="btn main" href="estudia/index.html">Empezar a estudiar</a></div>
@@ -253,21 +262,21 @@ footer a{color:#fff;font-weight:700}
           <b>¿Qué planeta está más cerca del Sol?</b>
           <span class="op ok">Mercurio ✓</span><span class="op">Marte</span><span class="op">Júpiter</span>
         </div>
-        <div class="chips"><span>❓ Cuestionario</span><span>🃏 Memorice</span><span>🔗 Une líneas</span><span>🌼 Ahorcado</span><span>⏱️ Contra el reloj</span><span>✍️ Completa la frase</span></div>
+        <div class="chips"><span><i data-ico="quiz">❓</i> Cuestionario</span><span><i data-ico="memo">🃏</i> Memorice</span><span><i data-ico="une">🔗</i> Une líneas</span><span><i data-ico="ahorcado">🌼</i> Ahorcado</span><span><i data-ico="reloj">⏱️</i> Contra el reloj</span><span><i data-ico="frase">✍️</i> Completa la frase</span></div>
       </div>
     </div>
 
     <div class="slide in" role="group" aria-roledescription="diapositiva" aria-label="4 de 4: Mini libros PDF">
       <div>
-        <p class="sk">🖨️ Mini libros PDF</p>
+        <p class="sk"><span data-ico="impresora">🖨️</span> Mini libros PDF</p>
         <h2 class="h1">Matemática <span>para imprimir</span></h2>
         <p>De 3° a 8° básico: dos libros con 30 ejercicios cada uno y un tercero con todo resuelto paso a paso. Elige tu curso:</p>
         <div class="pdfg"><a href="estudia/#/c/3b/ma">3°</a><a href="estudia/#/c/4b/ma">4°</a><a href="estudia/#/c/5b/ma">5°</a><a href="estudia/#/c/6b/ma">6°</a><a href="estudia/#/c/7b/ma">7°</a><a href="estudia/#/c/8b/ma">8°</a></div>
       </div>
       <div class="vis books" aria-hidden="true">
-        <div class="book b1"><span>📘</span><b>Libro 1</b><small>30 ejercicios</small></div>
-        <div class="book b2"><span>📗</span><b>Libro 2</b><small>30 ejercicios</small></div>
-        <div class="book b3"><span>📙</span><b>Soluciones</b><small>paso a paso</small></div>
+        <div class="book b1"><span data-ico="libro1">📘</span><b>Libro 1</b><small>30 ejercicios</small></div>
+        <div class="book b2"><span data-ico="libro2">📗</span><b>Libro 2</b><small>30 ejercicios</small></div>
+        <div class="book b3"><span data-ico="libro3">📙</span><b>Soluciones</b><small>paso a paso</small></div>
       </div>
     </div>
   </div>
@@ -290,7 +299,7 @@ footer a{color:#fff;font-weight:700}
 <section class="band nb-sec" id="estudia">
   <div class="in">
     <div class="nb-head">
-      <span class="doodle d1" aria-hidden="true">⭐</span><span class="doodle d2" aria-hidden="true">✏️</span><span class="doodle d3" aria-hidden="true">📘</span>
+      <span class="doodle d1" aria-hidden="true" data-ico="estrella">⭐</span><span class="doodle d2" aria-hidden="true" data-ico="lapiz">✏️</span><span class="doodle d3" aria-hidden="true" data-ico="cuaderno">📘</span>
       <p class="kicker">Estudia jugando · Gratis en la web</p>
       <h2>Estudia jugando <span>por curso y unidad</span></h2>
       <p>Elige tu curso, la asignatura y la unidad que estás viendo en el colegio. Cada unidad trae sus propios juegos para repasar, y en Matemática hay mini libros PDF para imprimir. Funciona en el navegador, sin instalar nada y sin crear cuentas.</p>
@@ -307,11 +316,11 @@ footer a{color:#fff;font-weight:700}
     <h2 style="font-size:clamp(32px,5vw,48px)">Juegos en los que puedes confiar</h2>
     <p class="lead">Los pensamos para que una niña o un niño pueda jugar tranquilo, y para que un docente pueda recomendarlos sin dudar.</p>
     <div class="feats">
-      <div class="feat" style="--bg:#fff1e5"><div class="em">🚫</div><h3>Sin anuncios</h3><p>Ni banners ni videos que interrumpan. Solo el juego.</p></div>
-      <div class="feat" style="--bg:#eaf6ff"><div class="em">🔒</div><h3>Sin recopilar datos</h3><p>No pedimos nombre, correo ni edad. El progreso queda guardado solo en el teléfono.</p></div>
-      <div class="feat" style="--bg:#eafbf2"><div class="em">📴</div><h3>Funcionan sin internet</h3><p>En el auto, en la sala de clases o donde no haya señal.</p></div>
-      <div class="feat" style="--bg:#f4efff"><div class="em">🎒</div><h3>Pensados para el colegio</h3><p>Contenidos que acompañan lo que se estudia en básica y media, con una explicación en cada respuesta.</p></div>
-      <div class="feat" style="--bg:#fff8dc"><div class="em">💳</div><h3>Un solo pago, opcional</h3><p>Sin suscripciones ni monedas virtuales. En los juegos para estudiantes, la compra está protegida para que solo un adulto pueda hacerla.</p></div>
+      <div class="feat" style="--bg:#fff1e5"><div class="em" data-ico="anuncios">🚫</div><h3>Sin anuncios</h3><p>Ni banners ni videos que interrumpan. Solo el juego.</p></div>
+      <div class="feat" style="--bg:#eaf6ff"><div class="em" data-ico="candado">🔒</div><h3>Sin recopilar datos</h3><p>No pedimos nombre, correo ni edad. El progreso queda guardado solo en el teléfono.</p></div>
+      <div class="feat" style="--bg:#eafbf2"><div class="em" data-ico="wifi">📴</div><h3>Funcionan sin internet</h3><p>En el auto, en la sala de clases o donde no haya señal.</p></div>
+      <div class="feat" style="--bg:#f4efff"><div class="em" data-ico="mochila">🎒</div><h3>Pensados para el colegio</h3><p>Contenidos que acompañan lo que se estudia en básica y media, con una explicación en cada respuesta.</p></div>
+      <div class="feat" style="--bg:#fff8dc"><div class="em" data-ico="moneda">💳</div><h3>Un solo pago, opcional</h3><p>Sin suscripciones ni monedas virtuales. En los juegos para estudiantes, la compra está protegida para que solo un adulto pueda hacerla.</p></div>
     </div>
     <p class="note">Nuestros juegos son independientes y no son aplicaciones oficiales del Ministerio de Educación de Chile.</p>
   </div>
@@ -329,7 +338,7 @@ footer a{color:#fff;font-weight:700}
       <p class="kicker" style="color:#fff3e8">Contacto</p>
       <h2>Conversemos</h2>
       <p>Dudas, ideas, comentarios de docentes o problemas con algún juego: respondemos todos los correos.</p>
-      <a class="mail" href="mailto:gingerlaboratorios@gmail.com">✉️ gingerlaboratorios@gmail.com</a>
+      <a class="mail" href="mailto:gingerlaboratorios@gmail.com"><span data-ico="correo">✉️</span> gingerlaboratorios@gmail.com</a>
     </div>
   </div>
 </section>
@@ -342,6 +351,11 @@ footer a{color:#fff;font-weight:700}
   </div>
 </footer>
 
+<script src="estudia/iconos.js"></script>
+<script>
+/* Cambia los emojis marcados con data-ico por los íconos propios dibujados a mano */
+if (window.ICO) document.querySelectorAll("[data-ico]").forEach((el) => { if (ICO.has(el.dataset.ico)) el.innerHTML = ICO.svg(el.dataset.ico); });
+</script>
 <script src="estudia/catalogo.js"></script>
 <script>
 /* Hojas de cuaderno por curso: se arman con estudia/catalogo.js, así se actualizan solas. */
@@ -355,11 +369,12 @@ if (window.EJ && EJ.CURSOS) {
       const n = c.asig[a].filter((u) => u[3]).length; total += n;
       if (!n) return "";
       const A = EJ.ASIG[a];
-      return `<li><span>${A.emoji}</span>${e(A.corto || A.nombre)}<b>${n} ${n === 1 ? "unidad" : "unid."}</b></li>`;
+      return `<li><span>${window.ICO ? ICO.o(a, A.emoji) : A.emoji}</span>${e(A.corto || A.nombre)}<b>${n} ${n === 1 ? "unidad" : "unid."}</b></li>`;
     }).join("");
-    const pills = ['<span style="--pb:#fff1e5">❓ Cuestionario</span>', '<span style="--pb:#eafbf2">🃏 Memorice</span>', '<span style="--pb:#f4efff">🌼 Ahorcado</span>'];
-    if (M[c.id]) pills.push('<span style="--pb:#eaf6ff">⏱️ Cálculo</span>');
-    if (L[c.id + "-ma"]) pills.push('<span style="--pb:#fff8dc">🖨️ Mini libros PDF</span>');
+    const I = (n, e) => (window.ICO ? ICO.o(n, e) : e);
+    const pills = [`<span style="--pb:#fff1e5">${I("quiz")} Cuestionario</span>`, `<span style="--pb:#eafbf2">${I("memo")} Memorice</span>`, `<span style="--pb:#f4efff">${I("ahorcado")} Ahorcado</span>`];
+    if (M[c.id]) pills.push(`<span style="--pb:#eaf6ff">${I("reloj")} Cálculo</span>`);
+    if (L[c.id + "-ma"]) pills.push(`<span style="--pb:#fff8dc">${I("impresora")} Mini libros PDF</span>`);
     if (!total) return `<div class="sheet off" style="--t:${tabs[k]}"><h3>${e(c.nombre)}</h3><p style="margin:0;color:var(--muted)">Muy pronto</p></div>`;
     return `<a class="sheet" style="--t:${tabs[k]}" href="estudia/#/c/${c.id}"><h3>${e(c.nombre)}<small>${total} unidades</small></h3><ul>${filas}</ul><div class="pills2">${pills.join("")}</div><span class="go">Estudiar ${e(c.nombre)} →</span></a>`;
   }).join("");

@@ -231,3 +231,14 @@ main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:18px 16px 40px;outl
 .libro{border:2px solid var(--ink);border-radius:8px 16px 6px 14px/14px 8px 16px 6px;background:var(--paper)}
 .sheetc:nth-child(8n+1)::before{background:#e8467c}.sheetc:nth-child(8n+2)::before{background:#f47b2a}.sheetc:nth-child(8n+3)::before{background:#ffd24d}.sheetc:nth-child(8n+4)::before{background:#1fa463}.sheetc:nth-child(8n+5)::before{background:#5fd3c2}.sheetc:nth-child(8n+6)::before{background:#2f7cf6}.sheetc:nth-child(8n+7)::before{background:#b59bff}.sheetc:nth-child(8n)::before{background:#f783ac}
 @media (max-width:520px){.hero{padding-left:58px}.hero::after{left:46px}.hero::before{left:12px}}
+
+/* íconos propios (iconos.js) */
+.ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;flex:none}
+.em .ico{width:1em;height:1em;vertical-align:middle}
+.card.color .em{background:#fff}
+.hero .deco .ico{width:40px;height:40px}
+.tag .ico{width:1.25em;height:1.25em}
+.stars .ico{width:24px;height:24px}
+.game .em .ico,.card .em .ico{width:46px;height:46px}
+.card.color .em .ico{width:38px;height:38px}
+.libro .em .ico{width:40px;height:40px}
