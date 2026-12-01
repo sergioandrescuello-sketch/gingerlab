@@ -1,0 +1,53 @@
+/* Escuela de verano: se suma a ../estudia/estudia.css (mismos colores y estilo cuaderno) */
+.home{flex:none;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;text-decoration:none;font-size:16px}
+.hero h1 span{color:var(--orange)}
+
+.pasos3{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pasos3 li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:8px 16px 6px 14px/14px 8px 16px 6px;box-shadow:4px 4px 0 #ffd9bd}
+.pasos3 .ico{width:40px;height:40px}
+.pasos3 b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+.pasos3 span{display:block;color:var(--muted);font-weight:700;font-size:15px;line-height:1.35}
+
+.paso .salto{display:flex;align-items:center;gap:8px;font-family:Fredoka,sans-serif;font-size:34px;line-height:1}
+.paso .salto i{font-style:normal;color:var(--orange);font-size:26px}
+.paso .mini{display:flex;gap:4px;margin-top:2px}
+.paso .mini .ico{width:26px;height:26px}
+
+.vhead{--c:#f47b2a;--c2:#ffd24d}
+.vhead p{margin:6px 0 0;font-weight:700}
+.ramos{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.ramo{background:var(--paper);border:2px solid var(--ink);border-left:10px solid var(--c);border-radius:8px 16px 6px 14px/14px 8px 16px 6px;box-shadow:4px 5px 0 var(--c2);padding:16px}
+.ramo h3{font-size:22px;display:flex;align-items:center;gap:8px}
+.ramo h3 .ico{width:34px;height:34px}
+.puente{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:12px 0 4px}
+.lado{display:grid;gap:6px}
+.lado .k{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.flecha{font-family:Fredoka,sans-serif;font-size:28px;color:var(--c);align-self:center}
+.ulink{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:2px solid var(--ink);background:#fff;text-decoration:none;color:inherit;line-height:1.25}
+.ulink small{font-size:12px;font-weight:800;color:var(--muted)}
+.ulink b{font-size:15px}
+.ulink .go{margin-top:4px;align-self:flex-start;font-size:13px;font-weight:800;padding:2px 9px;border-radius:9px;background:var(--c);color:#fff}
+.ulink.pre{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+.ulink.off{border-style:dashed;opacity:.7}
+.ulink.off .go{background:#d9d2c8;color:var(--ink)}
+.k2{margin:12px 0 4px;font-weight:800;font-size:14px;color:var(--muted)}
+.ideas{margin:0;padding-left:20px;font-weight:700;font-size:16px}
+.ideas li{margin:2px 0}
+.casa{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff8dc;border:1.5px dashed var(--ink);font-size:15px;font-weight:600;line-height:1.4}
+.casa .ico{width:28px;height:28px}
+@media (max-width:420px){.puente{grid-template-columns:1fr}.flecha{transform:rotate(90deg);justify-self:center}}
+
+.sec .ico{width:28px;height:28px}
+.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.semana{background:var(--paper);border:2px solid var(--ink);border-radius:8px 16px 6px 14px/14px 8px 16px 6px;padding:12px 14px;box-shadow:4px 4px 0 #c9d6ea}
+.semana.prepara{box-shadow:4px 4px 0 #ffd9bd}
+.semana h3{font-size:19px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.semana h3 small{font-family:Nunito,sans-serif;font-size:14px;font-weight:700;color:var(--muted)}
+.dias{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.dia{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line);background:#fff;text-align:center;cursor:pointer}
+.dia input{width:24px;height:24px;accent-color:var(--ok);margin:0}
+.dia span{font-weight:800;font-size:14px}
+.dia em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);line-height:1.2}
+.dia:has(input:checked){background:var(--ok-bg);border-color:var(--ok)}
+.nota{color:var(--muted);font-size:14px;font-weight:700;margin-top:14px}
+@media print{.bar,.pie,.casa .ico{display:none}.ramo,.semana{break-inside:avoid;box-shadow:none}}
