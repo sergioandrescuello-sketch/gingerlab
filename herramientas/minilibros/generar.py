@@ -22,7 +22,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, AQUI)
 E = None  # módulo de ejercicios del curso que se está generando
-PAGINA = "https://sergioandrescuello-sketch.github.io/gingerlab/estudia/#/c/{curso}/ma"
+PAGINA = "https://www.gingerlab.cl/estudia/#/c/{curso}/ma"
 
 def url():
     return PAGINA.format(curso=E.CURSO)
@@ -165,7 +165,7 @@ def portada(libro, color, texto):
 def contra(folio=None):
     return f'''<section class="pg back"><img src="{LOGO}" alt=""><h2>Estudia <span>jugando</span></h2>
 <div class="qrbig">{qr(150)}</div>
-<p><b>Escanea el código</b> para jugar con los ejercicios de {html.escape(E.NOMBRE)} en la web, o entra a <b>gingerlab.cl/estudia</b>.</p>
+<p><b>Escanea el código</b> para jugar con los ejercicios de {html.escape(E.NOMBRE)} en la web, o entra a <b>www.gingerlab.cl/estudia</b>.</p>
 <p style="margin-top:14px;opacity:.75">Actividades originales de Gin/Ger Lab, basadas en los contenidos del currículum nacional. No es material oficial del Mineduc.</p></section>'''
 
 def notas(folio):
