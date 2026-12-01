@@ -45,3 +45,21 @@
   };
   NS.restorePurchase = () => NS.toast({ icon: "🌐", title: "Versión web", sub: "Las compras se hacen en la app para Android", ms: 2600 });
 })();
+
+/* Pestaña «Inicio» en la barra de abajo para volver a gingerlab.cl (solo en la web) */
+(function () {
+  const bar = document.getElementById("tabbar");
+  if (!bar || document.getElementById("gg-home")) return;
+  const ref = bar.querySelector(".tab:not(.active)") || bar.querySelector(".tab");
+  const a = document.createElement("a");
+  a.id = "gg-home"; a.href = "../../index.html#juegos"; a.target = "_top";
+  a.setAttribute("aria-label", "Volver a la página de inicio de Gin/Ger Lab");
+  a.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Inicio</span>';
+  if (ref) {
+    const cs = getComputedStyle(ref);
+    ["display", "flexDirection", "alignItems", "justifyContent", "gap", "fontSize", "fontWeight", "fontFamily", "color", "padding"].forEach((k) => { a.style[k] = cs[k]; });
+  }
+  a.style.textDecoration = "none";
+  bar.insertBefore(a, bar.firstChild);
+  if (getComputedStyle(bar).display === "grid") bar.style.gridTemplateColumns = "repeat(" + bar.children.length + ", 1fr)";
+})();
