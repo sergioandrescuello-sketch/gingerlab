@@ -390,7 +390,7 @@ if (window.EJ && EJ.CURSOS) {
   document.getElementById("nbCursos").innerHTML = EJ.CURSOS.filter((c) => c.nivel === "basica").map((c, k) => {
     let total = 0;
     const filas = Object.keys(c.asig || {}).map((a) => {
-      const n = c.asig[a].filter((u) => u[3]).length; total += n;
+      const n = c.asig[a].filter((u) => u[3] && u[0]).length; total += n;
       if (!n) return "";
       const A = EJ.ASIG[a];
       return `<li><span>${window.ICO ? ICO.o(a, A.emoji) : A.emoji}</span>${e(A.corto || A.nombre)}<b>${n} ${n === 1 ? "unidad" : "unid."}</b></li>`;

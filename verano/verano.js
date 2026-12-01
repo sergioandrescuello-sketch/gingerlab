@@ -60,14 +60,19 @@
         '<span class="flecha" aria-hidden="true">→</span>' +
         '<div class="lado"><span class="k">Prepárate para ' + NUM[p.a] + "</span>" + link(x.prepara, "pre") + "</div></div>" +
         '<p class="k2">Lo que conviene tener fresco</p><ul class="ideas">' + x.ideas.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>" +
-        '<p class="casa">' + ic("casa") + "<span><b>En casa:</b> " + esc(x.casa) + "</span></p></section>";
+        (x.viene ? '<p class="k2">Lo que viene en ' + NUM[p.a] + '</p><div class="viene">' + x.viene.map(function (v) {
+          return '<div class="lec"><b>' + esc(v.t) + "</b><p>" + esc(v.txt) + '</p><p class="ej">' + ic("lapiz") + "<span>" + esc(v.ej) + "</span></p></div>";
+        }).join("") + "</div>" : "") +
+        (x.puente && unidad(x.puente).lista ? '<a class="upuente" href="../estudia/#/u/' + x.puente + '">' + ic("sol") + '<span><small>Unidad puente · juegos nuevos</small><b>' + esc(unidad(x.puente).titulo) + '</b></span><span class="go">Jugar</span></a>' : "") +
+        "</section>";
     }).join("");
     app.innerHTML =
       '<section class="uhead vhead"><div class="k">Escuela de verano</div><h1>' + NUM[p.de] + " → " + NUM[p.a] + " básico</h1>" +
       '<p>Dos semanas para repasar ' + NUM[p.de] + " y dos para prepararse para " + NUM[p.a] + ".</p></section>" +
-      '<a class="jpuente" href="#/p/' + p.de + '/puente">' + ic("une") + '<div><b>Juego puente</b><span>12 preguntas: 8 para repasar ' + NUM[p.de] + " y 4 para asomarse a " + NUM[p.a] + ".</span></div>" + puenteEstrellas(p.de) + "</a>" +
+      '<a class="jpuente" href="#/p/' + p.de + '/puente">' + ic("une") + '<div><b>Juego puente</b><span>' + (p.asig.ma.puente ? "12 preguntas nuevas que unen " + NUM[p.de] + " con " + NUM[p.a] + "." : "12 preguntas: 8 para repasar " + NUM[p.de] + " y 4 para asomarse a " + NUM[p.a] + ".") + "</span></div>" + puenteEstrellas(p.de) + "</a>" +
       '<h2 class="sec">Qué une un año con el otro</h2><div class="ramos">' + asigs + "</div>" +
       '<h2 class="sec">' + ic("calendario") + " Plan de 4 semanas</h2>" + plan(p) +
+      (p.cuadernillo ? '<a class="cuad" href="' + p.cuadernillo + '" target="_blank" rel="noopener">' + ic("impresora") + '<span><b>Cuadernillo de verano para imprimir</b><small>20 fichas, una por día, con las soluciones al final</small></span><span class="go">PDF</span></a>' : "") +
       '<p class="nota">Pueden imprimir esta página o tenerla abierta en el teléfono. Las marcas se guardan solo en este dispositivo.</p>';
     app.querySelectorAll(".dia input").forEach(function (cb) {
       cb.onchange = function () { var k = "ev_" + p.de, m = store(k) || {}; m[cb.name] = cb.checked; store(k, m); };
@@ -120,10 +125,13 @@
     setBack("#/p/" + de); document.title = "Juego puente " + NUM[p.de] + " a " + NUM[p.a] + " · Escuela de verano";
     app.innerHTML = '<div class="play"><p class="nota">Cargando preguntas…</p></div>';
     var ids = [];
-    ORDEN.forEach(function (a) { p.asig[a].repasa.concat(p.asig[a].prepara).forEach(function (u) { if (unidad(u).lista) ids.push(u); }); });
+    var propio = ORDEN.every(function (a) { return p.asig[a].puente && unidad(p.asig[a].puente).lista; });
+    ORDEN.forEach(function (a) { (propio ? [p.asig[a].puente] : p.asig[a].repasa.concat(p.asig[a].prepara)).forEach(function (u) { if (unidad(u).lista) ids.push(u); }); });
     cargar(ids, function () {
       var lista = [];
-      ORDEN.forEach(function (a) {
+      /* con unidad puente propia: 3 preguntas nuevas por asignatura */
+      if (propio) ORDEN.forEach(function (a) { mezcla((cargadas[p.asig[a].puente] || {}).preguntas || []).slice(0, 3).forEach(function (q) { lista.push({ q: q, a: a, tipo: "puente" }); }); });
+      else ORDEN.forEach(function (a) {
         var x = p.asig[a], rep = [];
         x.repasa.forEach(function (u) { if (cargadas[u]) rep = rep.concat(cargadas[u].preguntas || []); });
         mezcla(rep).slice(0, 2).forEach(function (q) { lista.push({ q: q, a: a, tipo: "rep" }); });
@@ -131,7 +139,7 @@
         pre.forEach(function (q) { lista.push({ q: q, a: a, tipo: "pre" }); });
       });
       if (!lista.length) { app.innerHTML = '<div class="res"><h2>Aún no hay preguntas</h2><p>Este paso tendrá su juego cuando estén listas las unidades.</p><a class="btn" href="#/p/' + de + '">Volver</a></div>'; return; }
-      lista = mezcla(lista.filter(function (x) { return x.tipo === "rep"; })).concat(mezcla(lista.filter(function (x) { return x.tipo === "pre"; })));
+      lista = propio ? mezcla(lista) : mezcla(lista.filter(function (x) { return x.tipo === "rep"; })).concat(mezcla(lista.filter(function (x) { return x.tipo === "pre"; })));
       jugar(p, lista);
     });
   }
@@ -141,7 +149,7 @@
     if (vozOn === null) vozOn = !!VOZ_PEQ[p.de];
     function paint() {
       var it = lista[i], q = it.q, A = EJ.ASIG[it.a], opts = mezcla(q.o);
-      var etiqueta = it.tipo === "rep" ? "Repaso de " + NUM[p.de] : "Asómate a " + NUM[p.a];
+      var etiqueta = it.tipo === "rep" ? "Repaso de " + NUM[p.de] : it.tipo === "puente" ? "De " + NUM[p.de] + " a " + NUM[p.a] : "Asómate a " + NUM[p.a];
       app.innerHTML = '<div class="play" style="--c:' + A.c + ";--c2:" + A.c2 + '">' +
         '<div class="ghead"><h2>' + ic("une") + " Juego puente</h2>" +
         '<button class="say vozsw" aria-pressed="' + vozOn + '" title="Leer en voz alta">' + ic("parlante") + "</button>" +
@@ -159,7 +167,7 @@
           app.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; if (x.textContent === q.o[0]) x.classList.add("ok"); });
           if (bien) ok++; else b.classList.add("bad");
           /* en las preguntas para asomarse siempre se muestra la explicación: es algo nuevo */
-          var msg = bien ? (it.tipo === "pre" ? "¡Bien! " + (q.x || "") : "¡Correcto!") : (q.x || "La respuesta correcta es: " + q.o[0]);
+          var msg = bien ? (it.tipo !== "rep" ? "¡Bien! " + (q.x || "") : "¡Correcto!") : (q.x || "La respuesta correcta es: " + q.o[0]);
           app.querySelector("#exp").innerHTML = '<div class="explain"><span>' + esc(msg) + '</span><button class="btn" id="sig">' + (i + 1 < lista.length ? "Siguiente" : "Ver resultado") + "</button></div>";
           if (vozOn) say(msg);
           app.querySelector("#sig").onclick = function () { i++; if (i < lista.length) paint(); else fin(); };
