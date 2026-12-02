@@ -1,0 +1,365 @@
+{
+ "version": 1796180983886,
+ "archivos": {
+  "js/data-banknotes.js": {
+   "f": "2eaa2286a8297fe3.bin",
+   "t": "text/javascript; charset=utf-8"
+  },
+  "billetes/ao.webp": {
+   "f": "166275f79ffe314c.bin",
+   "t": "image/webp"
+  },
+  "billetes/ao_oculto.webp": {
+   "f": "7b3345d65f7dc0ee.bin",
+   "t": "image/webp"
+  },
+  "billetes/bh.webp": {
+   "f": "bb1c758394cde0e3.bin",
+   "t": "image/webp"
+  },
+  "billetes/bh_oculto.webp": {
+   "f": "d8bfb008d8852233.bin",
+   "t": "image/webp"
+  },
+  "billetes/bn.webp": {
+   "f": "ae71e877fb96d340.bin",
+   "t": "image/webp"
+  },
+  "billetes/bn_oculto.webp": {
+   "f": "b7d9e8f47f7d424c.bin",
+   "t": "image/webp"
+  },
+  "billetes/bt.webp": {
+   "f": "b31f7a7d3df41058.bin",
+   "t": "image/webp"
+  },
+  "billetes/bw.webp": {
+   "f": "7463cc41a7dd8262.bin",
+   "t": "image/webp"
+  },
+  "billetes/bw_oculto.webp": {
+   "f": "a3e3f63b28d39833.bin",
+   "t": "image/webp"
+  },
+  "billetes/cd.webp": {
+   "f": "f480e07da49c5dd1.bin",
+   "t": "image/webp"
+  },
+  "billetes/cd_2.webp": {
+   "f": "4da1c921fdc971ed.bin",
+   "t": "image/webp"
+  },
+  "billetes/cd_oculto.webp": {
+   "f": "d95ac72cde98c594.bin",
+   "t": "image/webp"
+  },
+  "billetes/eg.webp": {
+   "f": "8360b883402203bc.bin",
+   "t": "image/webp"
+  },
+  "billetes/eg_2.webp": {
+   "f": "02b767034a6ec22d.bin",
+   "t": "image/webp"
+  },
+  "billetes/eg_oculto.webp": {
+   "f": "1b936deb0a93e9ec.bin",
+   "t": "image/webp"
+  },
+  "billetes/er.webp": {
+   "f": "6c77f53ce919af92.bin",
+   "t": "image/webp"
+  },
+  "billetes/er_oculto.webp": {
+   "f": "1fd20b5e9bb750eb.bin",
+   "t": "image/webp"
+  },
+  "billetes/fo.webp": {
+   "f": "62b58f148770d5c1.bin",
+   "t": "image/webp"
+  },
+  "billetes/gb.webp": {
+   "f": "ca895c2034107c01.bin",
+   "t": "image/webp"
+  },
+  "billetes/gb_2.webp": {
+   "f": "e7c2626e141a6a1d.bin",
+   "t": "image/webp"
+  },
+  "billetes/gb_oculto.webp": {
+   "f": "9fb6ac683ed136f3.bin",
+   "t": "image/webp"
+  },
+  "billetes/gh.webp": {
+   "f": "5d38e249482f62e5.bin",
+   "t": "image/webp"
+  },
+  "billetes/gh_oculto.webp": {
+   "f": "a916f28917ad5260.bin",
+   "t": "image/webp"
+  },
+  "billetes/gi.webp": {
+   "f": "1aad0305fd0a70ed.bin",
+   "t": "image/webp"
+  },
+  "billetes/gi_oculto.webp": {
+   "f": "e1ac32b8ba8f0161.bin",
+   "t": "image/webp"
+  },
+  "billetes/gm.webp": {
+   "f": "69a230066a660a65.bin",
+   "t": "image/webp"
+  },
+  "billetes/gm_oculto.webp": {
+   "f": "5db049e81e606d0c.bin",
+   "t": "image/webp"
+  },
+  "billetes/id.webp": {
+   "f": "ff603469a8010ef4.bin",
+   "t": "image/webp"
+  },
+  "billetes/id_oculto.webp": {
+   "f": "2c634eb88d39d704.bin",
+   "t": "image/webp"
+  },
+  "billetes/ir.webp": {
+   "f": "35fd0fc70fe561f6.bin",
+   "t": "image/webp"
+  },
+  "billetes/ir_2.webp": {
+   "f": "3de5adcb26cf5b03.bin",
+   "t": "image/webp"
+  },
+  "billetes/ir_2_reverso.webp": {
+   "f": "52d1bd53dec13b2f.bin",
+   "t": "image/webp"
+  },
+  "billetes/ir_reverso.webp": {
+   "f": "f217a3768a7eebe6.bin",
+   "t": "image/webp"
+  },
+  "billetes/jo.webp": {
+   "f": "9ec148b0352a8b4d.bin",
+   "t": "image/webp"
+  },
+  "billetes/kg.webp": {
+   "f": "84426fe2a081df69.bin",
+   "t": "image/webp"
+  },
+  "billetes/kh.webp": {
+   "f": "6a5c5e7f3eefe958.bin",
+   "t": "image/webp"
+  },
+  "billetes/kp.webp": {
+   "f": "86850522fe199663.bin",
+   "t": "image/webp"
+  },
+  "billetes/kp_2.webp": {
+   "f": "9470861a63d71147.bin",
+   "t": "image/webp"
+  },
+  "billetes/kp_3.webp": {
+   "f": "8079a0b4f0bb407e.bin",
+   "t": "image/webp"
+  },
+  "billetes/kz.webp": {
+   "f": "0fa858eaba1c50d6.bin",
+   "t": "image/webp"
+  },
+  "billetes/kz_oculto.webp": {
+   "f": "3c9b8728cca6fe3a.bin",
+   "t": "image/webp"
+  },
+  "billetes/lk.webp": {
+   "f": "02e46e56c6265a11.bin",
+   "t": "image/webp"
+  },
+  "billetes/lk_2.webp": {
+   "f": "2d1442a6def1ad0f.bin",
+   "t": "image/webp"
+  },
+  "billetes/lk_oculto.webp": {
+   "f": "63078640c6a7233f.bin",
+   "t": "image/webp"
+  },
+  "billetes/ly.webp": {
+   "f": "912a6fd55e917844.bin",
+   "t": "image/webp"
+  },
+  "billetes/mg.webp": {
+   "f": "e83b3c2a99bbb80e.bin",
+   "t": "image/webp"
+  },
+  "billetes/mg_oculto.webp": {
+   "f": "315b726f453d93b8.bin",
+   "t": "image/webp"
+  },
+  "billetes/mk.webp": {
+   "f": "f29ae79433890f82.bin",
+   "t": "image/webp"
+  },
+  "billetes/mk_oculto.webp": {
+   "f": "2b5ca185bb208a43.bin",
+   "t": "image/webp"
+  },
+  "billetes/mm.webp": {
+   "f": "6cf248ca1087283d.bin",
+   "t": "image/webp"
+  },
+  "billetes/mn.webp": {
+   "f": "fbd27eebe98a0249.bin",
+   "t": "image/webp"
+  },
+  "billetes/mo.webp": {
+   "f": "1412ebc84e259991.bin",
+   "t": "image/webp"
+  },
+  "billetes/mo_oculto.webp": {
+   "f": "49584a24e455d6f7.bin",
+   "t": "image/webp"
+  },
+  "billetes/mw.webp": {
+   "f": "abb6fc26897bf91a.bin",
+   "t": "image/webp"
+  },
+  "billetes/mw_oculto.webp": {
+   "f": "7674129b882fb2d1.bin",
+   "t": "image/webp"
+  },
+  "billetes/my.webp": {
+   "f": "6039695ba857fc9e.bin",
+   "t": "image/webp"
+  },
+  "billetes/my_oculto.webp": {
+   "f": "c92e410e3dd7deb0.bin",
+   "t": "image/webp"
+  },
+  "billetes/mz.webp": {
+   "f": "b842c49de071e497.bin",
+   "t": "image/webp"
+  },
+  "billetes/mz_oculto.webp": {
+   "f": "5d3f98abfe6e2b34.bin",
+   "t": "image/webp"
+  },
+  "billetes/ng.webp": {
+   "f": "1ca21331c6967c7a.bin",
+   "t": "image/webp"
+  },
+  "billetes/ng_oculto.webp": {
+   "f": "aa0b9822862e9327.bin",
+   "t": "image/webp"
+  },
+  "billetes/np.webp": {
+   "f": "b41f5e5428a3a554.bin",
+   "t": "image/webp"
+  },
+  "billetes/np_2.webp": {
+   "f": "824d7f29f606fa3e.bin",
+   "t": "image/webp"
+  },
+  "billetes/pg.webp": {
+   "f": "c7ad85e14c54f508.bin",
+   "t": "image/webp"
+  },
+  "billetes/pg_2.webp": {
+   "f": "ee624b9181b87375.bin",
+   "t": "image/webp"
+  },
+  "billetes/pg_3.webp": {
+   "f": "d82053f20c5cfeba.bin",
+   "t": "image/webp"
+  },
+  "billetes/pg_oculto.webp": {
+   "f": "094f063ffc8ddee0.bin",
+   "t": "image/webp"
+  },
+  "billetes/ph.webp": {
+   "f": "ad8daefd4be58070.bin",
+   "t": "image/webp"
+  },
+  "billetes/ph_2.webp": {
+   "f": "2763485a797c5453.bin",
+   "t": "image/webp"
+  },
+  "billetes/ph_oculto.webp": {
+   "f": "509d145ff21ac220.bin",
+   "t": "image/webp"
+  },
+  "billetes/qa.webp": {
+   "f": "248b84b713381b33.bin",
+   "t": "image/webp"
+  },
+  "billetes/qa_oculto.webp": {
+   "f": "9eb27eb0828dfb83.bin",
+   "t": "image/webp"
+  },
+  "billetes/ru.webp": {
+   "f": "71c61e8db096ae26.bin",
+   "t": "image/webp"
+  },
+  "billetes/sg.webp": {
+   "f": "b1f23410db6255af.bin",
+   "t": "image/webp"
+  },
+  "billetes/sg_oculto.webp": {
+   "f": "d1101ca09b37c848.bin",
+   "t": "image/webp"
+  },
+  "billetes/ss.webp": {
+   "f": "5b5dcc1aacc2a863.bin",
+   "t": "image/webp"
+  },
+  "billetes/ss_oculto.webp": {
+   "f": "cd1151194985a338.bin",
+   "t": "image/webp"
+  },
+  "billetes/tm.webp": {
+   "f": "ccb78ffff5041d80.bin",
+   "t": "image/webp"
+  },
+  "billetes/tm_oculto.webp": {
+   "f": "b230448df7f7b7ac.bin",
+   "t": "image/webp"
+  },
+  "billetes/tr.webp": {
+   "f": "294661ba9189e2a8.bin",
+   "t": "image/webp"
+  },
+  "billetes/tr_oculto.webp": {
+   "f": "5b516a1ed1c8fc22.bin",
+   "t": "image/webp"
+  },
+  "billetes/ug.webp": {
+   "f": "a8c7b009594900c3.bin",
+   "t": "image/webp"
+  },
+  "billetes/ug_oculto.webp": {
+   "f": "64ce7dc16aea5223.bin",
+   "t": "image/webp"
+  },
+  "billetes/vn.webp": {
+   "f": "fc63e5d55cf2250d.bin",
+   "t": "image/webp"
+  },
+  "billetes/vn_2.webp": {
+   "f": "9b319ca6fa4c87ce.bin",
+   "t": "image/webp"
+  },
+  "billetes/vn_oculto.webp": {
+   "f": "13485f37e75d622b.bin",
+   "t": "image/webp"
+  },
+  "billetes/zm.webp": {
+   "f": "3ffc6b7c3565b2b9.bin",
+   "t": "image/webp"
+  },
+  "billetes/zm_2.webp": {
+   "f": "0f97c437d8b2a02f.bin",
+   "t": "image/webp"
+  },
+  "billetes/zm_oculto.webp": {
+   "f": "a9401899822d3a10.bin",
+   "t": "image/webp"
+  }
+ }
+}

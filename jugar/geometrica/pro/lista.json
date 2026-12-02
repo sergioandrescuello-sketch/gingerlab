@@ -1,0 +1,25 @@
+{
+ "version": 1796180983781,
+ "archivos": {
+  "js/fam-polygons.js": {
+   "f": "8bb81620f5c424a8.bin",
+   "t": "text/javascript; charset=utf-8"
+  },
+  "js/fam-areas.js": {
+   "f": "e0fc9e5c3634881d.bin",
+   "t": "text/javascript; charset=utf-8"
+  },
+  "js/fam-pyth.js": {
+   "f": "9fb7e9a100576640.bin",
+   "t": "text/javascript; charset=utf-8"
+  },
+  "js/fam-circles.js": {
+   "f": "7be3f8d2814dc754.bin",
+   "t": "text/javascript; charset=utf-8"
+  },
+  "js/theorems.js": {
+   "f": "5a1e32d18a964064.bin",
+   "t": "text/javascript; charset=utf-8"
+  }
+ }
+}

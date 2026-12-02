@@ -1,49 +1,39 @@
 /* =========================================================
-   GeoMétrica · versión web gratis (solo para gingerlab.cl)
-   La página web juega siempre en modo gratis: no hay compra simulada,
-   no se puede activar el modo completo y no trae el contenido de pago.
-   La versión completa estará en la app para Android.
+   GeoMétrica · versión web (solo para gingerlab.cl)
+   En la web no hay compras de Google Play. Se juega gratis y la versión
+   completa se desbloquea con un código que se compra en la página
+   (ver ../../comun/pago.js). Sin código, el contenido de pago no se
+   descarga: viene cifrado en pro/ y solo lo abre un código válido.
    ========================================================= */
 (function () {
   "use strict";
   const NS = globalThis.GX;
-  const { $ } = NS;
-  const FULL = "GeoMétrica Completo";
+  const PAGO = globalThis.GGPAGO;
+  const COMPLETO = !!(PAGO && PAGO.activo());
 
-  NS.WEB_FREE = true;
-  NS.isPremium = () => false;
+  NS.WEB_FREE = !COMPLETO;
+  NS.isPremium = () => COMPLETO;
   NS.setPremium = () => {};
-  if (NS.state) NS.state.premium = false;
+  if (NS.state) NS.state.premium = COMPLETO;
   NS.billing.isPreview = () => false;
   NS.billing.available = () => false;
   NS.billing.init = async () => {};
-  NS.billing.restore = async () => false;
+  NS.billing.restore = async () => COMPLETO;
   NS.billing.buy = async () => ({ ok: false, error: "web" });
 
-  // Los mundos de pago no vienen en la web: se muestran con candado (no como «Pronto»)
-  if (NS.worldReady) { const ready = NS.worldReady; NS.worldReady = (w) => (NS.worldById[w] && !NS.worldById[w].free) || ready(w); }
+  // Sin la versión completa, los mundos de pago se muestran con candado (no como «Pronto»)
+  if (!COMPLETO && NS.worldReady) { const ready = NS.worldReady; NS.worldReady = (w) => (NS.worldById[w] && !NS.worldById[w].free) || ready(w); }
 
-  const info = (ico, title, sub) => {
-    const el = NS.sheet.open(`
-      <div class="shop-head"><div class="shop-ico">${ico}</div><div class="shop-title">${title}</div>
-      <div class="shop-sub">${sub}</div></div>
-      <div class="priv">
-        <p>Aquí juegas la <b>versión gratis</b> en el navegador.</p>
-        <p><b>${FULL}</b> estará en la app para Android, muy pronto en Google Play. Es un solo pago opcional, sin anuncios ni suscripciones.</p>
-      </div>
-      <div class="sheet-actions" style="flex-direction:column">
-        <a class="btn gold block" href="../../index.html#juegos" target="_top" style="text-decoration:none;text-align:center">Ver Gin/Ger Lab</a>
-        <button class="btn ghost block" data-close>Seguir jugando</button>
-      </div>`, { dismissable: true });
-    $("[data-close]", el).onclick = () => { NS.sfx("tap"); NS.sheet.close(); };
-  };
-
-  NS.openPaywall = () => info("🌟", FULL, "Más mundos y más retos");
+  NS.openPaywall = () => { if (!COMPLETO && PAGO) PAGO.oferta(NS); };
   if (NS.openWorldLock) NS.openWorldLock = (w) => {
+    if (COMPLETO || !PAGO) return;
     const W = NS.worldById && NS.worldById[w];
-    info(W ? W.emoji : "🔒", W ? NS.esc(W.name) : "Mundo de la versión completa", `Este mundo es parte de ${FULL}`);
+    PAGO.oferta(NS, W ? { emoji: W.emoji, titulo: NS.esc(W.name), sub: `Este mundo es parte de ${PAGO.NOMBRE} Completo` } : {});
   };
-  NS.restorePurchase = () => NS.toast({ icon: "🌐", title: "Versión web", sub: "Las compras se hacen en la app para Android", ms: 2600 });
+  NS.restorePurchase = () => {
+    if (COMPLETO) return NS.toast({ icon: "🌟", title: "Versión completa activa", sub: "En este navegador ya está todo desbloqueado", ms: 2600 });
+    if (PAGO) PAGO.pedirCodigo(NS);
+  };
 })();
 
 /* Pestaña «Inicio» en la barra de abajo para volver a gingerlab.cl (solo en la web) */
