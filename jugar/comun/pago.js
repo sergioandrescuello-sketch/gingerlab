@@ -13,8 +13,10 @@
 
   /* ---------- Lo que sergio puede cambiar ---------- */
   const CONFIG = {
-    precio: "$1.990",
-    moneda: "pesos chilenos",
+    precio: "US$2",
+    moneda: "",
+    // Aviso bajo el precio en el paso de pago (Mercado Pago Chile cobra en pesos)
+    cambio: "Mercado Pago cobra el equivalente en pesos chilenos.",
     correo: "gingerlaboratorios@gmail.com",
     terminos: "../../terminos-compra.html",
     // Links de pago de Mercado Pago (uno por juego). Vacío = el botón de pago aún no aparece.
@@ -205,7 +207,7 @@
       el.scrollTop = 0;
       el.innerHTML = `<div class="sheet-grab"></div>
         <div class="shop-head"><div class="shop-ico">💳</div><div class="shop-title">${NOMBRE} Completo</div>
-        <div class="shop-sub"><span class="gl-price">${CONFIG.precio}</span> ${CONFIG.moneda} · pago único</div></div>
+        <div class="shop-sub"><span class="gl-price">${CONFIG.precio}</span> ${CONFIG.moneda} · pago único${CONFIG.cambio ? `<br><small>${CONFIG.cambio}</small>` : ""}</div></div>
         <ol class="gl-steps">
           <li>Paga con <b>Mercado Pago</b> (tarjeta, débito o saldo). Se abre en otra pestaña.</li>
           <li>Te enviamos tu <b>código</b> al correo que uses al pagar, normalmente el mismo día.</li>
