@@ -13,18 +13,15 @@
 
   /* ---------- Lo que sergio puede cambiar ---------- */
   const CONFIG = {
-    precio: "$1.990",
-    moneda: "pesos chilenos",
+    precio: "US$2",
+    moneda: "",
+    // Aviso bajo el precio en el paso de pago (Mercado Pago Chile cobra en pesos)
+    cambio: "Mercado Pago cobra el equivalente en pesos chilenos.",
     correo: "gingerlaboratorios@gmail.com",
     terminos: "../../terminos-compra.html",
-    // Links de pago de Mercado Pago (uno por juego). Vacío = el botón de pago aún no aparece.
-    links: {
-      biomaster: "",
-      geomaster: "",
-      geometrica: "",
-      quimimaster: "",
-      calcumaster: "",
-    },
+    // Dirección del servicio de pago automático (Cloudflare Worker, carpeta servicio-pago/ del repositorio).
+    // Vacío = el botón de pago aún no aparece.
+    servicio: "",
     // Números de serie anulados (por ejemplo, un código que se publicó en internet). Ej.: "BIO-7K2M"
     anulados: [],
   };
@@ -201,18 +198,18 @@
       };
     };
     const pagar = () => {
-      const link = CONFIG.links[JUEGO];
+      const link = CONFIG.servicio ? `${CONFIG.servicio}/pagar?juego=${JUEGO}` : "";
       el.scrollTop = 0;
       el.innerHTML = `<div class="sheet-grab"></div>
         <div class="shop-head"><div class="shop-ico">💳</div><div class="shop-title">${NOMBRE} Completo</div>
-        <div class="shop-sub"><span class="gl-price">${CONFIG.precio}</span> ${CONFIG.moneda} · pago único</div></div>
+        <div class="shop-sub"><span class="gl-price">${CONFIG.precio}</span> ${CONFIG.moneda} · pago único${CONFIG.cambio ? `<br><small>${CONFIG.cambio}</small>` : ""}</div></div>
         <ol class="gl-steps">
-          <li>Paga con <b>Mercado Pago</b> (tarjeta, débito o saldo). Se abre en otra pestaña.</li>
-          <li>Te enviamos tu <b>código</b> al correo que uses al pagar, normalmente el mismo día.</li>
-          <li>Vuelve aquí, toca <b>«Ya tengo un código»</b> y escríbelo.</li>
+          <li>Paga con <b>Mercado Pago</b> (tarjeta de crédito o débito, o saldo).</li>
+          <li>Al terminar, vuelves aquí solo y <b>el juego se desbloquea al instante</b>.</li>
+          <li>Te mostramos tu <b>código</b>: guárdalo para usarlo en otros equipos de tu familia.</li>
         </ol>
         <div class="sheet-actions" style="flex-direction:column">
-          ${link ? `<a class="btn gold block" href="${esc(link)}" target="_blank" rel="noopener" data-ir style="text-decoration:none;text-align:center">Pagar ${CONFIG.precio} con Mercado Pago</a>`
+          ${link ? `<a class="btn gold block" href="${esc(link)}" data-ir style="text-decoration:none;text-align:center">Pagar ${CONFIG.precio} con Mercado Pago</a>`
                  : `<div class="gl-msg">El pago en línea estará disponible muy pronto. Mientras, escríbenos a ${CONFIG.correo}.</div>`}
           <button class="btn block" data-codigo>Ya tengo un código</button>
           <button class="btn ghost block" data-no>Volver</button>
@@ -261,5 +258,61 @@
     return el;
   }
 
-  globalThis.GGPAGO = { JUEGO, NOMBRE, CONFIG, activo: () => ACTIVO, codigo: () => codigo, cargarPro, verificar, oferta, pedirCodigo };
+
+  // Vuelta desde Mercado Pago: pide el código al servicio, lo activa y lo muestra
+  async function alVolver(NS) {
+    const q = new URLSearchParams(location.search);
+    let id = q.get("payment_id") || q.get("collection_id");
+    if (id === "null") id = "";
+    const estado = q.get("status") || q.get("collection_status");
+    if (!id && !estado) return;
+    const limpia = location.pathname;
+    history.replaceState(null, "", limpia);
+    if (ACTIVO) return;
+    estilos();
+    const tap = () => NS.sfx && NS.sfx("tap");
+    const hoja = (ico, titulo, texto, botones) => {
+      const el = NS.sheet.open(`<div class="shop-head"><div class="shop-ico">${ico}</div><div class="shop-title">${titulo}</div>
+        <div class="shop-sub">${texto}</div></div><div class="sheet-actions" style="flex-direction:column">${botones}</div>`, { dismissable: false });
+      return el;
+    };
+    if (!id || estado === "null" || estado === "rejected" || estado === "failure") {
+      const el = hoja("😕", "El pago no se completó", "No se cobró nada. Puedes intentarlo otra vez cuando quieras.", `<button class="btn ghost block" data-x>Cerrar</button>`);
+      el.querySelector("[data-x]").onclick = () => { tap(); NS.sheet.close(); };
+      return;
+    }
+    const el = hoja("⏳", "Confirmando tu pago…", "Esto toma unos segundos.", "");
+    let r = null;
+    for (let i = 0; i < 6; i++) {
+      try {
+        const res = await fetch(`${CONFIG.servicio}/codigo?juego=${JUEGO}&payment_id=${encodeURIComponent(id)}`);
+        r = await res.json();
+        if (r.codigo || (r.error && r.error !== "no_aprobado" && r.error !== "no_encontrado")) break;
+      } catch (e) {}
+      await new Promise((ok) => setTimeout(ok, 2500 + i * 1500));
+    }
+    if (r && r.codigo) {
+      const v = await verificar(r.codigo);
+      if (v.ok) {
+        await activar(v.codigo).catch(() => {});
+        el.innerHTML = `<div class="sheet-grab"></div><div class="shop-head"><div class="shop-ico">🌟</div><div class="shop-title">¡Gracias! ${NOMBRE} Completo ya es tuyo</div>
+          <div class="shop-sub">Guarda este código para activarlo en otros equipos de tu familia:</div></div>
+          <input class="gl-code" readonly value="${esc(v.codigo)}" aria-label="Tu código" onclick="this.select()">
+          <div class="sheet-actions" style="flex-direction:column">
+            <button class="btn block" data-copiar>Copiar código</button>
+            <button class="btn gold block" data-ir>¡A jugar!</button></div>`;
+        el.querySelector("[data-copiar]").onclick = () => { tap(); try { navigator.clipboard.writeText(v.codigo); NS.toast && NS.toast({ icon: "📋", title: "Código copiado", ms: 1600 }); } catch (e) {} };
+        el.querySelector("[data-ir]").onclick = () => { tap(); location.reload(); };
+        return;
+      }
+    }
+    const pendiente = r && r.error === "no_aprobado";
+    el.innerHTML = `<div class="sheet-grab"></div><div class="shop-head"><div class="shop-ico">${pendiente ? "🕓" : "😕"}</div>
+      <div class="shop-title">${pendiente ? "Tu pago está pendiente" : "No pudimos confirmar tu pago"}</div>
+      <div class="shop-sub">${pendiente ? "Cuando Mercado Pago lo apruebe, vuelve a abrir el enlace del correo de Mercado Pago o escríbenos." : "Si se te cobró, no te preocupes:"} Escríbenos a <b>${CONFIG.correo}</b> con el número de operación <b>${esc(id)}</b> y te enviamos tu código.</div></div>
+      <div class="sheet-actions"><button class="btn ghost block" data-x>Cerrar</button></div>`;
+    el.querySelector("[data-x]").onclick = () => { tap(); NS.sheet.close(); };
+  }
+
+  globalThis.GGPAGO = { JUEGO, NOMBRE, CONFIG, activo: () => ACTIVO, codigo: () => codigo, cargarPro, verificar, oferta, pedirCodigo, alVolver };
 })();
