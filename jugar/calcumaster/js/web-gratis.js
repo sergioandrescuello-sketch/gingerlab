@@ -34,6 +34,7 @@
     if (COMPLETO) return NS.toast({ icon: "🌟", title: "Versión completa activa", sub: "En este navegador ya está todo desbloqueado", ms: 2600 });
     if (PAGO) PAGO.pedirCodigo(NS);
   };
+  if (PAGO) setTimeout(() => PAGO.alVolver(NS), 600);
 })();
 
 /* Pestaña «Inicio» en la barra de abajo para volver a gingerlab.cl (solo en la web) */
