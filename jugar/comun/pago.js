@@ -21,7 +21,7 @@
     terminos: "../../terminos-compra.html",
     // Dirección del servicio de pago automático (Cloudflare Worker, carpeta servicio-pago/ del repositorio).
     // Vacío = el botón de pago aún no aparece.
-    servicio: "",
+    servicio: "https://still-rain-5704.sergio-andres-cuello.workers.dev",
     // Números de serie anulados (por ejemplo, un código que se publicó en internet). Ej.: "BIO-7K2M"
     anulados: [],
   };
