@@ -15,8 +15,8 @@
   const CONFIG = {
     precio: "US$2",
     moneda: "",
-    // Aviso bajo el precio en el paso de pago (Mercado Pago Chile cobra en pesos)
-    cambio: "Mercado Pago cobra el equivalente en pesos chilenos.",
+    // Aviso bajo el precio en el paso de pago
+    cambio: "Pago seguro · desbloqueo al instante",
     correo: "gingerlaboratorios@gmail.com",
     terminos: "../../terminos-compra.html",
     // Dirección del servicio de pago automático (Cloudflare Worker, carpeta servicio-pago/ del repositorio).
@@ -127,7 +127,9 @@
     .gl-fine{font-size:.86em;opacity:.8;text-align:center;margin:8px 0 0;line-height:1.4}
     .gl-fine a{color:inherit}
     .gl-msg{min-height:1.3em;text-align:center;font-weight:700;color:#c62828;margin:4px 0}
-    .gl-ok{color:#1b7f3b}`;
+    .gl-ok{color:#1b7f3b}
+    .gl-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:2px 0 4px}
+    .gl-cards span{font:800 11px/1 system-ui,sans-serif;letter-spacing:.03em;padding:6px 8px;border-radius:6px;border:1.5px solid rgba(0,0,0,.18);background:#fff;color:#1d2433}`;
   function estilos() {
     if (document.getElementById("gl-pago-css")) return;
     const s = document.createElement("style"); s.id = "gl-pago-css"; s.textContent = css; document.head.appendChild(s);
@@ -204,17 +206,18 @@
         <div class="shop-head"><div class="shop-ico">💳</div><div class="shop-title">${NOMBRE} Completo</div>
         <div class="shop-sub"><span class="gl-price">${CONFIG.precio}</span> ${CONFIG.moneda} · pago único${CONFIG.cambio ? `<br><small>${CONFIG.cambio}</small>` : ""}</div></div>
         <ol class="gl-steps">
-          <li>Paga con <b>Mercado Pago</b> (tarjeta de crédito o débito, o saldo).</li>
-          <li>Al terminar, vuelves aquí solo y <b>el juego se desbloquea al instante</b>.</li>
-          <li>Te mostramos tu <b>código</b>: guárdalo para usarlo en otros equipos de tu familia.</li>
+          <li>Paga de forma segura con <b>tarjeta de crédito o débito</b>.</li>
+          <li>Vuelves aquí y <b>el juego se desbloquea al instante</b>.</li>
+          <li>Recibes tu <b>código</b> para usarlo también en los otros equipos de tu familia.</li>
         </ol>
         <div class="sheet-actions" style="flex-direction:column">
-          ${link ? `<a class="btn gold block" href="${esc(link)}" data-ir style="text-decoration:none;text-align:center">Pagar ${CONFIG.precio} con Mercado Pago</a>`
+          ${link ? `<a class="btn gold block" href="${esc(link)}" data-ir style="text-decoration:none;text-align:center">🔒 Pagar ${CONFIG.precio} con tarjeta</a>`
                  : `<div class="gl-msg">El pago en línea estará disponible muy pronto. Mientras, escríbenos a ${CONFIG.correo}.</div>`}
+          <div class="gl-cards" aria-label="Tarjetas aceptadas"><span>VISA</span><span>Mastercard</span><span>American Express</span><span>Débito</span></div>
           <button class="btn block" data-codigo>Ya tengo un código</button>
           <button class="btn ghost block" data-no>Volver</button>
         </div>
-        <p class="gl-fine">El pago lo procesa Mercado Pago: Gin/Ger Lab no ve los datos de tu tarjeta. El código sirve para ${NOMBRE} en los navegadores de tu familia.
+        <p class="gl-fine">🔒 Pago protegido por Mercado Pago, la plataforma de pagos más usada de Latinoamérica. Gin/Ger Lab nunca ve los datos de tu tarjeta.
           <a href="${CONFIG.terminos}" target="_blank" rel="noopener">Términos de compra</a> · <a href="../../privacidad.html#web" target="_blank" rel="noopener">Privacidad</a></p>`;
       el.querySelector("[data-no]").onclick = () => { tap(); inicio(); };
       el.querySelector("[data-codigo]").onclick = () => { tap(); pedirCodigo(NS, el); };
@@ -309,7 +312,7 @@
     const pendiente = r && r.error === "no_aprobado";
     el.innerHTML = `<div class="sheet-grab"></div><div class="shop-head"><div class="shop-ico">${pendiente ? "🕓" : "😕"}</div>
       <div class="shop-title">${pendiente ? "Tu pago está pendiente" : "No pudimos confirmar tu pago"}</div>
-      <div class="shop-sub">${pendiente ? "Cuando Mercado Pago lo apruebe, vuelve a abrir el enlace del correo de Mercado Pago o escríbenos." : "Si se te cobró, no te preocupes:"} Escríbenos a <b>${CONFIG.correo}</b> con el número de operación <b>${esc(id)}</b> y te enviamos tu código.</div></div>
+      <div class="shop-sub">${pendiente ? "Algunos pagos tardan unos minutos en confirmarse." : "Puede ser un problema de conexión."} Escríbenos a <b>${CONFIG.correo}</b> con el número de operación <b>${esc(id)}</b> y te enviamos tu código.</div></div>
       <div class="sheet-actions"><button class="btn ghost block" data-x>Cerrar</button></div>`;
     el.querySelector("[data-x]").onclick = () => { tap(); NS.sheet.close(); };
   }
