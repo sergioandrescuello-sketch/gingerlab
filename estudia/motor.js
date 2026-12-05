@@ -150,7 +150,7 @@
   function cursoReady(c) { if (!c.asig) return 0; var t = 0; for (var a in c.asig) t += readyCount(c, a); return t; }
 
   function home() {
-    setBack("../"); colors(null); document.title = "Estudia jugando · Gin/Ger Lab";
+    setBack("../"); colors(null); document.title = "Estudia jugando: juegos por curso de 1° a 8° básico · Gin/Ger Lab";
     var basica = EJ.CURSOS.filter(function (c) { return c.nivel === "basica"; }), media = EJ.CURSOS.filter(function (c) { return c.nivel === "media"; });
     function cards(list) {
       return list.map(function (c) {

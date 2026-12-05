@@ -500,7 +500,7 @@
     const L = GM.LEVELS[GM.state.level || "easy"];
     const row = (key, ico, txt, small) => `<button class="set-row" data-set="${key}"><span class="sico">${ico}</span><span class="stxt">${txt}${small ? `<small>${small}</small>` : ""}</span><span class="switch ${s[key] ? "on" : ""}"></span></button>`;
     const prem = GM.isPremium();
-    $("#settings-wrap").innerHTML = `<h1 class="screen-title">⚙️ Ajustes</h1>
+    $("#settings-wrap").innerHTML = `<h2 class="screen-title">⚙️ Ajustes</h2>
       <div class="set-group">
         <button class="set-row ${prem ? "" : "set-prem"}" data-act="premium"><span class="sico">🌍</span><span class="stxt">GeoMaster Completo<small>${prem ? "✅ Activo · ¡gracias por apoyar el juego!" : "Todos los países del mundo · pago único · sin anuncios"}</small></span>${prem ? "" : `<span class="set-go">Ver ›</span>`}</button>
         ${prem && GM.billing.isPreview() ? `<button class="set-row" data-act="unprem"><span class="sico">🧪</span><span class="stxt">Solo vista previa<small>Volver a la versión gratis para probarla</small></span></button>` : ""}
