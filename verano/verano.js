@@ -28,7 +28,7 @@
 
   /* ---------- portada ---------- */
   function portada() {
-    setBack(null); document.title = "Escuela de verano · Gin/Ger Lab";
+    setBack(null); document.title = "Escuela de verano: repaso de vacaciones de 1° a 8° básico · Gin/Ger Lab";
     var pasos = EV.PASOS.map(function (p) {
       var hechos = progreso(p.de);
       return '<a class="card paso" href="#/p/' + p.de + '"><span class="salto"><b>' + NUM[p.de] + '</b><i>→</i><b>' + NUM[p.a] + "</b></span>" +

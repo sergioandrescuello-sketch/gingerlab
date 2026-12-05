@@ -53,7 +53,7 @@
       const stars = b ? `${"★".repeat(b.stars)}${"☆".repeat(3 - b.stars)}` : "☆☆☆";
       return `<div class="rec-row" style="--gc:${G.c}"><span class="rec-dot"></span><span class="rec-name">${esc(G.name)}</span><span class="rec-stars">${stars}</span><b class="rec-val">${esc(val)}</b></div>`;
     }).join("");
-    $("#records-wrap").innerHTML = `<h1 class="screen-title">Récords</h1>
+    $("#records-wrap").innerHTML = `<h2 class="screen-title">Récords</h2>
       <div class="totals">
         <div><b>${GX.fmtPts(st.stats.points)}</b><span>puntos en total</span></div>
         <div><b>${st.stats.games}</b><span>partidas</span></div>
@@ -87,7 +87,7 @@
     const s = GX.state.settings;
     const prem = GX.isPremium();
     const row = (key, ico, txt, small) => `<button class="set-row" data-set="${key}"><span class="sico">${ico}</span><span class="stxt">${txt}${small ? `<small>${small}</small>` : ""}</span><span class="switch ${s[key] ? "on" : ""}"></span></button>`;
-    $("#settings-wrap").innerHTML = `<h1 class="screen-title">Ajustes</h1>
+    $("#settings-wrap").innerHTML = `<h2 class="screen-title">Ajustes</h2>
       <div class="set-group">
         <button class="set-row ${prem ? "" : "set-prem"}" data-act="premium"><span class="sico">🌟</span><span class="stxt">CalcuMaster Completo<small>${prem ? "Activo · gracias por apoyar el juego" : "Todos los juegos y La Escalera sin límite · pago único"}</small></span>${prem ? "" : `<span class="set-go">Ver ›</span>`}</button>
         ${prem && GX.billing.isPreview() ? `<button class="set-row" data-act="unprem"><span class="sico">🧪</span><span class="stxt">Solo vista previa<small>Volver a la versión gratis para probarla</small></span></button>` : ""}
