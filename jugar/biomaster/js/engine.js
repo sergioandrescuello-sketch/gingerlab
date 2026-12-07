@@ -138,7 +138,7 @@
   // Desafío del día: 10 retos iguales para todos (por fecha y nivel), de los mundos abiertos
   GX.buildDaily = ({ lv, date, premium = false, adult = false, n = 10 } = {}) => {
     const r = GX.rng("daily|" + date + "|" + lv);
-    const worlds = GX.WORLDS.filter((x) => (premium || x.free) && (!x.adult || (adult && lv >= 3))).map((x) => x.id);
+    const worlds = GX.WORLDS.filter((x) => (premium || GX.freeAt(x.id, GX.nearLevel(x.id, lv))) && (!x.adult || (adult && lv >= 3))).map((x) => x.id);
     const out = [], keys = new Set(), usedF = new Set();
     let i = 0, guard = 0;
     while (out.length < n && guard++ < n * 40) {

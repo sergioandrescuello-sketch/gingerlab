@@ -79,52 +79,6 @@
     },
   });
 
-  /* ---------- Sistema reproductor femenino (esquema) ---------- */
-  const pelvis = (o) => (o.only ? "" : `<path d="M58 66 Q150 26 242 66 Q266 88 252 150 Q238 214 198 252 L150 284 L102 252 Q62 214 48 150 Q34 88 58 66Z" fill="#eef7f9" stroke="#cfe3e7" stroke-width="5" stroke-linejoin="round"/>`);
-  GX.defScene("reproductor-f", {
-    title: "Sistema reproductor femenino (esquema)",
-    vb: [0, 0, 300, 300], lf: 12,
-    parts: {
-      ovarios: { name: "Ovarios", box: [231, 112, 38, 32], pt: [248, 128], lab: [250, 84] },
-      trompas: { name: "Trompas de Falopio", box: [58, 94, 74, 28], pt: [94, 104], lab: [98, 44] },
-      utero: { name: "Útero", box: [110, 96, 80, 76], lab: [250, 196] },
-      vagina: { name: "Vagina", box: [140, 170, 20, 68], lab: [244, 258] },
-    },
-    draw(o, P) {
-      const ovary = (cx) => `<ellipse cx="${cx}" cy="128" rx="17" ry="13" fill="#f7c46a" stroke="#c08a1e" stroke-width="3"/><circle cx="${cx - 5}" cy="124" r="3.6" fill="#fff2c8" stroke="#c08a1e" stroke-width="1.2"/><circle cx="${cx + 6}" cy="132" r="3" fill="#fff2c8" stroke="#c08a1e" stroke-width="1.2"/>`;
-      const tL = "M124 112 C100 98 82 96 66 112";
-      const fimL = "M66 112 l-8 -8 M66 112 l-10 0 M66 112 l-8 8";
-      const fimR = "M234 112 l8 -8 M234 112 l10 0 M234 112 l8 8";
-      const tubes = tube(tL, 6, "#f4a7bd", "#b9506a") + tube(mirror(tL), 6, "#f4a7bd", "#b9506a") +
-        `<path d="${fimL} ${fimR}" fill="none" stroke="#b9506a" stroke-width="2.6" stroke-linecap="round"/>`;
-      const uterus = `<path d="M122 108 Q150 94 178 108 Q190 134 168 168 L132 168 Q110 134 122 108Z" fill="#f2a2b8" stroke="#b9506a" stroke-width="3" stroke-linejoin="round"/><path d="M138 120 Q150 114 162 120 L153 152 Q150 156 147 152Z" fill="#fbd3df"/>`;
-      const vag = tube("M150 168 L150 238", 18, "#e98aa5", "#b9506a") + `<path d="M142 188 h16 M142 204 h16 M142 220 h16" stroke="#c46483" stroke-width="2" stroke-linecap="round"/>`;
-      return pelvis(o) + P("vagina", vag) + P("trompas", tubes, hit(18, tL, mirror(tL))) + P("utero", uterus) + P("ovarios", ovary(52) + ovary(248));
-    },
-  });
-
-  /* ---------- Sistema reproductor masculino (esquema) ---------- */
-  GX.defScene("reproductor-m", {
-    title: "Sistema reproductor masculino (esquema)",
-    vb: [0, 0, 300, 300], lf: 12,
-    parts: {
-      testiculos: { name: "Testículos", box: [96, 214, 108, 68], pt: [124, 252], lab: [52, 282] },
-      deferente: { name: "Conducto deferente", box: [92, 104, 40, 134], pt: [97, 168], lab: [92, 42] },
-      prostata: { name: "Próstata", box: [128, 112, 44, 30], lab: [250, 118] },
-      pene: { name: "Pene", box: [138, 140, 24, 78], lab: [252, 190] },
-    },
-    draw(o, P) {
-      const dL = "M118 240 C90 218 90 150 114 116 C126 100 142 108 144 124";
-      const duct = tube(dL, 5, "#f2c36b", "#9a6b2a") + tube(mirror(dL), 5, "#f2c36b", "#9a6b2a");
-      const bladder = o.only ? "" : `<ellipse cx="150" cy="86" rx="26" ry="19" fill="#fdf0c2" stroke="#d9c27a" stroke-width="3"/>`;
-      const prost = `<ellipse cx="150" cy="128" rx="21" ry="14" fill="#d9a35b" stroke="#9a6b2a" stroke-width="3"/><path d="M138 126 Q150 120 162 126" fill="none" stroke="#f0cf9a" stroke-width="2.4" stroke-linecap="round"/>`;
-      const testes = `<ellipse cx="150" cy="252" rx="54" ry="32" fill="#f3d3bf" stroke="#c48b66" stroke-width="3"/><ellipse cx="124" cy="254" rx="16" ry="21" fill="#e6a98a" stroke="#b07a58" stroke-width="3"/><ellipse cx="176" cy="254" rx="16" ry="21" fill="#e6a98a" stroke="#b07a58" stroke-width="3"/>
-        <path d="M118 246 Q124 240 130 246 M170 246 Q176 240 182 246" fill="none" stroke="#f7cdb4" stroke-width="2.2" stroke-linecap="round"/>`;
-      const pen = `<rect x="139" y="140" width="22" height="70" rx="10" fill="#f0c3a0" stroke="#c48b66" stroke-width="3"/><ellipse cx="150" cy="212" rx="13" ry="9" fill="#e9a98a" stroke="#c48b66" stroke-width="3"/><path d="M150 144 L150 206" stroke="#c48b66" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5"/>`;
-      return pelvis(o) + bladder + P("deferente", duct, hit(14, dL, mirror(dL))) + P("prostata", prost) + P("testiculos", testes) + P("pene", pen);
-    },
-  });
-
   /* ---------- Células ---------- */
   const mito = (x, y, rot) => `<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="22" ry="11" fill="#f7b27a" stroke="#c0643a" stroke-width="3"/><path d="M${x - 14} ${y} q4 -8 8 0 t8 0 t8 0 t6 0" fill="none" stroke="#c0643a" stroke-width="2" stroke-linecap="round"/></g>`;
   const ribos = (pts, col) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${col}"/>`).join("");

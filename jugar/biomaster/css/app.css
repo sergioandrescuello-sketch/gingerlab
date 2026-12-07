@@ -141,7 +141,7 @@ canvas { display: block; }
 @keyframes tile-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
 .tile:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--cd), 0 6px 14px rgba(0, 0, 0, 0.3); }
 .tile::before { content: ""; position: absolute; width: 140px; height: 140px; border-radius: 50%; right: -46px; top: -56px; background: rgba(255, 255, 255, 0.17); }
-.tile-art { position: absolute; top: 8px; right: 8px; width: 66px; height: 48px; pointer-events: none; }
+.tile-art { position: absolute; top: 6px; right: 6px; width: 82px; height: 64px; pointer-events: none; }
 .tile.long { min-height: 162px; } /* títulos de tres líneas: más alto para que no toquen el dibujo */
 .tile-art svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.18)); }
 .tile-title { position: relative; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.1; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
@@ -571,7 +571,7 @@ html.big .nb-grid { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr))
   .bubble { font-size: 1.1rem; }
   .tile { min-height: 136px; }
   .tile.long { min-height: 156px; }
-  .tile-art { width: 60px; height: 44px; }
+  .tile-art { width: 70px; height: 56px; }
   .res-mascot { width: 110px; height: 104px; }
   .res-stars { font-size: 2.8rem; }
   .onb-mascot { width: 130px; height: 122px; }
@@ -595,3 +595,12 @@ html.big .nb-grid { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr))
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+/* ---------- v1.2: imagen de apoyo de las preguntas y sello «Gratis» ---------- */
+.hero-scene { width: 100%; height: 100%; }
+.hero-scene svg .part { pointer-events: none; }
+.hero-world { width: min(62%, 230px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--c1), var(--c2)); box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.12), 0 10px 24px rgba(0, 0, 0, 0.3);
+  animation: float 3.2s ease-in-out infinite; }
+.hero-world svg { width: 74%; height: auto; overflow: visible; filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.2)); }
+.tile-free { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; background: #fff; color: #17803d;
+  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }

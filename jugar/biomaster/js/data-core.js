@@ -12,7 +12,7 @@
   GX.LEVELS = {
     1: { id: 1, name: "Exploradores", courses: "1° y 2° básico", short: "1°–2°", emoji: "🌱", sub: "Sentidos, huesos y hábitos", bg: "#dff7e8", color: "#22a559" },
     2: { id: 2, name: "Investigadores", courses: "3° y 4° básico", short: "3°–4°", emoji: "🔍", sub: "Alimentos, huesos y nervios", bg: "#dcefff", color: "#2a8ee0" },
-    3: { id: 3, name: "Científicos", courses: "5° y 6° básico", short: "5°–6°", emoji: "🔬", sub: "Sistemas, microbios y pubertad", bg: "#efe2ff", color: "#8a4fe0" },
+    3: { id: 3, name: "Científicos", courses: "5° y 6° básico", short: "5°–6°", emoji: "🔬", sub: "Digestión, circulación y microbios", bg: "#efe2ff", color: "#8a4fe0" },
     4: { id: 4, name: "Expertos", courses: "7° y 8° básico", short: "7°–8°", emoji: "🎓", sub: "Defensas, células y salud", bg: "#ffe9d6", color: "#e0662a" },
   };
   GX.LEVEL_ORDER = [1, 2, 3, 4];
@@ -23,14 +23,17 @@
   GX.WORLDS = [
     { id: 1, key: "sentidos", name: "Sentidos y cerebro", emoji: "🧠", c1: "#ff9ecb", c2: "#e0529b", cd: "#a3306f", free: true, levels: [1, 2], desc: "Los cinco sentidos, el cerebro, la médula y los nervios." },
     { id: 2, key: "huesos", name: "Huesos y músculos", emoji: "🦴", c1: "#ffd36b", c2: "#f0a21c", cd: "#a96d08", free: true, levels: [1, 2], desc: "El esqueleto, los músculos, los tendones y las articulaciones." },
-    { id: 3, key: "digerir", name: "Comer y digerir", emoji: "🍎", c1: "#8be07a", c2: "#3fb44a", cd: "#247f30", free: false, levels: [1, 2, 3, 4], desc: "Alimentos, higiene, digestión y nutrientes." },
+    { id: 3, key: "digerir", name: "Comer y digerir", emoji: "🍎", c1: "#8be07a", c2: "#3fb44a", cd: "#247f30", free: false, freeLv: [3], levels: [1, 2, 3, 4], desc: "Alimentos, higiene, digestión y nutrientes." },
     { id: 4, key: "respirar", name: "Respirar, circular y eliminar", emoji: "❤️", c1: "#ff8a8a", c2: "#e5434f", cd: "#a52632", free: false, levels: [1, 3, 4], desc: "Corazón, pulmones, sangre y riñones." },
     { id: 5, key: "vida", name: "Vida saludable", emoji: "🏃", c1: "#6fd6ff", c2: "#2a9be0", cd: "#1b6aa8", free: false, levels: [1, 2, 3, 4], desc: "Hábitos, descanso, ejercicio y cuidado frente al tabaco, el alcohol y las drogas." },
-    { id: 6, key: "defensas", name: "Defensas y microbios", emoji: "🛡️", c1: "#b79bff", c2: "#7a52e0", cd: "#4d30a8", free: false, levels: [3, 4], desc: "Bacterias, virus, hongos, barreras defensivas y vacunas." },
-    { id: 7, key: "crecer", name: "Crecer y cambiar", emoji: "🌱", c1: "#ffb27a", c2: "#f26b3a", cd: "#b3431e", free: false, adult: true, levels: [3, 4], desc: "Pubertad, sistema reproductor y sexualidad, con lenguaje científico. Lo activa una persona adulta." },
+    { id: 6, key: "defensas", name: "Defensas y microbios", emoji: "🛡️", c1: "#b79bff", c2: "#7a52e0", cd: "#4d30a8", free: false, freeLv: [4], levels: [3, 4], desc: "Bacterias, virus, hongos, barreras defensivas y vacunas." },
     { id: 8, key: "celula", name: "De la célula al cuerpo", emoji: "🔬", c1: "#5eead4", c2: "#14a89a", cd: "#0b756b", free: false, levels: [3, 4], desc: "Células, tejidos, órganos y sistemas." },
   ];
   GX.worldById = Object.fromEntries(GX.WORLDS.map((w) => [w.id, w]));
+  // Qué es gratis (v1.2): «free» = gratis en todos los cursos · «freeLv» = gratis solo en esos niveles.
+  // Así cada curso de 1° a 8° tiene mundos gratis de su nivel: 1°–4° Sentidos y Huesos;
+  // 5°–6° además Comer y digerir; 7°–8° además Defensas y microbios.
+  GX.freeAt = (w, lv) => { const W = GX.worldById[w]; return !!W && (!!W.free || (W.freeLv || []).includes(lv)); };
   GX.hasLevel = (w, lv) => GX.worldById[w].levels.includes(lv);
   // el nivel más cercano disponible en un mundo (si no hay el del jugador: el más cercano hacia abajo, luego hacia arriba)
   GX.nearLevel = (w, lv) => {

@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#062a3a" />
-  <meta name="description" content="Aprende cómo funciona el cuerpo humano jugando: sentidos, huesos, digestión, respiración y defensas, de 1° a 8° básico. Gratis y sin anuncios." />
+  <meta name="description" content="Aprende cómo funciona el cuerpo humano jugando: sentidos, huesos, digestión, respiración y defensas, de 1° a 8° básico, con mundos gratis en cada curso y sin anuncios." />
   <title>BioMaster · Juego del cuerpo humano | Gin/Ger Lab</title>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "BioMaster", "description": "Aprende cómo funciona el cuerpo humano jugando: sentidos, huesos, digestión, respiración y defensas, de 1° a 8° básico. Gratis y sin anuncios.", "url": "https://www.gingerlab.cl/jugar/biomaster/", "image": "https://www.gingerlab.cl/biomaster-pantalla.jpg", "inLanguage": "es-CL", "genre": "Juego educativo", "about": "Ciencias Naturales: cuerpo humano", "gamePlatform": "Navegador web", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "publisher": {"@type": "Organization", "name": "Gin/Ger Lab", "url": "https://www.gingerlab.cl/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "BioMaster", "description": "Aprende cómo funciona el cuerpo humano jugando: sentidos, huesos, digestión, respiración y defensas, de 1° a 8° básico, con mundos gratis en cada curso y sin anuncios.", "url": "https://www.gingerlab.cl/jugar/biomaster/", "image": "https://www.gingerlab.cl/biomaster-pantalla.jpg", "inLanguage": "es-CL", "genre": "Juego educativo", "about": "Ciencias Naturales: cuerpo humano", "gamePlatform": "Navegador web", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "publisher": {"@type": "Organization", "name": "Gin/Ger Lab", "url": "https://www.gingerlab.cl/"}}</script>
   <link rel="canonical" href="https://www.gingerlab.cl/jugar/biomaster/">
   <meta property="og:title" content="BioMaster · Juego del cuerpo humano | Gin/Ger Lab">
-  <meta property="og:description" content="Aprende cómo funciona el cuerpo humano jugando: sentidos, huesos, digestión, respiración y defensas, de 1° a 8° básico. Gratis y sin anuncios.">
+  <meta property="og:description" content="Aprende cómo funciona el cuerpo humano jugando: sentidos, huesos, digestión, respiración y defensas, de 1° a 8° básico, con mundos gratis en cada curso y sin anuncios.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gin/Ger Lab">
   <meta property="og:url" content="https://www.gingerlab.cl/jugar/biomaster/">
@@ -160,7 +160,8 @@
   <script src="js/scenes-b.js"></script>
   <script src="js/scenes-c.js"></script>
   <script src="js/data-w12.js"></script>
-  <script>GGPAGO.cargarPro("js/data-w3.js js/data-w4.js js/data-w5.js js/data-w6.js js/data-w8.js")</script>
+  <!-- Con código: los mundos completos (cifrados en pro/). Sin código: solo lo gratis de cada curso (data-libre.js). -->
+  <script>if (GGPAGO.activo()) GGPAGO.cargarPro("js/data-w3.js js/data-w4.js js/data-w5.js js/data-w6.js js/data-w8.js"); else document.write('<script src="js/data-libre.js"><\/script>');</script>
   <script src="js/engine.js"></script>
   <script src="js/acts.js"></script>
   <script src="js/ui.js"></script>

@@ -11,15 +11,15 @@
   /* ---------- El cuerpo por dentro ---------- */
   GX.defScene("cuerpo", {
     title: "Órganos del cuerpo",
-    vb: [48, 0, 204, 304],
+    vb: [14, 0, 272, 306],
     parts: {
-      cerebro: { name: "Cerebro", box: [122, 24, 56, 46], lab: [78, 36] },
-      pulmones: { name: "Pulmones", box: [106, 124, 88, 78], pt: [126, 162], lab: [76, 150] },
-      corazon: { name: "Corazón", box: [143, 155, 34, 37], lab: [224, 168] },
-      higado: { name: "Hígado", box: [110, 196, 82, 36], lab: [76, 214] },
-      estomago: { name: "Estómago", box: [152, 198, 48, 42], lab: [222, 218] },
-      "intestino-grueso": { name: "Intestino grueso", box: [116, 232, 68, 56], lab: [222, 262] },
-      "intestino-delgado": { name: "Intestino delgado", box: [128, 246, 44, 36], lab: [76, 278] },
+      cerebro: { name: "Cerebro", box: [122, 24, 56, 46], lab: [62, 30] },
+      pulmones: { name: "Pulmones", box: [106, 124, 88, 78], pt: [126, 162], lab: [56, 150] },
+      corazon: { name: "Corazón", box: [143, 155, 34, 37], lab: [244, 150] },
+      higado: { name: "Hígado", box: [110, 196, 82, 36], lab: [56, 214] },
+      estomago: { name: "Estómago", box: [152, 198, 48, 42], lab: [244, 212] },
+      "intestino-grueso": { name: "Intestino grueso", box: [116, 232, 68, 56], pt: [178, 262], lab: [236, 262] },
+      "intestino-delgado": { name: "Intestino delgado", box: [128, 246, 44, 36], lab: [62, 292] },
     },
     draw(o, P) {
       const brain = `<path d="M122 50 C120 30 136 22 150 24 C164 22 180 30 178 50 C178 62 168 68 150 68 C132 68 122 62 122 50 Z" fill="#f7a8c4" stroke="#b9507a" stroke-width="2.5" stroke-linejoin="round"/>
@@ -150,7 +150,7 @@
   /* ---------- El brazo: huesos, músculos, tendones y articulación ---------- */
   GX.defScene("brazo", {
     title: "Músculos y huesos del brazo",
-    vb: [0, 0, 300, 240],
+    vb: [0, 0, 312, 240],
     parts: {
       humero: { name: "Húmero", box: [52, 104, 126, 14], lab: [70, 214] },
       "radio-cubito": { name: "Radio y cúbito", box: [178, 106, 86, 76], lab: [250, 214] },
@@ -160,12 +160,19 @@
       tendon: { name: "Tendón", box: [176, 92, 36, 44], lab: [248, 96] },
     },
     draw(o, P) {
-      const sk = (m) => `<line x1="52" y1="112" x2="182" y2="112" stroke="${m ? "#7fb3c2" : "#e7f4f8"}" stroke-width="${m ? 92 : 84}" stroke-linecap="round"/><line x1="182" y1="112" x2="258" y2="176" stroke="${m ? "#7fb3c2" : "#e7f4f8"}" stroke-width="${m ? 64 : 56}" stroke-linecap="round"/><circle cx="268" cy="186" r="${m ? 22 : 18}" fill="${m ? "#7fb3c2" : "#e7f4f8"}"/>`;
-      const skin = o.only ? "" : `<g>${sk(true)}${sk(false)}</g>`;
+      // piel del brazo (v1.2): hombro redondo, brazo que se afina, codo, antebrazo y mano con dedos
+      const sk = (m) => {
+        const c = m ? "#6fa6b8" : "#e4f4f9", x = m ? 7 : 0;
+        const L = (x1, y1, x2, y2, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w + x}" stroke-linecap="round"/>`;
+        const E = (cx, cy, rx, ry, r) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx + x / 2}" ry="${ry + x / 2}" transform="rotate(${r} ${cx} ${cy})" fill="${c}"/>`;
+        return E(26, 112, 44, 56, 0) + L(40, 112, 120, 110, 88) + L(120, 110, 182, 113, 70) + L(182, 113, 226, 150, 60) + L(226, 150, 252, 172, 46) +
+          E(268, 186, 20, 16, 38) + L(276, 176, 292, 190, 9) + L(278, 182, 294, 198, 9) + L(274, 190, 288, 206, 9) + L(266, 194, 276, 210, 8) + L(258, 172, 270, 160, 10);
+      };
+      const skin = o.only ? "" : `<g class="sil">${sk(true)}${sk(false)}<path d="M60 152 Q120 160 176 150 M190 146 Q220 170 250 188" fill="none" stroke="#c3e3ee" stroke-width="8" stroke-linecap="round"/><path d="M58 70 Q120 66 170 80" fill="none" stroke="#f6fcfe" stroke-width="5" stroke-linecap="round"/></g>`;
       const hum = bone(52, 112, 176, 112, 12);
       const fore = bone(178.9, 118, 258.9, 180, 6.5) + bone(185.1, 110, 265.1, 172, 6.5);
       const joint = `<ellipse cx="181" cy="113" rx="20" ry="17" fill="rgba(110,190,235,.6)" stroke="#3f87b0" stroke-width="3"/><path d="M168 106 Q181 100 194 106 M168 120 Q181 126 194 120" fill="none" stroke="#3f87b0" stroke-width="2" stroke-linecap="round"/>`;
-      const bic = `<path d="M62 106 C84 56 150 52 178 96 C150 100 96 104 62 106Z" fill="#e0687c" stroke="#8f2539" stroke-width="3" stroke-linejoin="round"/><path d="M82 98 Q120 66 164 94 M90 104 Q122 80 160 98" fill="none" stroke="#f6a4b1" stroke-width="2.2" stroke-linecap="round"/>`;
+      const bic = `<path d="M62 106 C84 56 150 52 178 96 C150 100 96 104 62 106Z" fill="#e0687c" stroke="#8f2539" stroke-width="3" stroke-linejoin="round"/><path d="M82 98 Q120 66 164 94 M90 104 Q122 80 160 98" fill="none" stroke="#f6a4b1" stroke-width="2.2" stroke-linecap="round"/><path d="M92 78 Q112 66 132 66" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
       const tri = `<path d="M62 118 C86 168 150 172 180 130 C150 124 96 122 62 118Z" fill="#c04661" stroke="#7d1f38" stroke-width="3" stroke-linejoin="round"/><path d="M84 128 Q122 160 164 132 M92 122 Q124 146 160 126" fill="none" stroke="#e38a9f" stroke-width="2.2" stroke-linecap="round"/>`;
       const t1 = "M177 96 Q198 92 210 124", t2 = "M180 134 Q187 134 193 126";
       const tend = tube(t1, 5.5, "#fffaf0", IE) + tube(t2, 5.5, "#fffaf0", IE);
