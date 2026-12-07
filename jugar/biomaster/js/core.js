@@ -155,10 +155,17 @@
     } catch (e) { return null; }
   };
 
-  /* ---------- Acceso: gratis = mundos 1 y 2 · «BioMaster Completo» = los 8 ---------- */
+  /* ---------- Acceso: gratis = mundos 1 y 2 y, desde 5°, un mundo del curso · «BioMaster Completo» = todos ---------- */
   GX.isPremium = () => !!GX.state.premium;
   GX.setPremium = (on) => { GX.state.premium = !!on; GX.save(); };
-  GX.worldOpen = (w) => GX.isPremium() || !!(GX.worldById[w] && GX.worldById[w].free);
+  // lv: nivel del jugador (por defecto el de su curso); se usa el nivel más cercano que tenga el mundo
+  GX.worldOpen = (w, lv) => GX.isPremium() || (!!GX.worldById[w] && GX.freeAt(w, GX.nearLevel(w, lv || GX.state.level || 1)));
+  // una ficha está abierta si su mundo es gratis en todos los cursos, o si es del nivel gratis del jugador
+  GX.fichaOpen = (f) => {
+    if (GX.isPremium() || GX.worldById[f.w].free) return true;
+    const L = GX.nearLevel(f.w, GX.state.level || 1);
+    return GX.freeAt(f.w, L) && f.lvs.includes(L);
+  };
   // el mundo «Crecer y cambiar» además necesita que una persona adulta lo active en Ajustes
   GX.worldGated = (w) => !!(GX.worldById[w] && GX.worldById[w].adult && !GX.state.adult7);
   GX.setAdult7 = (on) => { GX.state.adult7 = !!on; GX.save(); };
@@ -168,8 +175,8 @@
   GX.fichaCount = () => Object.keys(GX.state.fichas).filter((k) => GX.FICHAS[k]).length;
   // fichas a las que se puede llegar con lo que hay abierto (para el avance del cuaderno)
   // cuántas de las fichas abiertas ya se guardaron (la misma cuenta que el total de arriba)
-  GX.fichaGot = () => Object.values(GX.FICHAS).filter((f) => GX.worldOpen(f.w) && !GX.worldGated(f.w) && GX.collected(f.id)).length;
-  GX.fichaTotal = (openOnly = true) => Object.values(GX.FICHAS).filter((f) => !openOnly || (GX.worldOpen(f.w) && !GX.worldGated(f.w))).length;
+  GX.fichaGot = () => Object.values(GX.FICHAS).filter((f) => GX.fichaOpen(f) && !GX.worldGated(f.w) && GX.collected(f.id)).length;
+  GX.fichaTotal = (openOnly = true) => Object.values(GX.FICHAS).filter((f) => !openOnly || (GX.fichaOpen(f) && !GX.worldGated(f.w))).length;
   // Guarda una ficha. Devuelve "new" la primera vez y "again" las siguientes
   GX.collect = (id) => {
     if (!GX.FICHAS[id]) return false;

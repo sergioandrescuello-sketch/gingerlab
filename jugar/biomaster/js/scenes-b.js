@@ -7,7 +7,7 @@
   const { tube } = GX;
   const hit = (w, ...ds) => ds.map((d) => `<path d="${d}" fill="none" stroke="transparent" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pointer-events="stroke"/>`).join("");
   const mirror = (d) => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${(300 - parseFloat(x)).toFixed(1).replace(/\.0$/, "")} ${y}`);
-  const OUT = "#7fb3c2", FIL = "#d9eff5";
+  const OUT = "#6fa6b8", FIL = "#dcf1f7";
   const EYES = `<circle cx="138" cy="44" r="3.6" fill="#35525e"/><circle cx="162" cy="44" r="3.6" fill="#35525e"/>`;
 
   /* ---------- El sistema digestivo ---------- */
@@ -26,9 +26,13 @@
     draw(o, P) {
       const body = (m) => {
         const c = m ? OUT : FIL, e = m ? ` stroke="${OUT}" stroke-width="8" stroke-linejoin="round"` : "";
-        return `<circle cx="150" cy="52" r="34" fill="${c}"${e}/><path d="M138 80 h24 v26 h-24z" fill="${c}"${e}/><path d="M106 102 Q150 92 194 102 Q214 108 214 130 L212 250 Q212 298 196 336 L104 336 Q88 298 88 250 L86 130 Q86 108 106 102Z" fill="${c}"${e}/>`;
+        const lw = (d, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w + (m ? 7 : 0)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const arms = lw("M98 118 L78 214 L66 290", 28) + lw(mirror("M98 118 L78 214 L66 290"), 28) +
+          `<ellipse cx="64" cy="304" rx="13" ry="16" fill="${c}"${e}/><ellipse cx="236" cy="304" rx="13" ry="16" fill="${c}"${e}/>`;
+        return arms + `<ellipse cx="116" cy="56" rx="7" ry="10" fill="${c}"${e}/><ellipse cx="184" cy="56" rx="7" ry="10" fill="${c}"${e}/><circle cx="150" cy="52" r="34" fill="${c}"${e}/><path d="M138 80 h24 v26 h-24z" fill="${c}"${e}/><path d="M106 102 Q150 92 194 102 Q214 108 214 130 L212 250 Q212 298 196 336 L104 336 Q88 298 88 250 L86 130 Q86 108 106 102Z" fill="${c}"${e}/>`;
       };
-      const sil = o.only ? "" : `<g class="sil">${body(true)}${body(false)}</g>${EYES}`;
+      const shade = `<path d="M196 108 Q210 116 209 136 L207 250 Q207 296 192 332" fill="none" stroke="#c3e3ee" stroke-width="11" stroke-linecap="round"/><path d="M96 124 L94 250" fill="none" stroke="#f4fbfd" stroke-width="5" stroke-linecap="round"/>`;
+      const sil = o.only ? "" : `<g class="sil">${body(true)}${body(false)}${shade}</g>${EYES}`;
       const mouth = `<path d="M133 60 Q150 86 167 60 Q150 69 133 60Z" fill="#b8323f" stroke="#7a1f2b" stroke-width="2.4" stroke-linejoin="round"/>
         <path d="M137 61 Q150 66 163 61 L162 65 Q150 69 138 65Z" fill="#fff"/><ellipse cx="150" cy="68" rx="9" ry="5" fill="#ff7f9a" stroke="#d94d70" stroke-width="1.6"/>`;
       const eD = "M150 82 L150 112 Q150 160 160 198";

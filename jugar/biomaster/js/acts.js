@@ -13,9 +13,16 @@
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const allowed = (n) => Math.max(1, Math.floor(n / 4));
 
-  // imagen de apoyo cuando el reto no trae figura: un emoji grande o a Globi
+  // imagen de apoyo cuando el reto no trae figura (v1.2): emoji grande → la lámina del tema → el dibujo del mundo.
+  // En «¿para qué sirve…?» la parte de la que se habla brilla; si la pregunta pide el nombre, no se marca nada (no se regala la respuesta).
+  const WORLD_SCENE = { 1: "sentidos", 2: "esqueleto", 3: "digestivo", 4: "circulatorio", 6: "microbios", 8: "celula-animal" };
   function hero(p) {
     if (p.em) return `<div class="hero-em">${p.em}</div>`;
+    const f = (p.fi || []).map((id) => GX.FICHAS[id]).find((x) => x && x.sc && GX.SCENES[x.sc[0]]);
+    if (f) return `<div class="scene-card hero-scene">${GX.sceneSVG(f.sc[0], p.v === "fn" ? { mark: f.sc[1] } : {})}</div>`;
+    if (p.w && WORLD_SCENE[p.w] && GX.SCENES[WORLD_SCENE[p.w]] && (p.key || "").length % 2) return `<div class="scene-card hero-scene">${GX.sceneSVG(WORLD_SCENE[p.w])}</div>`;
+    const W = GX.worldById[p.w];
+    if (W && GX.WORLD_ART && GX.WORLD_ART[W.id]) return `<div class="hero-world" style="--c1:${W.c1};--c2:${W.c2}">${GX.WORLD_ART[W.id]}</div>`;
     const ex = ["happy", "wow", "wave"][(p.key || "").length % 3];
     return `<div class="hero-globi">${GX.mascot(ex)}</div>`;
   }

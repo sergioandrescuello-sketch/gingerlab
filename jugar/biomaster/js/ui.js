@@ -14,19 +14,39 @@
     gear: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.2a7.7 7.7 0 0 0 0-2.4l2-1.5-2-3.5-2.4.9a7.6 7.6 0 0 0-2-1.2L14.6 3h-4l-.4 2.5a7.6 7.6 0 0 0-2 1.2l-2.4-.9-2 3.5 2 1.5a7.7 7.7 0 0 0 0 2.4l-2 1.5 2 3.5 2.4-.9a7.6 7.6 0 0 0 2 1.2l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2-1.2l2.4.9 2-3.5z"/></svg>`,
   };
 
-  /* ---------- Dibujos de los mundos (para los mosaicos del menú) ---------- */
-  const W = (body) => `<svg viewBox="0 0 80 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
-  const S = `fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"`;
-  const F = `fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"`;
+  /* ---------- Dibujos de los mundos (para los mosaicos del menú) ----------
+     v1.2: dibujos a color con trazo oscuro, como los de GeoMaster y GeoMétrica (antes eran líneas blancas) */
+  const W = (body) => `<svg viewBox="0 0 80 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#1d2336" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+  const SHINE = (d) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>`;
   GX.WORLD_ART = {
-    1: W(`<path d="M40 12 C28 8 17 16 19 27 C11 29 11 44 21 46 C23 54 35 57 40 51 C45 57 57 54 59 46 C69 44 69 29 61 27 C63 16 52 8 40 12Z" ${F}/><path d="M40 14 V50" ${S} stroke-width="2.6"/><path d="M26 28 Q31 24 35 30 M54 28 Q49 24 45 30 M27 41 Q32 37 36 43 M53 41 Q48 37 44 43" ${S} stroke-width="2.4" opacity=".8"/>`),
-    2: W(`<path d="M17 49 L63 15" ${S} stroke-width="9"/><circle cx="13.5" cy="45" r="6" fill="#fff"/><circle cx="20" cy="54" r="6" fill="#fff"/><circle cx="60" cy="10" r="6" fill="#fff"/><circle cx="67" cy="19" r="6" fill="#fff"/><path d="M22 31 Q30 20 44 26" ${S} stroke-width="2.6" opacity=".7"/>`),
-    3: W(`<path d="M40 22 C26 13 11 26 18 43 C22 55 32 59 40 54 C48 59 58 55 62 43 C69 26 54 13 40 22Z" ${F}/><path d="M40 22 C40 13 46 7 55 7 C55 16 49 22 40 22Z" fill="#fff"/><path d="M40 22 V30" ${S} stroke-width="3"/><path d="M28 34 Q30 42 36 46" ${S} stroke-width="2.6" opacity=".7"/>`),
-    4: W(`<path d="M40 55 C17 41 11 26 21 18 C29 12 38 16 40 22 C42 16 51 12 59 18 C69 26 63 41 40 55Z" ${F}/><path d="M10 37 H27 L32 28 L40 46 L46 34 H70" ${S} stroke-width="3"/>`),
-    5: W(`<circle cx="52" cy="13" r="6.5" fill="#fff"/><g ${S} stroke-width="4.6"><path d="M49 22 L41 39"/><path d="M47 27 L58 32"/><path d="M47 27 L35 24"/><path d="M41 39 L53 46 L51 59"/><path d="M41 39 L31 49 L22 47"/></g>`),
-    6: W(`<path d="M40 6 L64 14 V33 C64 47 54 56 40 61 C26 56 16 47 16 33 V14Z" ${F}/><circle cx="40" cy="33" r="8" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M40 20 V24"/><path d="M40 42 V46"/><path d="M27 33 H31"/><path d="M49 33 H53"/><path d="M31 24 L34 27"/><path d="M46 39 L49 42"/><path d="M49 24 L46 27"/><path d="M34 39 L31 42"/></g>`),
-    7: W(`<path d="M40 58 V28" ${S} stroke-width="4.4"/><path d="M40 40 C27 40 20 32 20 22 C31 22 40 29 40 40Z" fill="#fff" opacity=".9"/><path d="M40 30 C51 30 60 23 60 12 C49 12 40 19 40 30Z" fill="#fff"/><path d="M22 58 H58" ${S} stroke-width="3.4"/>`),
-    8: W(`<circle cx="40" cy="32" r="25" ${F}/><circle cx="35" cy="29" r="9" fill="rgba(255,255,255,.85)"/><circle cx="35" cy="29" r="3.4" fill="rgba(0,0,0,.18)"/><ellipse cx="55" cy="40" rx="6" ry="3.6" fill="#fff" opacity=".8" transform="rotate(-25 55 40)"/><circle cx="52" cy="22" r="2.6" fill="#fff"/><circle cx="29" cy="46" r="2.6" fill="#fff"/><circle cx="45" cy="47" r="2" fill="#fff"/>`),
+    // cerebro rosado con pliegues y un ojo que mira
+    1: W(`<path d="M40 10 C29 6 17 13 18 24 C9 27 9 42 19 45 C21 54 33 57 40 51 C47 57 59 54 61 45 C71 42 71 27 62 24 C63 13 51 6 40 10Z" fill="#ffb3d1"/>
+      <path d="M40 11 V50" fill="none" stroke-width="2"/><path d="M25 26 Q31 21 35 28 M55 26 Q49 21 45 28 M24 39 Q31 34 35 41 M56 39 Q49 34 45 41" fill="none" stroke="#c2477f" stroke-width="2"/>
+      ${SHINE("M24 17 Q29 12 35 12")}<path d="M40 51 Q40 58 44 62" fill="none" stroke-width="4"/>`),
+    // músculo (con sus fibras y tendones) cruzado por un hueso
+    2: W(`<g transform="rotate(38 40 32)"><path d="M40 2 V10 M40 54 V62" fill="none" stroke="#fffaf0" stroke-width="5"/><path d="M40 2 V10 M40 54 V62" fill="none" stroke-width="1.6" opacity=".5"/>
+      <path d="M40 8 C56 14 58 50 40 56 C22 50 24 14 40 8Z" fill="#ff6f86"/><path d="M33 18 Q31 32 34 46 M40 12 V52 M47 18 Q49 32 46 46" fill="none" stroke="#ffc2cc" stroke-width="2"/></g>
+      <g transform="rotate(-32 40 34)"><rect x="16" y="30" width="48" height="9" fill="#fff4d6" stroke="none"/><path d="M16 30 H64 M16 39 H64" fill="none"/>
+      <path d="M16 30 C10 22 2 28 7 34 C2 40 10 46 16 39" fill="#fff4d6"/><path d="M64 30 C70 22 78 28 73 34 C78 40 70 46 64 39" fill="#fff4d6"/></g>`),
+    // manzana con mordisco y hoja
+    3: W(`<path d="M40 20 C28 12 12 22 16 40 C19 54 30 60 40 55 C50 60 58 56 61 47 C55 47 52 41 56 37 C52 33 54 27 59 26 C55 18 47 16 40 20Z" fill="#ff5a5f"/>
+      <path d="M40 21 C40 14 42 9 46 6" fill="none" stroke-width="2.8"/><path d="M42 14 C46 4 58 4 62 8 C56 16 48 17 42 14Z" fill="#6fd06a"/>${SHINE("M24 30 Q26 24 32 22")}`),
+    // corazón con pulmones detrás
+    4: W(`<path d="M24 14 C12 16 8 34 10 46 C12 54 22 54 26 48 L32 22 Q30 13 24 14Z" fill="#ffc0cf"/><path d="M56 14 C68 16 72 34 70 46 C68 54 58 54 54 48 L48 22 Q50 13 56 14Z" fill="#ffc0cf"/>
+      <path d="M40 58 C22 46 18 34 24 26 C29 20 37 22 40 28 C43 22 51 20 56 26 C62 34 58 46 40 58Z" fill="#ff4d61"/><path d="M38 24 V8 M44 26 Q46 12 52 8" fill="none" stroke-width="3.4"/>${SHINE("M27 31 Q29 27 33 27")}`),
+    // zapatilla para correr y gota de agua
+    5: W(`<path d="M8 46 L10 30 Q12 26 18 28 L28 32 Q34 34 38 30 L42 26 Q46 24 50 30 Q56 40 70 42 Q76 44 75 50 L74 52 H8Z" fill="#46b8ff"/><path d="M8 52 H74 Q74 58 68 58 H12 Q8 58 8 52Z" fill="#fff"/>
+      <path d="M30 36 L36 40 M34 33 L40 37" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M60 4 C66 12 70 17 70 22 A10 10 0 0 1 50 22 C50 17 54 12 60 4Z" fill="#9be7ff"/>${SHINE("M55 16 Q55 20 57 22")}`),
+    // escudo con un microbio que rebota
+    6: W(`<path d="M34 6 L58 13 V31 C58 45 48 54 34 59 C20 54 10 45 10 31 V13Z" fill="#ffffff"/><path d="M34 12 L52 17 V31 C52 41 45 48 34 52Z" fill="#8f6cf0" stroke="none"/>
+      <path d="M34 6 L58 13 V31 C58 45 48 54 34 59 C20 54 10 45 10 31 V13Z" fill="none"/><circle cx="66" cy="44" r="8" fill="#7be07a"/>
+      <path d="M66 32 V35 M66 53 V56 M54 44 H57 M75 44 H78 M58 36 L60 38 M72 50 L74 52 M74 36 L72 38 M60 50 L58 52" fill="none" stroke-width="2"/><circle cx="63.5" cy="42" r="1.6" fill="#1d2336" stroke="none"/><circle cx="68.5" cy="42" r="1.6" fill="#1d2336" stroke="none"/>`),
+    // brote en una maceta
+    7: W(`<path d="M22 44 H58 L54 60 H26Z" fill="#ff9b5e"/><rect x="19" y="38" width="42" height="8" rx="3" fill="#ffb27a"/><path d="M40 38 V22" fill="none" stroke-width="3"/>
+      <path d="M40 28 C30 28 22 22 22 12 C32 12 40 18 40 28Z" fill="#79d873"/><path d="M40 22 C50 22 58 16 58 6 C48 6 40 12 40 22Z" fill="#9be58f"/>`),
+    // célula con núcleo y mitocondria
+    8: W(`<path d="M40 6 C58 4 74 16 72 34 C70 52 56 60 38 58 C20 56 8 46 9 30 C10 16 24 7 40 6Z" fill="#c9fff3"/><circle cx="35" cy="30" r="11" fill="#b48cff"/><circle cx="33" cy="28" r="4" fill="#7a52e0" stroke="none"/>
+      <ellipse cx="56" cy="42" rx="8" ry="4.6" fill="#ff9e6b" transform="rotate(-25 56 42)"/><path d="M50 43 Q53 39 56 43 Q59 47 62 41" fill="none" stroke-width="1.6"/><circle cx="58" cy="20" r="2.4" fill="#14a89a"/><circle cx="22" cy="46" r="2.4" fill="#14a89a"/>${SHINE("M20 18 Q26 11 34 10")}`),
   };
 
   /* ---------- Capas: hoja inferior, aviso, toasts ---------- */
@@ -258,6 +278,7 @@
       const wl = GX.nearLevel(w.id, lv);
       return `<button class="tile ${locked ? "locked" : ""} ${soon ? "soon" : ""} ${w.name.length >= 22 ? "long" : ""}" data-world="${w.id}" style="--c1:${w.c1};--c2:${w.c2};--cd:${w.cd}" aria-label="${esc(w.name)}">
         <div class="tile-art">${GX.WORLD_ART[w.id]}</div>
+        ${!GX.isPremium() && !locked && !soon ? `<span class="tile-free">Gratis</span>` : ""}
         <div class="tile-title">${esc(w.name)}</div>
         <div class="tile-stars">${locked ? `<b class="tile-lock">${young || GX.worldGated(w.id) ? "👪" : "🔒"}</b>` : starRow(GX.starsFor(w.id, wl))}<span class="tile-range">${soon ? "Pronto" : rangeOf(w)}</span></div>
       </button>`;
@@ -295,7 +316,7 @@
     $("#nb-oa").hidden = nbTab !== "oa";
     if (nbTab === "oa") return renderOA();
     const all = Object.values(GX.FICHAS);
-    const open = all.filter((f) => GX.worldOpen(f.w) && !GX.worldGated(f.w));
+    const open = all.filter((f) => GX.fichaOpen(f) && !GX.worldGated(f.w));
     const got = all.filter((f) => GX.collected(f.id)).length;
     const total = open.length;
     const gotOpen = open.filter((f) => GX.collected(f.id)).length;
@@ -307,7 +328,7 @@
     $$("#nb-filters .filter").forEach((b) => b.addEventListener("click", () => { GX.sfx("tap"); nbFilter = +b.dataset.f; GX.renderNotebook(); }));
     const list = all.filter((f) => !nbFilter || f.w === nbFilter);
     $("#nb-grid").innerHTML = list.map((f) => {
-      const w = GX.worldById[f.w], got1 = GX.collected(f.id), lock = !GX.worldOpen(f.w);
+      const w = GX.worldById[f.w], got1 = GX.collected(f.id), lock = !GX.fichaOpen(f);
       return `<button class="nb-card ${got1 ? "got" : lock ? "lock" : "empty"}" data-k="${f.id}" style="--c1:${w.c1};--c2:${w.c2}">
         <span class="nb-ico">${got1 ? GX.fichaIcon(f) : "❔"}</span>
         <span class="nb-name">${esc(f.name)}</span>
@@ -329,7 +350,7 @@
     if (!f) return;
     const w = GX.worldById[f.w];
     const got = GX.state.fichas[id];
-    const open = GX.worldOpen(f.w);
+    const open = GX.fichaOpen(f);
     const art = f.sc ? `<div class="scene-card sm">${GX.sceneSVG(f.sc[0], { mark: f.sc[1], labels: [f.sc[1]] })}</div>` : f.emoji ? `<div class="ficha-em">${f.emoji}</div>` : "";
     const el = GX.sheet.open(`
       <div class="th-head" style="--c1:${w.c1};--c2:${w.c2}"><div class="th-ico">${got ? GX.fichaIcon(f) : "❔"}</div>
@@ -412,7 +433,7 @@
     const w7 = GX.worldById[7];
     $("#settings-wrap").innerHTML = `<h2 class="screen-title">⚙️ Ajustes</h2>
       <div class="set-group">
-        <button class="set-row ${prem ? "" : "set-prem"}" data-act="premium"><span class="sico">🌟</span><span class="stxt">BioMaster Completo<small>${prem ? "✅ Activo · ¡gracias por apoyar el juego!" : "Los 8 mundos · pago único · sin anuncios"}</small></span>${prem ? "" : `<span class="set-go">Ver ›</span>`}</button>
+        <button class="set-row ${prem ? "" : "set-prem"}" data-act="premium"><span class="sico">🌟</span><span class="stxt">BioMaster Completo<small>${prem ? "✅ Activo · ¡gracias por apoyar el juego!" : `Los ${GX.WORLDS.length} mundos en todos los cursos · pago único · sin anuncios`}</small></span>${prem ? "" : `<span class="set-go">Ver ›</span>`}</button>
         ${prem && GX.billing.isPreview() ? `<button class="set-row" data-act="unprem"><span class="sico">🧪</span><span class="stxt">Solo vista previa<small>Volver a la versión gratis para probarla</small></span></button>` : ""}
         ${prem ? "" : `<button class="set-row" data-act="restore"><span class="sico">🔄</span><span class="stxt">Restaurar compra<small>Si ya lo compraste, recupéralo aquí</small></span></button>`}
       </div>
@@ -422,15 +443,15 @@
         ${row("haptics", "📳", "Vibración")}
         ${row("big", "🔠", "Letra grande", "Textos más grandes en toda la app")}
       </div>
-      <div class="set-group">
+      ${w7 ? `<div class="set-group">
         <button class="set-row" data-act="adult"><span class="sico">👪</span><span class="stxt">Mundo «${esc(w7.name)}»<small>Pubertad y sistema reproductor. Lo activa una persona adulta. Desde 5° básico.</small></span><span class="switch ${GX.state.adult7 ? "on" : ""}"></span></button>
-      </div>
+      </div>` : ""}
       <div class="set-group">
         <button class="set-row" data-act="about"><span class="sico">📘</span><span class="stxt">Acerca de BioMaster<small>Objetivos de aprendizaje y fuentes</small></span><span style="font-weight:900">›</span></button>
         <button class="set-row" data-act="privacy"><span class="sico">🔒</span><span class="stxt">Privacidad<small>Sin anuncios, sin cuentas y sin rastreo</small></span><span style="font-weight:900">›</span></button>
         <button class="set-row" data-act="reset"><span class="sico">🗑️</span><span class="stxt">Borrar progreso<small>Estrellas, cuaderno y medallas</small></span></button>
       </div>
-      <div class="credits"><img class="gl-logo" src="img/ginger-lab.png" alt="Ginger Lab" width="788" height="612" /><span class="gl-by">Un juego de Ginger Lab</span>BioMaster · versión 1.1<br>Juego educativo independiente: no es una aplicación oficial del Mineduc.<br>Tipografías: Fredoka y Nunito (SIL OFL). Todas las ilustraciones se dibujan dentro de la app, sin internet.</div>`;
+      <div class="credits"><img class="gl-logo" src="img/ginger-lab.png" alt="Ginger Lab" width="788" height="612" /><span class="gl-by">Un juego de Ginger Lab</span>BioMaster · versión 1.2<br>Juego educativo independiente: no es una aplicación oficial del Mineduc.<br>Tipografías: Fredoka y Nunito (SIL OFL). Todas las ilustraciones se dibujan dentro de la app, sin internet.</div>`;
     $$("[data-set]").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.set;
       GX.state.settings[k] = !GX.state.settings[k];
@@ -442,7 +463,7 @@
     $("[data-act=level]").onclick = () => { GX.sfx("tap"); GX.openCoursePicker(); };
     $("[data-act=premium]").onclick = () => { GX.sfx("tap"); if (!GX.isPremium()) GX.openPaywall({ from: "settings" }); };
     $("[data-act=about]").onclick = () => { GX.sfx("tap"); GX.openAbout(); };
-    $("[data-act=adult]").onclick = () => {
+    if (w7) $("[data-act=adult]").onclick = () => {
       GX.sfx("tap");
       if (GX.state.adult7) { GX.setAdult7(false); GX.renderSettings(); GX.toast({ icon: "👪", title: "Mundo desactivado", ms: 1600 }); } else GX.openAdultWorld(7, { fromSettings: true });
     };

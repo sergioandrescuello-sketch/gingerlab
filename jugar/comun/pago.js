@@ -29,7 +29,7 @@
   const NOMBRES = { biomaster: "BioMaster", geomaster: "GeoMaster", geometrica: "GeoMétrica", quimimaster: "QuimiMaster", calcumaster: "CalcuMaster" };
   const INCLUYE = {
     biomaster: [
-      ["🍎", "<b>5 mundos más</b>: Comer y digerir; Respirar, circular y eliminar; Vida saludable; Defensas y microbios; y De la célula al cuerpo"],
+      ["🍎", "<b>Los 7 mundos completos, en todos los cursos</b>: también Respirar, circular y eliminar; Vida saludable y De la célula al cuerpo"],
       ["🧩", "Cientos de retos más con <b>dibujos para tocar</b>, ordenar y relacionar"],
       ["📒", "Todas las <b>fichas</b> del cuaderno y las medallas grandes"],
     ],

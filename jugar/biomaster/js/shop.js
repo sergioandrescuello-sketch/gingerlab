@@ -202,7 +202,7 @@
   GX.openWorldLock = (w) => {
     const W = GX.worldById[w];
     const used = !!GX.state.sampled[w];
-    const paid = GX.WORLDS.filter((x) => !x.free);
+    const paid = GX.WORLDS.filter((x) => !GX.worldOpen(x.id));
     const el = GX.sheet.open(`
       <div class="shop-head"><div class="shop-ico">${W.emoji}</div><div class="shop-title">${esc(W.name)}</div>
       <div class="shop-sub">${esc(W.desc)}<br>Es parte de <b>BioMaster Completo</b></div></div>
@@ -218,12 +218,14 @@
     $("[data-unlock]", el).onclick = () => { GX.sfx("tap"); GX.openPaywall({ from: "world" }); };
   };
 
+  const listaY = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a.join(""));
+
   /* ---------- Oferta «BioMaster Completo» ---------- */
   GX.openPaywall = ({ from = "" } = {}) => {
     if (GX.isPremium()) return;
     const el = GX.sheet.open("", { dismissable: true });
-    const paid = GX.WORLDS.filter((x) => !x.free);
-    const nFichas = Object.values(GX.FICHAS).filter((f) => !GX.worldById[f.w].free).length;
+    const paid = GX.WORLDS.filter((x) => !GX.worldOpen(x.id));
+    const nFichas = Object.values(GX.FICHAS).filter((f) => !GX.fichaOpen(f)).length;
     const preview = GX.billing.isPreview();
     const previewNote = preview ? `<div class="shop-preview">👀 Vista previa: aquí la compra es simulada</div>` : "";
 
@@ -233,7 +235,7 @@
         <div class="shop-head"><div class="shop-ico">🌟</div><div class="shop-title">BioMaster Completo</div>
         <div class="shop-sub">Pago único · Sin suscripción · Sin anuncios</div></div>
         <ul class="shop-list">
-          <li><i class="worlds">${paid.map((x) => `<span>${x.emoji}</span>`).join("")}</i><span><b>${paid.length} mundos más</b>: ${paid.map((x) => esc(x.name)).join(", ")}<br><small>Gratis juegas ${GX.WORLDS.filter((x) => x.free).map((x) => esc(x.name)).join(" y ")}</small></span></li>
+          <li><i class="worlds">${paid.map((x) => `<span>${x.emoji}</span>`).join("")}</i><span><b>${paid.length} mundos más</b>: ${paid.map((x) => esc(x.name)).join(", ")}<br><small>Gratis en tu curso: ${listaY(GX.WORLDS.filter((x) => GX.worldOpen(x.id)).map((x) => esc(x.name)))}</small></span></li>
           <li><i>🧩</i><span>Cientos de retos con <b>dibujos para tocar</b>, ordenar, clasificar y relacionar</span></li>
           <li><i>📒</i><span><b>${nFichas} fichas</b> más para tu cuaderno y medallas grandes</span></li>
         </ul>
