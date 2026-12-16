@@ -161,6 +161,8 @@ nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
 .game li::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;background:var(--c);transform:translateY(-1px)}
 .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .acts .soon{margin-top:0}
+.acts .more{font-weight:800;color:var(--c2);font-size:15.5px;text-decoration:none;padding:10px 4px}
+.acts .more:hover{text-decoration:underline}
 .play{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;background:var(--c);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 4px 0 var(--c2);transition:transform .1s ease}
 .play:active{transform:translateY(2px)}
 .play:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
@@ -430,7 +432,7 @@ if (window.EJ && EJ.CURSOS) {
       <div class="body">
         <h3>${esc(g.name)}<small>${esc(g.sub)} · ${esc(g.age)}</small></h3>
         <p>${esc(g.desc)}</p>
-        ${g.play ? `<div class="acts"><a class="play" href="${g.play}">▶ Jugar gratis aquí</a><span class="soon">App muy pronto en Google Play</span></div>` : `<span class="soon">Muy pronto en Google Play</span>`}
+        ${g.play ? `<div class="acts"><a class="play" href="${g.play}">▶ Jugar gratis aquí</a><a class="more" href="apps/${g.id}/">Conocer la app →</a><span class="soon">App muy pronto en Google Play</span></div>` : `<span class="soon">Muy pronto en Google Play</span>`}
       </div>
     </article>`).join("");
 }
